@@ -1,0 +1,61 @@
+"rowid","role","stratum","claude_final"
+2,"guard: both versions right","nonsig",TRUE
+21,"guard: both versions right","sig",FALSE
+39,"guard: both versions right","sig",FALSE
+40,"disagreement in version 1 or 2","sig",FALSE
+50,"guard: both versions right","nonsig",TRUE
+59,"guard: both versions right","nonsig",TRUE
+68,"disagreement in version 1 or 2","nonsig",TRUE
+69,"disagreement in version 1 or 2","nonsig",FALSE
+93,"disagreement in version 1 or 2","nonsig",TRUE
+96,"guard: both versions right","nonsig",TRUE
+99,"guard: both versions right","sig",FALSE
+102,"disagreement in version 1 or 2","nonsig",FALSE
+132,"guard: both versions right","sig",FALSE
+148,"guard: both versions right","nonsig",TRUE
+153,"disagreement in version 1 or 2","nonsig",FALSE
+156,"disagreement in version 1 or 2","sig",FALSE
+161,"guard: both versions right","nonsig",TRUE
+170,"guard: both versions right","sig",FALSE
+179,"disagreement in version 1 or 2","sig",FALSE
+180,"disagreement in version 1 or 2","sig",TRUE
+182,"guard: both versions right","sig",FALSE
+188,"disagreement in version 1 or 2","sig",FALSE
+192,"guard: both versions right","nonsig",TRUE
+194,"disagreement in version 1 or 2","sig",FALSE
+195,"disagreement in version 1 or 2","nonsig",FALSE
+196,"disagreement in version 1 or 2","nonsig",FALSE
+197,"disagreement in version 1 or 2","nonsig",FALSE
+198,"disagreement in version 1 or 2","nonsig",FALSE
+211,"guard: both versions right","nonsig",TRUE
+215,"disagreement in version 1 or 2","nonsig",TRUE
+218,"disagreement in version 1 or 2","nonsig",FALSE
+233,"guard: both versions right","nonsig",TRUE
+234,"disagreement in version 1 or 2","nonsig",TRUE
+242,"guard: both versions right","sig",FALSE
+244,"guard: both versions right","sig",FALSE
+248,"disagreement in version 1 or 2","ci_only",FALSE
+249,"disagreement in version 1 or 2","sig",FALSE
+254,"disagreement in version 1 or 2","nonsig",TRUE
+255,"guard: both versions right","nonsig",TRUE
+257,"guard: both versions right","nonsig",TRUE
+258,"guard: both versions right","nonsig",TRUE
+260,"guard: both versions right","sig",FALSE
+276,"disagreement in version 1 or 2","nonsig",TRUE
+286,"guard: both versions right","nonsig",FALSE
+290,"guard: both versions right","ci_only",FALSE
+294,"guard: both versions right","sig",FALSE
+295,"disagreement in version 1 or 2","nonsig",FALSE
+301,"disagreement in version 1 or 2","nonsig",FALSE
+304,"disagreement in version 1 or 2","nonsig",FALSE
+311,"guard: both versions right","ci_only",FALSE
+313,"disagreement in version 1 or 2","sig",FALSE
+314,"disagreement in version 1 or 2","sig",FALSE
+317,"guard: both versions right","sig",FALSE
+323,"guard: both versions right","nonsig",TRUE
+331,"disagreement in version 1 or 2","nonsig",TRUE
+335,"disagreement in version 1 or 2","sig",FALSE
+336,"disagreement in version 1 or 2","nonsig",TRUE
+341,"guard: both versions right","sig",TRUE
+343,"guard: both versions right","nonsig",TRUE
+348,"guard: both versions right","nonsig",TRUE
