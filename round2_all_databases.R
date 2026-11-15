@@ -627,11 +627,29 @@ if (step == "excel") {
     claude_misinterpreted = d$misinterpreted_claude, claude_category = d$category,
     claude_certainty = d$certainty, claude_quoted_claim = d$quoted_claim_claude, claude_why = d$why,
     agree = d$misinterpreted %in% TRUE == d$misinterpreted_claude,
+    fable_misinterpreted = NA, fable_category = NA_character_, fable_certainty = NA_character_,
+    fable_why = NA_character_,
     human_misinterpreted = NA, human_category = NA, human_notes = NA,
     stringsAsFactors = FALSE
   )
   sheet$model_category[!(sheet$model_misinterpreted %in% TRUE)] <- NA
-  priority <- ifelse(!sheet$agree, 1, ifelse(sheet$model_misinterpreted %in% TRUE, 2, 3))
+  # A third, blind judgment of every test sentence by Claude Fable 5.2
+  # (same rules as the first review), when that file exists
+  fable_path <- file.path(out_dir, "fable_review_test.csv")
+  if (file.exists(fable_path)) {
+    fb <- read.csv(fable_path, stringsAsFactors = FALSE)
+    i <- match(fb$rowid, sheet$rowid)
+    stopifnot(!anyNA(i))
+    sheet$fable_misinterpreted[i] <- fb$misinterpreted
+    sheet$fable_category[i] <- fb$category
+    sheet$fable_certainty[i] <- fb$certainty
+    sheet$fable_why[i] <- fb$why
+  }
+  # first the sentences on which the module, the first review and Fable do
+  # not all agree, then those all flagged, then the rest
+  differs <- !sheet$agree | (!is.na(sheet$fable_misinterpreted) &
+                               sheet$fable_misinterpreted != sheet$claude_misinterpreted)
+  priority <- ifelse(differs, 1, ifelse(sheet$model_misinterpreted %in% TRUE, 2, 3))
   sheet <- sheet[order(priority, sheet$database, sheet$rowid), ]
   sheet$coding_order <- seq_len(nrow(sheet))
   sheet <- sheet[, c("coding_order", setdiff(names(sheet), "coding_order"))]
@@ -646,6 +664,7 @@ if (step == "excel") {
               model_quoted_claim = 35, model_explanation = 45, model_feedback = 30,
               claude_misinterpreted = 10, claude_category = 18, claude_certainty = 10,
               claude_quoted_claim = 35, claude_why = 40, agree = 8,
+              fable_misinterpreted = 10, fable_category = 18, fable_certainty = 10, fable_why = 45,
               human_misinterpreted = 12, human_category = 18, human_notes = 40)
   openxlsx::setColWidths(wb, "to_code", cols = seq_len(ncol(sheet)), widths = widths[names(sheet)])
   wrap <- openxlsx::createStyle(wrapText = TRUE, valign = "top")
@@ -672,6 +691,6 @@ if (step == "excel") {
                       data.frame(rules = readLines(file.path(out_dir, "review_instructions_20261115.md"), warn = FALSE)))
   openxlsx::setColWidths(wb, "review_rules", cols = 1, widths = 160)
   openxlsx::saveWorkbook(wb, out_xlsx, overwrite = TRUE)
-  message(sprintf("Saved %s: %d sentences; %d disagreements first, then %d flagged by both",
+  message(sprintf("Saved %s: %d sentences; %d with a disagreement first, then %d flagged by all",
                   out_xlsx, nrow(sheet), sum(priority == 1), sum(priority == 2)))
 }

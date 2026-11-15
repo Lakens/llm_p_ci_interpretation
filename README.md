@@ -56,6 +56,20 @@ The module:
 41 of its 129 errors are sentences the reviewers marked borderline. All 18
 databases score between 94% and 99%.
 
+**A second blind review of the whole test set**, by Claude Fable 5.2 under the
+same rules (`round2/fable_review_test.csv`):
+
+- It agrees with the first review on 3,582 of the 3,600 sentences (99.5%,
+  Cohen's kappa 0.96).
+- Scored against Fable instead of the first review, the module is right on
+  3,481 (96.7%), with 90 false alarms and 29 misses; it finds 87% of the
+  misinterpretations, and 68% of its flags are right.
+- On the 129 sentences where the module and the first review disagree, Fable
+  sides with the first review in 115 and with the module in 14.
+
+The two Claude models apply the rules almost identically. That shows the rules
+are applied consistently, not that they are applied as a human coder would.
+
 ### What the module does
 
 1. **Finds sentences.** It finds every sentence that reports a *p* value
@@ -131,13 +145,15 @@ with human coders. Before the module's validation can be reported, a human
 coder should code the test set in **`round2/round2_test_for_coding.xlsx`**:
 
 - **The `to_code` sheet** has all 3,600 test sentences, sorted for coding:
-  first the 129 sentences where the module and Claude disagree, then the 189
-  that both flagged, then the rest.
+  first the 133 sentences on which the module, the first Claude review and the
+  Fable review do not all agree, then the 186 that all three flagged, then the
+  rest.
   - Each row shows the statistic (labelled significant or nonsignificant), the
     sentence and the next sentence.
   - It shows the module's verdict, category, quoted claim, explanation and
     feedback.
   - It shows Claude's verdict, category, certainty, quoted claim and reason.
+  - It shows Fable's verdict, category, certainty and reason.
 - **The yellow columns** `human_misinterpreted`, `human_category` and
   `human_notes` are for the coder. The first two have drop-down lists.
 - **The sheets `categories` and `review_rules`** give the category definitions
@@ -168,6 +184,7 @@ coder should code the test set in **`round2/round2_test_for_coding.xlsx`**:
 - **Test-set results:**
   - `round2/round2_test_judged.csv` (version 4 on the test set);
   - `round2/reference_test_rules20261115.csv` (the blind Claude reference);
+  - `round2/fable_review_test.csv` (the second blind review, by Claude Fable 5.2);
   - `round2/round2_test_for_coding.xlsx` (the coding workbook).
 - **References for the development batches:**
   - `round2/dev/reference_batches01-02_rules20261115.csv`;
