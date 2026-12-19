@@ -161,6 +161,14 @@ coder should code the test set in **`round2/round2_test_for_coding.xlsx`**:
 - At a minimum, code the disagreements, the shared flags and a random sample of
   the remaining sentences; the misses of both the module and Claude can only be
   found in that random sample.
+- **Coding tool:** `validation_tool/validation_tool.html` (Chrome or Edge) shows
+  one sentence at a time with the module's verdict; the coder clicks "module
+  correct", "module wrong", "right flag, wrong category" or "unsure". Claude's
+  and Fable's judgments appear only after the verdict. Each coder's codes are
+  saved at once to `validation_tool/codes/codes_<name>.csv`; the workbook is not
+  changed. The remaining 3,281 sentences are shown in a fixed random order,
+  because in the workbook they are sorted by database. See
+  `validation_tool/README.txt`.
 
 ### Round-2 files
 
