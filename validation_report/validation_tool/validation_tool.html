@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>p value and CI validation</title>
+<script src="xlsx.full.min.js"></script>
+<script src="validation_logic.js"></script>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#dcdcd6; --accent:#c8102e; --ok:#2e7d32; --note:#f1efe8; --blue:#1f5fa8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--line); }
+  header .title { font-weight:700; margin-right:8px; }
+  select, input, button, textarea { font:inherit; }
+  select { padding:5px 6px; max-width:100%; }
+  button { padding:6px 12px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  #coder { width:150px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; }
+  .status { color:var(--muted); font-size:14px; }
+  .status.ok { color:var(--ok); }
+  .status.warn { color:var(--accent); }
+  main { max-width:1000px; margin:0 auto; padding:16px; }
+  .empty { color:var(--muted); padding:40px 0; text-align:center; }
+  .meta { color:var(--muted); font-size:14px; }
+  .top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline; }
+  .progress span + span::before { content:" · "; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:12px; }
+  .section { font-size:14px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .chips { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:#fff4c2; border:1px solid #e9d98a; border-radius:12px; padding:1px 10px; font-size:14px; }
+  .chip.nonsig { background:#e3eefb; border-color:#a9c4e6; }
+  .text { font-size:20px; line-height:1.55; margin:14px 0 0; white-space:pre-wrap; }
+  .next { font-size:17px; line-height:1.5; color:var(--muted); margin:10px 0 0; white-space:pre-wrap; }
+  .next b, .lbl { display:block; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; font-weight:600; }
+  mark { background:none; color:inherit; }
+  mark.stat, mark.cla.stat, mark.mod.stat { background:#fff1a8; }
+  mark.mod { text-decoration:underline 3px var(--accent); text-underline-offset:4px; }
+  mark.cla { box-shadow: inset 0 -2px 0 var(--blue); }
+  .module { border-left:5px solid var(--ok); background:var(--note); border-radius:8px; padding:12px 14px; margin-top:18px; font-size:15px; }
+  .module.flag { border-left-color:var(--accent); }
+  .module .verdict { font-size:18px; font-weight:700; }
+  .module div + div { margin-top:6px; }
+  .buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .buttons button { font-size:17px; padding:9px 16px; border-width:2px; }
+  .buttons button kbd { font:12px ui-monospace, monospace; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px; margin-right:6px; }
+  .buttons button.on { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .buttons button.on kbd { color:#ddd; border-color:#777; }
+  .catRow { margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .catRow select.missing { border:2px solid var(--accent); }
+  textarea { width:100%; margin-top:12px; min-height:52px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  .reveal { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .reveal > div { border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:15px; }
+  .reveal .who { font-weight:700; }
+  .reveal .agree { color:var(--ok); font-size:13px; }
+  .reveal .disagree { color:var(--accent); font-size:13px; }
+  .hidden { color:var(--muted); font-size:14px; margin-top:16px; }
+  .nav { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap; }
+  .nav button { font-size:17px; padding:8px 16px; }
+  .footer { margin-top:12px; }
+  @media (max-width:700px) { .text { font-size:18px; } .reveal { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="title">p value and CI validation</span>
+  <button id="folderBtn" class="primary" title="Chrome or Edge: the repository folder llm_p_ci_interpretation; codes go to validation_tool/codes">Open repository folder</button>
+  <label id="fileLabel" class="status">or choose the workbook <input type="file" id="bookFile" accept=".xlsx"></label>
+  <label class="status">Sentences <select id="setChoice"></select></label>
+  <label class="status">Coder <input id="coder" placeholder="your name" autocomplete="off"></label>
+  <span id="status" class="status"></span>
+</header>
+<main id="main"><p class="empty">Click <b>Open repository folder</b> and choose the folder <b>llm_p_ci_interpretation</b>. The tool reads the workbook of the chosen set of sentences from <code>round2</code> and saves your codes in <code>validation_tool/codes</code>. The browser remembers the folder next time.<br><br>Type your name under <b>Coder</b>: each coder gets an own file.<br><br>In Safari or Firefox: choose the workbook file instead, and use "Download CSV".</p></main>
+
+<script>
+"use strict";
+var V = window.PciValidation;
+var chosenSet = "fresh", BOOK = "", folder = null;
+var data = null, codes = {}, pos = 0, coder = "", codesDir = null, writing = Promise.resolve();
+var $ = function (id) { return document.getElementById(id); };
+var esc = V.esc;
+function setStatus(text, cls) { var s = $("status"); s.textContent = text; s.className = "status " + (cls || ""); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function fileName() { return V.csvName(coder, data ? data.set : chosenSet); }
+function lsKey() { return "pci_codes_" + fileName(); }
+
+if (!window.showDirectoryPicker) { $("folderBtn").style.display = "none"; $("fileLabel").firstChild.textContent = "Choose the workbook "; }
+coder = lsGet("pci_coder") || ""; $("coder").value = coder;
+function chooseSet(s) { chosenSet = V.SETS[s] ? s : "fresh"; BOOK = V.SETS[chosenSet].book; $("setChoice").value = chosenSet; lsSet("pci_set", chosenSet); }
+$("setChoice").innerHTML = Object.keys(V.SETS).map(function (k) { return '<option value="' + k + '">' + V.esc(V.SETS[k].label) + "</option>"; }).join("");
+chooseSet(lsGet("pci_set") || "fresh");
+$("setChoice").addEventListener("change", function () {
+  var wanted = this.value;
+  commitNotes();
+  if (data && coder && !readyToLeave()) { this.value = chosenSet; return; }
+  chooseSet(wanted);
+  data = null; codes = {}; pos = 0;
+  $("main").innerHTML = '<p class="empty">Open the repository folder, or choose the workbook <code>' + esc(BOOK) + "</code>.</p>";
+  if (folder) openFolder(folder); else setStatus("", "");
+});
+
+// ---- workbook --------------------------------------------------------------------
+function loadWorkbook(buf, sourceName) {
+  data = V.buildData(XLSX.read(buf, { type: "array" }));
+  chooseSet(data.set);
+  setStatus("Loaded " + sourceName + ": " + data.items.length + " sentences" + (codesDir ? "; codes go to validation_tool/codes" : ""), "ok");
+  return loadCodes();
+}
+$("bookFile").addEventListener("change", function (ev) {
+  var f = ev.target.files[0]; if (!f) return;
+  f.arrayBuffer().then(function (buf) { return loadWorkbook(buf, f.name); })
+    .catch(function (e) { setStatus("Could not read the workbook: " + e.message, "warn"); });
+});
+
+// ---- repository folder (Chrome / Edge) -------------------------------------------
+function idb(mode, fn) {
+  return new Promise(function (res, rej) {
+    var r = indexedDB.open("pci_validation", 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore("handles"); };
+    r.onerror = function () { rej(r.error); };
+    r.onsuccess = function () {
+      var tx = r.result.transaction("handles", mode), st = tx.objectStore("handles"), q = fn(st);
+      tx.oncomplete = function () { res(q && q.result); }; tx.onerror = function () { rej(tx.error); };
+    };
+  });
+}
+
+// The repository folder: round2/<BOOK>, codes in validation_tool/codes.
+// A folder that holds the workbook itself also works: codes then go to its 'codes' subfolder.
+function openFolder(h) {
+  var bookHandle = null, base = null;
+  return h.getDirectoryHandle("round2").then(function (r2) { return r2.getFileHandle(BOOK); })
+    .then(function (fh) { bookHandle = fh; return h.getDirectoryHandle("validation_tool", { create: true }); },
+          function () { return h.getFileHandle(BOOK).then(function (fh) { bookHandle = fh; return h; }, function () { return null; }); })
+    .then(function (b) {
+      base = b;
+      if (!bookHandle) { setStatus("No round2/" + BOOK + " in folder '" + h.name + "': choose the folder llm_p_ci_interpretation", "warn"); return; }
+      return base.getDirectoryHandle("codes", { create: true }).then(function (cd) {
+        codesDir = cd; folder = h;
+        $("folderBtn").textContent = "Folder: " + h.name;
+        return bookHandle.getFile();
+      }).then(function (f) { return f.arrayBuffer().then(function (buf) { return loadWorkbook(buf, f.name); }); });
+    }).catch(function (e) { setStatus("Could not open the folder: " + e.message, "warn"); });
+}
+
+$("folderBtn").addEventListener("click", function () {
+  var btn = this;
+  if (btn.dataset.reconnect) {
+    var h = btn.handle;
+    h.requestPermission({ mode: "readwrite" }).then(function (p) { if (p === "granted") { delete btn.dataset.reconnect; openFolder(h); } });
+    return;
+  }
+  window.showDirectoryPicker({ mode: "readwrite" }).then(function (h) {
+    idb("readwrite", function (st) { return st.put(h, "repoFolder"); }).catch(function () {});
+    return openFolder(h);
+  }).catch(function () {});
+});
+
+(function startRememberedFolder() {
+  if (!(window.showDirectoryPicker && window.indexedDB)) return;
+  idb("readonly", function (st) { return st.get("repoFolder"); }).then(function (h) {
+    if (!h) return;
+    return h.queryPermission({ mode: "readwrite" }).then(function (p) {
+      if (p === "granted") return openFolder(h);
+      var btn = $("folderBtn"); btn.handle = h; btn.dataset.reconnect = "1";
+      btn.textContent = "Reconnect folder: " + h.name;
+      setStatus("Click 'Reconnect folder' to load the workbook", "");
+    });
+  }).catch(function () {});
+})();
+
+// ---- coder and saved codes -------------------------------------------------------
+function changeCoder() {
+  var v = $("coder").value.trim();
+  if (v === coder) return;
+  commitNotes();
+  coder = v; lsSet("pci_coder", coder);
+  if (data) loadCodes();
+}
+$("coder").addEventListener("change", changeCoder);
+$("coder").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); this.blur(); changeCoder(); } });
+
+function loadCodes() {
+  codes = {};
+  var mine = data, forCoder = coder;
+  if (!coder) { renderNoCoder(); return Promise.resolve(); }
+  var fromLs = {}; var s = lsGet(lsKey()); if (s) { try { fromLs = JSON.parse(s); } catch (e) {} }
+  var fromFile = codesDir ? codesDir.getFileHandle(fileName()).then(function (fh) { return fh.getFile(); })
+    .then(function (f) { return f.text(); }).then(V.csvToCodes).catch(function () { return {}; }) : Promise.resolve({});
+  return fromFile.then(function (ff) {
+    if (data !== mine || coder !== forCoder) return;   // another set or coder was chosen meanwhile
+    codes = V.mergeCodes(fromLs, ff);
+    pos = firstUncoded(0); if (pos < 0) pos = 0;
+    render();
+  });
+}
+
+function renderNoCoder() {
+  $("main").innerHTML = '<p class="empty">Type your name under <b>Coder</b> (top of the page) and press Enter. Each coder gets an own file, ' +
+    '<code>codes_&lt;name&gt;.csv</code>.</p>';
+  $("coder").focus();
+}
+
+function persist() {
+  lsSet(lsKey(), JSON.stringify(codes));
+  if (!codesDir) { setStatus("Kept in this browser; use Download CSV", ""); return; }
+  var csv = V.codesToCsv(coder, data.items, codes), name = fileName();
+  writing = writing.then(function () {
+    return codesDir.getFileHandle(name, { create: true })
+      .then(function (fh) { return fh.createWritable(); })
+      .then(function (w) { return w.write(csv).then(function () { return w.close(); }); })
+      .then(function () { setStatus("Saved " + name + " " + new Date().toLocaleTimeString(), "ok"); });
+  }).catch(function (e) { setStatus("NOT saved to folder: " + e.message + " (codes are kept in this browser)", "warn"); });
+}
+
+// ---- coding ----------------------------------------------------------------------
+function cur() { return data.items[pos]; }
+function isCoded(it) { var c = codes[it.rowid]; return !!(c && c.verdict); }
+function firstUncoded(from) {
+  for (var i = from; i < data.items.length; i++) if (!isCoded(data.items[i])) return i;
+  for (var j = 0; j < from; j++) if (!isCoded(data.items[j])) return j;
+  return -1;
+}
+function now() { return new Date().toISOString(); }
+
+function setVerdict(v) {
+  var it = cur();
+  if (!V.verdictAllowed(it, v)) return;
+  commitNotes();
+  var c = codes[it.rowid] || {};
+  if (!c.first_verdict) c.first_verdict = v;
+  c.verdict = v;
+  if (V.needsCategory(it, v)) {
+    if (V.categoryChoices(it, v, data.categories).indexOf(c.category) < 0) c.category = V.defaultCategory(it, v);
+  } else c.category = "";
+  c.saved_at = now();
+  codes[it.rowid] = c;
+  persist(); render();
+}
+
+function setCategory(val) {
+  var c = codes[cur().rowid]; if (!c) return;
+  c.category = val; c.saved_at = now(); persist(); render();
+}
+
+function commitNotes() {
+  var ta = $("notes"); if (!ta || !data || !coder) return;
+  var it = cur(), c = codes[it.rowid] || {}, v = ta.value;
+  if ((c.notes || "") === v) return;
+  c.notes = v; c.saved_at = now(); codes[it.rowid] = c;
+  persist();
+}
+
+// false when this sentence still needs a category
+function readyToLeave() {
+  var it = cur(), c = codes[it.rowid];
+  if (c && c.verdict && !V.humanCodes(it, c).complete) { setStatus("Choose a category first", "warn"); var s = $("cat"); if (s) s.focus(); return false; }
+  return true;
+}
+
+function go(i) {
+  if (!data || !coder) return;
+  commitNotes();
+  if (!readyToLeave()) return;
+  pos = Math.max(0, Math.min(data.items.length - 1, i));
+  render();
+}
+function goUncoded() {
+  commitNotes(); if (!readyToLeave()) return;
+  var i = firstUncoded(pos + 1);
+  if (i < 0) { setStatus("Every sentence is coded", "ok"); return; }
+  go(i);
+}
+
+// ---- screen ----------------------------------------------------------------------
+function verdictText(b, cat) { return b === true ? "Misinterpreted" + (cat ? " — " + cat : "") : b === false ? "Not misinterpreted" : "No verdict"; }
+
+function render() {
+  if (!data) return;
+  if (!coder) { renderNoCoder(); return; }
+  var it = cur(), c = codes[it.rowid] || {}, h = V.humanCodes(it, c), coded = !!c.verdict;
+  var partLabel = data.parts.filter(function (p) { return p.key === it.part; })[0].label;
+
+  var prog = data.parts.map(function (p) {
+    var all = data.items.filter(function (x) { return x.part === p.key; });
+    return "<span>" + p.label + ": " + all.filter(isCoded).length + " of " + all.length + "</span>";
+  }).join("");
+  var total = data.items.filter(isCoded).length;
+
+  var marks = [{ needles: V.statisticParts(it.statistic), cls: "stat" }];
+  var texts = [it.sentence, it.next_sentence];
+  marks.push({ needles: V.claimNeedles(it.model.quoted_claim, texts), cls: "mod" });
+  if (coded) marks.push({ needles: V.claimNeedles(it.claude.quoted_claim, texts), cls: "cla" });
+
+  var chips = String(it.statistic).split(/;\s*/).filter(Boolean).map(function (s) {
+    return '<span class="chip' + (/\[nonsignificant\]/i.test(s) ? " nonsig" : "") + '">' + esc(s) + "</span>";
+  }).join("");
+
+  var m = it.model;
+  var buttons = ["module_correct", "module_wrong", "wrong_category", "unsure"].map(function (v, i) {
+    var ok = V.verdictAllowed(it, v);
+    return '<button data-v="' + v + '"' + (c.verdict === v ? ' class="on"' : "") + (ok ? "" : " disabled") + '><kbd>' + (i + 1) + "</kbd>" + esc(V.VERDICTS[v]) + "</button>";
+  }).join("");
+
+  var catRow = "";
+  if (coded && V.needsCategory(it, c.verdict)) {
+    var choices = V.categoryChoices(it, c.verdict, data.categories);
+    catRow = '<div class="catRow"><label for="cat">' + (c.verdict === "wrong_category" ? "The right category" : "The misinterpretation the module missed") + '</label>' +
+      '<select id="cat"' + (c.category ? "" : ' class="missing"') + '><option value="">— choose —</option>' +
+      choices.map(function (k) { return "<option" + (k === c.category ? " selected" : "") + ">" + esc(k) + "</option>"; }).join("") + "</select></div>";
+  }
+
+  function other(name, o, extra) {
+    var agree = "";
+    if (h.human_misinterpreted !== "" && o.misinterpreted !== null) {
+      var same = (h.human_misinterpreted === "TRUE") === o.misinterpreted;
+      agree = same ? '<div class="agree">Same verdict as you</div>' : '<div class="disagree">Different verdict from you</div>';
+    }
+    return '<div><div class="who">' + name + "</div><div>" + esc(verdictText(o.misinterpreted, o.category)) + (o.certainty ? " (" + esc(o.certainty) + ")" : "") + "</div>" +
+      agree + (o.why ? '<div class="meta">' + esc(o.why) + "</div>" : "") + (extra || "") + "</div>";
+  }
+  var reveal = coded
+    ? '<div class="reveal">' + other("Claude (blind review)", it.claude, it.claude.quoted_claim ? '<div class="meta">Quoted (blue line in the text): “' + esc(it.claude.quoted_claim) + '”</div>' : "") +
+      other(it.third.label, it.third) + "</div>"
+    : '<div class="hidden">The other two judgments appear after you choose a verdict.</div>';
+
+  $("main").innerHTML =
+    '<div class="top"><span class="meta progress">' + prog + "<span>total " + total + " of " + data.items.length + "</span></span>" +
+      '<span class="meta">Coder: ' + esc(coder) + "</span></div>" +
+    '<div class="card">' +
+      '<div class="section"><span>' + partLabel + " · sentence " + it.order + " of " + data.items.length + " · " + esc(it.database) + " · " + esc(it.paper_id) + " · rowid " + esc(it.rowid) + "</span>" +
+        '<span>jump to <select id="jump">' + data.parts.map(function (p) { return '<option value="' + p.key + '"' + (p.key === it.part ? " selected" : "") + ">" + p.label + "</option>"; }).join("") + "</select></span></div>" +
+      '<div class="chips">' + chips + "</div>" +
+      '<p class="text">' + V.highlight(it.sentence, marks) + "</p>" +
+      (it.next_sentence ? '<p class="next"><b>Next sentence</b>' + V.highlight(it.next_sentence, marks) + "</p>" : '<p class="next"><b>Next sentence</b>(none)</p>') +
+      '<div class="module' + (m.misinterpreted ? " flag" : "") + '"><span class="lbl">Module</span><div class="verdict">' + esc(verdictText(m.misinterpreted, m.category)) + "</div>" +
+        (m.quoted_claim ? "<div>Quoted (red line in the text): “" + esc(m.quoted_claim) + "”</div>" : "") +
+        (m.explanation ? "<div>" + esc(m.explanation) + "</div>" : "") +
+        (m.feedback ? '<div class="meta">Feedback: ' + esc(m.feedback) + "</div>" : "") + "</div>" +
+      '<div class="buttons">' + buttons + "</div>" + catRow +
+      '<textarea id="notes" placeholder="Notes (optional)">' + esc(c.notes || "") + "</textarea>" +
+      reveal +
+      '<div class="nav"><button id="prev">← Previous</button><button id="uncoded">Next not coded</button><button id="next" class="primary">Next →</button></div>' +
+    "</div>" +
+    '<div class="footer top"><span class="meta">Keys: 1–4 verdict · Enter or → next · ← previous · U next not coded. Every click is saved at once.</span>' +
+      '<span><button id="download">Download CSV</button></span></div>';
+
+  $("prev").disabled = pos === 0; $("next").disabled = pos === data.items.length - 1;
+  $("prev").onclick = function () { go(pos - 1); };
+  $("next").onclick = function () { go(pos + 1); };
+  $("uncoded").onclick = goUncoded;
+  $("jump").onchange = function () {
+    var key = this.value, first = -1, firstOpen = -1;
+    data.items.forEach(function (x, i) { if (x.part === key) { if (first < 0) first = i; if (firstOpen < 0 && !isCoded(x)) firstOpen = i; } });
+    go(firstOpen >= 0 ? firstOpen : first);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".buttons button"), function (b) { b.onclick = function () { setVerdict(b.dataset.v); }; });
+  if ($("cat")) $("cat").onchange = function () { setCategory(this.value); };
+  $("notes").onchange = commitNotes;
+  $("download").onclick = function () { commitNotes(); download(); };
+}
+
+function download() {
+  var blob = new Blob([V.codesToCsv(coder, data.items, codes)], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+document.addEventListener("keydown", function (e) {
+  if (!data || !coder || !$("notes")) return;
+  var t = e.target.tagName;
+  if (t === "TEXTAREA" || t === "INPUT" || t === "SELECT") { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var map = { "1": "module_correct", "2": "module_wrong", "3": "wrong_category", "4": "unsure" };
+  if (map[e.key]) { e.preventDefault(); setVerdict(map[e.key]); }
+  else if (e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); go(pos + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); go(pos - 1); }
+  else if (e.key === "u" || e.key === "U") { e.preventDefault(); goUncoded(); }
+});
+
+window.addEventListener("beforeunload", commitNotes);
+</script>
+</body>
+</html>

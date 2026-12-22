@@ -1,0 +1,3 @@
+rowid,human_misinterpreted,human_category,rule
+2625,TRUE,nonsig_absence,"model-fit claims from p > .05 are in scope: ""found to fit the data well"" (p = .129)"
+3196,TRUE,nonsig_absence,"model-fit claims from p > .05 are in scope: calibration curve ""showed the validity"" (P > 0.05)"

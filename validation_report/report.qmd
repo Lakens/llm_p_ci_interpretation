@@ -1,0 +1,381 @@
+---
+title: "Development and validation of a Metacheck module that detects misinterpretations of *p* values and confidence intervals"
+author: "Daniel Lakens"
+date: last-modified
+bibliography: references.bib
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+    code-fold: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(knitr)
+source("code/analysis.R")
+
+p3 <- unflagged$part3
+p4 <- unflagged$part4
+n_flagged_parts <- part_n[["part1"]] + part_n[["part2"]]
+coded_12 <- sum(codes$part %in% c("part1", "part2"))
+r5e <- rounds[rounds$version == "5e", ]
+r5d <- rounds[rounds$version == "5d", ]
+r4  <- rounds[rounds$version == "4" & rounds$model == "gpt-oss:120b", ]
+fl <- function(v, k) flags[v, k]
+upper <- function(found, n) binom.test(found, n)$conf.int[2]
+stopifnot(p3$coded == p3$total)   # the text below assumes that part 3 is coded completely
+ns <- nonsig_scores[, "Version 5e"]
+ns_found <- ns[["found"]]
+ns_all <- ns[["found"]] + ns[["misses"]]
+os <- other_scores[, "Version 5e"]
+seconds <- function(p) {
+  t <- sort(as.POSIXct(codes$saved_at[codes$part == p], format = "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC"))
+  median(diff(as.numeric(t)))
+}
+type_count <- function(pattern) sum(grepl(pattern, errors_5e$type, fixed = TRUE))
+```
+
+## Summary {.unnumbered}
+
+The Metacheck module `stat_p_ci_interpretation` asks a large language model (LLM) whether a sentence that reports a *p* value or confidence interval misinterprets that statistic. The most common error is reading a nonsignificant result as showing that there is no effect. This report describes how the prompt was written, where the manually coded sentences came from, how well the module agrees with the human coder so far, and what is needed to complete the validation.
+
+The current version of the module (5e) was run on `r num(nrow(fresh))` sentences that were not used to write the prompt. It flagged `r fl("Version 5e", "flagged")` of them. The coder has judged `r fl("Version 5e", "coded")` of these flags, and `r fl("Version 5e", "right")` were right (`r pct(fl("Version 5e", "right") / fl("Version 5e", "coded"))`, 95% CI `r ci_text(fl("Version 5e", "right"), fl("Version 5e", "coded"))`).
+
+In sentences that report a *p* value above .05, where nearly all misinterpretations occur, version 5e found `r ns_found` of the `r ns_all` misinterpretations (`r pct(ns_found / ns_all)`, 95% CI `r ci_text(ns_found, ns_all)`). `r if (ns[["n"]] == nonsig_total) "All" else num(ns[["n"]])``r if (ns[["n"]] == nonsig_total) "" else " of the"` `r num(nonsig_total)` sentences of this kind `r if (ns[["n"]] == nonsig_total) "have been coded" else "have a clear code"`.
+
+How many misinterpretations the module misses in the other sentences is not yet known. Almost all of these sentences report only significant *p* values, or only a confidence interval. Just `r p4$coded` of the `r num(p4$total)` that nobody flagged have been coded. @sec-improve lists what remains to be done.
+
+## What the module checks
+
+A *p* value above the alpha level means that the test did not reject the null hypothesis. It does not show that the effect is absent, because the data can remain compatible with effects that matter. Reading a nonsignificant result as the absence of an effect is common in the literature [@murphy2025], and many other misinterpretations of *p* values and confidence intervals have been described [@greenland2016; @morey2016].
+
+The module works in four steps:
+
+1. **Find sentences.** Metacheck finds each sentence that reports a *p* value or a confidence interval, and adds the next sentence, because a conclusion is often drawn there.
+2. **Label significance in code.** Each *p* value is labelled significant or nonsignificant at the .05 level by the code, so that the LLM does not have to compare numbers.
+3. **Ask the LLM two separate questions.** The *absence check* looks for nonsignificant results that are read as showing no effect or no difference. It is skipped when every *p* value in the sentence is significant. The *definition check* looks for incorrect statements about what a *p* value or confidence interval means.
+4. **Decide in code.** In the absence check the LLM does not give a verdict. It quotes the relevant words and classifies the form of the claim. Fixed rules then turn these answers into a verdict and a category.
+
+The categories the module can assign are described in full in @sec-prompt. Four of them cover almost all cases found in practice:
+
+- `nonsig_absence`: a nonsignificant result read as no effect, no difference, or equal groups ("the groups did not differ", *p* = .41).
+- `nonsig_not_found`: the study is said not to have found the effect, without the word "significant" ("no difference was found"). This wording can be defended, so the feedback is milder, and on its own it does not turn the result of the module red.
+- `p_no_evidence`: a nonsignificant result read as no evidence or no support for a hypothesis. *P* values are not measures of evidence [@lakens2022].
+- `p_other`: another incorrect statement about what a *p* value is or means.
+
+## Where the sentences came from {#sec-data}
+
+### Round 1: a first check in one journal
+
+In September 2026 the first version of the module was run on 220 papers from *Psychological Science*, with the model DeepSeek V4.1 Flash. A stratified sample of `r nrow(round1)` sentences was judged a second time by Claude, an LLM made by Anthropic. The module had given a verdict on `r sum(r1_ok)` of these sentences, and the two agreed on `r r1_agree` (`r pct(r1_agree / sum(r1_ok), 1)`). No human judged these sentences. The papers were from one journal, so a larger and broader sample was drawn for round 2.
+
+### Round 2: sentences from 18 paper databases
+
+The sampling frame was `r num(sum(frame$papers))` papers in `r nrow(frame)` databases, which cover psychology, medicine, dentistry, ecology, biology, sports science and general journals. The module found `r num(sum(frame$sentences))` sentences with a *p* value or confidence interval in them. From each database, 100 papers were drawn at random for a **test set** and 100 other papers for a **development set**, among papers with at least two such sentences. Two sentences were then drawn at random from each paper. Both sets therefore have 3,600 sentences, and no paper is in both. *Psychological Science* papers used in round 1 were left out.
+
+The development set was divided at random into 10 batches of 360 sentences. @tbl-sets shows how each set was used.
+
+```{r}
+#| label: tbl-sets
+#| tbl-cap: "The sets of sentences and what each was used for."
+kable(data.frame(
+  Set = c("Round 1", "Development, batches 1 to 3", "Test set", "Development, batches 4 to 10 (the fresh set)"),
+  Sentences = num(c(nrow(round1), nrow(dev), nrow(test), nrow(fresh))),
+  Use = c("First check of version 1",
+          "Writing the rules and versions 2 to 4 of the prompt",
+          "Test of version 4; the coded sentences were then used to write versions 5 to 5e",
+          "Test of versions 5d and 5e"),
+  `Coded by the human coder` = c("0", "0", num(nrow(codes_test)), num(nrow(codes_raw))),
+  check.names = FALSE), align = "lrlr")
+```
+
+The test set was meant to be used only once. After version 4 had been tested, the coded test sentences showed which errors the module made, and these sentences were used to improve the prompt. The test set can therefore no longer give an unbiased estimate for later versions. Batches 4 to 10 of the development set had not been used for anything, so they became the **fresh set** on which the final comparison is based.
+
+## How the prompt was written {#sec-development}
+
+### The rules
+
+The researcher decided what counts as a misinterpretation, one rule at a time, when sentences came up for which the existing rules gave no clear answer. The rules were written down and given to the LLMs that made the reference judgments (folder `review_rules/`). The main decisions are:
+
+- Wording that keeps the statistical meaning is correct: "did not differ significantly", "no statistical difference", "not reliable".
+- "Similar", "comparable" and "equal" are absence claims when they rest on a nonsignificant result.
+- "Significant in A, but not in B" is correct, because "significant" carries over to B.
+- A conclusion in the next sentence counts. "Did not differ significantly (*p* = .41). Thus, both groups were equally skilled" is a misinterpretation.
+- A Bayes factor that is only reported next to the *p* value does not make an absence claim correct. A claim that is explicitly drawn from a Bayes factor, or from an equivalence test, is out of scope.
+- "Marginally significant" and "trend" are left to another Metacheck module. When this module flags such a sentence anyway, the coder counts the flag as right.
+
+Three rules changed while the fresh set was being coded, after the module had been run. First, claims that a model fits, or that an assumption holds, because *p* > .05 were out of scope and are now misinterpretations. Second, "no large differences", concluded from *p* > .05, is now a misinterpretation, because "large" is not defined. Third, a flag on "marginally significant" now counts as right. **The prompt of version 5e does not contain the first two changes yet.**
+
+### The versions
+
+The prompts were written with the help of Claude Code, and the researcher decided on the changes. @tbl-versions lists the versions. The complete source code of each version is in the folder `prompt/`, and the prompt of version 5e is printed in @sec-prompt.
+
+| Version | Date (2026) | Main change |
+|:--|:--|:----------|
+| 1 | September | One prompt for all categories |
+| 2 | 15 November | Two separate checks (absence and definition); significance labelled in code |
+| 3 | 15 November | One category for absence claims; exclusions placed before the list of wrong wording |
+| 4 | 15 November | A check of the exact words at the end; new category `p_no_evidence` |
+| 5 | 22 December | The LLM classifies the form of the claim, and code decides the verdict; a Bayes factor next to the *p* value no longer excuses a claim |
+| 5c | 22 December | New category `nonsig_not_found`; clearer names for the forms; two fixed checks in code |
+| 5d | 22 December | The LLM must find every phrase about each nonsignificant result, and classify the most serious one |
+| 5e | 22 December | "But not in B" takes the meaning of the clause it continues |
+
+: The versions of the prompt. Version 5b was a draft that was not run on the coded sentences. {#tbl-versions}
+
+### Versions 1 to 4: compared with Claude
+
+Versions 2 to 4 were written with development batches 1 and 2. Claude judged these sentences without seeing the module's answers, and the disagreements showed where the prompt or the rules had to change. Batch 3 was not used to write the rules, and served as a first test. The model was `gpt-oss:20b` [@openai2025], an open model that can run on a university's own computers. The runs in @tbl-dev were made with a draft of version 4. The final version 4 differs from it only in the category given to some flagged sentences.
+
+```{r}
+#| label: tbl-dev
+#| tbl-cap: "Version 4 compared with Claude's judgments on the development batches."
+kable(data.frame(
+  Batch = dev_table$batch,
+  Use = c("Used to write the rules", "Used to write the rules", "Not used to write the rules"),
+  Sentences = dev_table$n,
+  Agreement = sprintf("%d (%s)", dev_table$right, pct(dev_table$right / dev_table$n, 1)),
+  `Flagged only by the module` = dev_table$false_alarms,
+  `Flagged only by Claude` = dev_table$misses, check.names = FALSE), align = "llrrrr")
+```
+
+On the test set, version 4 agreed with Claude on `r num(test_claude[["agree"]])` of `r num(test_claude[["n"]])` sentences (`r pct(test_claude[["agree"]] / test_claude[["n"]], 1)`). This percentage gives a favourable impression, because most sentences contain no misinterpretation. Version 4 found `r test_claude[["found"]]` of the `r test_claude[["found"]] + test_claude[["misses"]]` misinterpretations according to Claude (`r pct(test_claude[["found"]] / (test_claude[["found"]] + test_claude[["misses"]]))`), and `r test_claude[["found"]]` of its `r test_claude[["found"]] + test_claude[["false_alarms"]]` flags were right (`r pct(test_claude[["found"]] / (test_claude[["found"]] + test_claude[["false_alarms"]]))`).
+
+A second Claude model (Fable 5.2) judged the whole test set under the same rules, and agreed with the first review on `r num(test_reviews_agree)` of the `r num(nrow(test))` sentences. This shows that LLMs apply the written rules consistently. It does not show that they apply them as a person would.
+
+### Versions 5 to 5e: compared with the human coder
+
+The researcher then coded `r nrow(codes_test)` sentences of the test set: all `r sum(codes_test$part == "part1")` on which the module, Claude and Fable did not all agree, all `r sum(codes_test$part == "part2")` that all three had flagged, and `r sum(!codes_test$part %in% c("part1", "part2"))` others. The coder could decide on `r nrow(p1)` of the disagreements, and agreed with the module on `r test_part1[["model"]]` of those, with Claude on `r test_part1[["claude"]]`, and with Fable on `r test_part1[["fable"]]`. The Claude judgments are therefore useful for finding difficult sentences, but they cannot replace human codes.
+
+Two kinds of errors stood out. The module missed conclusions that followed correct wording ("not significant, so the groups were equal"), and it wrongly flagged sentences in which "significant" applied to the whole sentence. Versions 5 to 5e were written to solve these problems. Each was run on the larger model `gpt-oss:120b`, on a computer of SURF, the IT cooperative of Dutch education and research. The versions were run on two groups of sentences:
+
+- the `r nrow(codes_rounds)` coded test sentences on which the coder was not unsure (@tbl-rounds);
+- `r length(set_b)` test sentences that nobody had flagged before, to see whether a new version starts to flag correct sentences.
+
+Before version 5 was scored, `r nrow(read_text("data/recode_test_set.csv"))` codes were changed to follow the new rules about "not found" wording and about conclusions in the next sentence. These changes are listed in `data/recode_test_set.csv`, and the original codes were kept.
+
+```{r}
+#| label: tbl-rounds
+#| tbl-cap: "Prompt versions compared with the human codes on the coded test sentences. These sentences were used to improve the prompt, so the table shows progress during development and not the accuracy of the module."
+kable(data.frame(
+  Version = rounds$version, Model = rounds$model,
+  Agreement = sprintf("%d of %d (%s)", rounds$agree, rounds$n, pct(rounds$agree / rounds$n)),
+  `False alarms` = rounds$false_alarms, Misses = rounds$misses,
+  `Flags among the sentences nobody flagged` = rounds$set_b, check.names = FALSE), align = "llrrrr")
+```
+
+Two remarks help to read @tbl-rounds. The first row cannot be compared fairly with the others, because `r sum(codes_rounds$part == "part2")` of the `r nrow(codes_rounds)` sentences were selected precisely because version 4 on `gpt-oss:20b` had flagged them. And small differences mean little. Between versions 5d and 5e, `r changed_5e[["fixed"]]` errors disappeared and `r changed_5e[["new"]]` new ones appeared, although mainly one rule was changed. Versions 5d and 5e did equally well here, so both were run on the fresh set.
+
+## How the fresh set was coded {#sec-coding}
+
+Versions 5d and 5e judged all `r num(nrow(fresh))` sentences of the fresh set. Claude (Opus 5.6) judged them as well, in parts of 90 sentences, following the written rules and without seeing the module's answers.
+
+The human codes were made by one coder, the researcher, with a small web page that is included in the folder `validation_tool/` (@fig-tool). For each sentence it shows the statistic, the sentence, the next sentence, and the verdict of the module. The coder chooses "module correct", "module wrong", "right flag, wrong category" or "unsure". Four choices in the design are meant to reduce bias:
+
+- The verdict shown is from version 5d or 5e, chosen at random for each sentence, and the page does not say which. The coding can therefore not favour one of the two.
+- The verdicts of Claude and of the other version appear only after the coder has chosen.
+- The coder can still change a verdict, but the first verdict is saved too. This happened for `r sum(codes$first_verdict_changed)` of the `r nrow(codes)` sentences.
+- Within each part, the sentences are in a random order that is the same for every coder. The first sentences coded in a part are therefore a random sample of that part.
+
+![The validation tool, after a verdict was chosen. The statistic is marked in yellow, and the words the module and Claude quote are underlined in red and blue.](figures/validation_tool.png){#fig-tool fig-alt="Web page with one sentence from a paper, the verdict and explanation of the module, four buttons for the coder's verdict, and below these the judgments of Claude and of the other version of the module."}
+
+The sentences are divided into four parts, so that the sentences most likely to show errors are coded first (@tbl-parts).
+
+```{r}
+#| label: tbl-parts
+#| tbl-cap: "The four parts of the fresh set, and the number of sentences coded so far."
+kable(data.frame(
+  Part = 1:4,
+  Content = c("Versions 5d and 5e and Claude do not all agree", "All three flagged the sentence",
+              "None flagged it; the sentence has a *p* value above .05",
+              "None flagged it; the other sentences"),
+  Sentences = num(as.integer(part_n)),
+  Coded = as.integer(table(factor(codes$part, paste0("part", 1:4)))),
+  Unsure = as.integer(table(factor(unsure$part, paste0("part", 1:4))))), align = "rlrrr")
+```
+
+`r if (coded_12 < n_flagged_parts) sprintf("%d %s not been coded in parts 1 and 2.", n_flagged_parts - coded_12, if (n_flagged_parts - coded_12 == 1) "sentence has" else "sentences have")` Sentences on which the coder was unsure are left out of the results. The codes of two sentences (2625 and 3196) were changed for the analysis, because they had been coded before the rule about model fit was settled. They are listed in `data/recode_fresh_set.csv`. With the original codes, version 5d agrees with the coder on `r raw_scores["agree", "Version 5d"]` and version 5e on `r raw_scores["agree", "Version 5e"]` of the `r nrow(done)` coded sentences, instead of `r overall["agree", "Version 5d"]` and `r overall["agree", "Version 5e"]`.
+
+## Agreement with the human coder {#sec-results}
+
+### Are the flags right?
+
+This question can be answered well, because `r if (coded_12 == n_flagged_parts) "every" else "almost every"` sentence flagged by one of the judges has been coded (@tbl-flags).
+
+```{r}
+#| label: tbl-flags
+#| tbl-cap: "Flags that the human coder judged to be right, in the fresh set. The confidence intervals treat the sentences as independent."
+kable(data.frame(
+  Judge = rownames(flags), `Sentences flagged` = flags[, "flagged"], `Flags coded` = flags[, "coded"],
+  `Flags right` = flags[, "right"], `Percentage right` = pct(flags[, "right"] / flags[, "coded"]),
+  `95% CI` = sapply(rownames(flags), function(j) ci_text(flags[j, "right"], flags[j, "coded"])),
+  `False alarms` = flags[, "coded"] - flags[, "right"], check.names = FALSE), row.names = FALSE, align = "lrrrrrr")
+```
+
+Version 5e gives one false alarm for about every `r round(nrow(fresh) / overall["false_alarms", "Version 5e"])` sentences it checks. When all three judges flagged a sentence, the coder agreed in `r part_scores("v5e")["part2", "found"]` of `r part_scores("v5e")["part2", "n"]` cases.
+
+The human codes contain `r sum(done$human)` misinterpretations. Of these, `r sum(done$human_category[done$human] == "nonsig_absence")` are `nonsig_absence`, `r sum(done$human_category[done$human] == "p_no_evidence")` are `p_no_evidence`, and `r sum(done$human_category[done$human] == "nonsig_not_found")` are `nonsig_not_found`. Only `r sum(!done$human_category[done$human] %in% c("nonsig_absence", "p_no_evidence", "nonsig_not_found"))` belong to any of the other categories, which concern the meaning of *p* values and confidence intervals.
+
+### Which misinterpretations are missed?
+
+@tbl-part1 shows the sentences on which the judges disagree. These are the most difficult sentences, so the agreement in this table says nothing about the agreement in general. It does show how the judges compare with each other.
+
+```{r}
+#| label: tbl-part1
+#| tbl-cap: "Agreement with the human coder in part 1 of the fresh set, the sentences on which the judges disagree."
+x <- t(sapply(judges, function(v) part_scores(v)["part1", ]))
+kable(data.frame(Judge = rownames(x),
+  Agreement = sprintf("%d of %d (%s)", x[, "agree"], x[, "n"], pct(x[, "agree"] / x[, "n"])),
+  `Misinterpretations found` = sprintf("%d of %d", x[, "found"], x[, "found"] + x[, "misses"]),
+  `False alarms` = x[, "false_alarms"], Misses = x[, "misses"], check.names = FALSE), align = "lrrrr", row.names = FALSE)
+```
+
+Claude judged the sentences before model-fit tests and assumption checks were in scope, so some of its misses are the result of the old rule and not of its judgment.
+
+The two versions of the module give a different verdict on `r nrow(differ)` coded sentences. Version 5e is right on `r right_5e` of these and version 5d on `r nrow(differ) - right_5e`, which is no clear difference (sign test, *p* = `r sub("^0", "", formatC(binom.test(right_5e, nrow(differ))$p.value, format = "f", digits = 2))`). The same sentences give a small check of whether the coder followed the verdict on the screen: the coder agreed with the version that was shown on `r sided_with_shown` of the `r nrow(differ)`. With so few sentences, such an influence cannot be ruled out.
+
+Misinterpretations that all three judges missed can only be found in parts 3 and 4. **Part 3 has now been coded completely, and the coder found `r if (p3$found == 0) "no misinterpretations" else p3$found` in its `r p3$total` sentences.** This makes it possible to say what share of all misinterpretations is found, but only for sentences with a *p* value above .05 (@tbl-nonsig).
+
+```{r}
+#| label: tbl-nonsig
+#| tbl-cap: "Sentences in the fresh set with a *p* value above .05: misinterpretations found, and flags that were right."
+x <- t(nonsig_scores)
+m <- x[, "found"] + x[, "misses"]
+f <- x[, "found"] + x[, "false_alarms"]
+kable(data.frame(Judge = rownames(x),
+  `Misinterpretations found` = sprintf("%d of %d (%s)", x[, "found"], m, pct(x[, "found"] / m)),
+  `95% CI` = mapply(ci_text, x[, "found"], m),
+  `Flags right` = sprintf("%d of %d (%s)", x[, "found"], f, pct(x[, "found"] / f)),
+  `95% CI ` = mapply(ci_text, x[, "found"], f), check.names = FALSE), row.names = FALSE, align = "lrrrr")
+```
+
+Two remarks belong with this result. First, the sentences of part 3 were coded quickly, with a median of `r round(seconds("part3"), 1)` seconds per sentence, against `r round(seconds("part1"))` seconds in part 1. Most of these sentences are easy to judge, because they say "no significant difference" or only report numbers. As a check, Claude read all sentences of part 3 again after the coding, with long sentences shortened, and knowing that they had been coded as correct. It agreed with the code of all but `r nrow(questions)` sentences, which are listed in @tbl-questions. The coder looked at these again and decided that none of them is a misinterpretation, so the codes were kept. This decision has little influence on the result: if all `r nrow(questions)` were counted as misinterpretations, version 5e would have found `r pct(ns_found / (ns_all + nrow(questions)))` instead of `r pct(ns_found / ns_all)`.
+
+```{r}
+#| label: tbl-questions
+#| tbl-cap: "Sentences in part 3 that Claude questioned. The coder kept the code \"correct\" for all of them."
+kable(data.frame(Row = questions$rowid, `How clear` = questions$strength, Reason = gsub("p (>|=) ", "*p* \\1 ", questions$reason), check.names = FALSE), align = "lll")
+```
+
+Second, the result does not hold for the other sentences. Among the coded sentences without a *p* value above .05 there are only `r os[["found"]] + os[["misses"]]` misinterpretations. Version 5e found `r os[["found"]]` of these, and `r os[["false_alarms"]]` of its `r os[["found"]] + os[["false_alarms"]]` flags were wrong. In part 4, `r p4$coded` of the `r num(p4$total)` sentences have been coded, which says almost nothing. @tbl-part4 shows how much depends on what is still hidden there.
+
+```{r}
+#| label: tbl-part4
+#| tbl-cap: "Share of all misinterpretations in the fresh set that version 5e finds, for different numbers of misinterpretations in part 4 that nobody flagged. These numbers are assumptions, not results."
+share <- c(0, .005, .01, .02)
+extra <- round(share * p4$total)
+kable(data.frame(`Assumed share of part 4` = pct(share, 1), `Misinterpretations in part 4` = extra,
+  `Found by version 5e in the whole fresh set` = pct(sensitivity(p3$found + extra)), check.names = FALSE), align = "rrr")
+```
+
+### What kind of errors remain?
+
+@tbl-errors groups the errors of version 5e in the coded sentences. Claude Code made this grouping by reading the sentences; the coder has not checked it. All these sentences are printed in @sec-errors.
+
+```{r}
+#| label: tbl-errors
+#| tbl-cap: "The errors of version 5e in the coded sentences of the fresh set."
+e <- as.data.frame(table(Error = errors_5e$error, Type = errors_5e$type), stringsAsFactors = FALSE)
+e <- e[e$Freq > 0, ]
+e <- e[order(e$Error, -e$Freq), ]
+kable(data.frame(Error = ifelse(e$Error == "miss", "Miss", "False alarm"), Type = e$Type, Sentences = e$Freq), align = "llr", row.names = FALSE)
+```
+
+The two problems that versions 5 to 5e were written to solve are smaller, but they have not disappeared. Correct wording with "significant" still leads to `r type_count("Correct wording")` false alarms, and `r type_count("followed by a conclusion")` conclusions after correct wording are still missed. The `r type_count("Model fit")` misses about model fit are expected, because the prompt still says that model-fit tests are out of scope.
+
+## How the validation can be improved {#sec-improve}
+
+### To complete this validation
+
+1. **Code a random sample of part 4.** This is now the largest gap. Because the part is so large, a small sample still leaves room for many missed misinterpretations (@tbl-sample). At least 300 sentences are advisable. In most of these sentences every *p* value is significant (`r pct(mean(fresh$stratum[fresh$part == "part4"] == "sig"))`), so few misinterpretations are expected, but this has to be shown.
+2. **Add examples to the rule about model fit.** Two sentences with a claim that a model fits (2625 and 3196) are counted as misinterpretations, but a very similar sentence (2626, "fitted the data adequately") was judged to be correct. The coder regards some of these sentences as edge cases, on which either code can be defended. A few clear examples of both kinds would make the rule easier to apply, for a second coder and for the LLM.
+`r if (nrow(unsure) + n_flagged_parts - coded_12 > 0) paste0("3. **Finish parts 1 and 2.** ", if (coded_12 < n_flagged_parts) paste0("Not coded yet: ", n_flagged_parts - coded_12, ". "), if (nrow(unsure) > 0) paste0("Marked \"unsure\": ", nrow(unsure), "."))`
+
+```{r}
+#| label: tbl-sample
+#| tbl-cap: "What a random sample of part 4 can show if no misinterpretation is found in it."
+n <- c(100, 200, 300, 500, 1000)
+u <- sapply(n, function(k) upper(0, k))
+kable(data.frame(`Sentences coded` = num(n), `Upper limit of the 95% CI` = pct(u, 1),
+  `Misinterpretations that part 4 could still contain` = ceiling(u * (p4$total - n)), check.names = FALSE), align = "rrr")
+```
+
+### To get a better estimate of the accuracy
+
+1. **Add the new rules to the prompt and test again on new sentences.** Model-fit tests, assumption checks and "no large differences" must be added to the prompt. As soon as the errors in this report are used to change the prompt, the fresh set can no longer be used to test the next version. New sentences are easy to get: `r num(sum(frame$papers_with_two_or_more))` papers in the sampling frame have at least two suitable sentences, and only 3,600 papers have been used in round 2.
+2. **Add a second coder.** All codes come from one person, who also wrote the rules. A second person should code a random selection of sentences with the written rules, after which the agreement between the coders can be calculated.
+3. **Code some sentences without showing the module's verdict.** The coder now sees the verdict and its explanation before deciding, which can make agreement higher than it would otherwise be.
+4. **Settle the rules before coding.** Some rules changed during the coding. The next set should be coded with a fixed set of rules.
+
+### To test what has not been tested
+
+1. **The definition categories.** Incorrect definitions of *p* values and confidence intervals are too rare in a random sample to say how well the module finds them. A sample of sentences with words such as "probability", "chance" or "confident" near a *p* value or confidence interval would contain more of them.
+2. **The smaller model.** Versions 5 to 5e were only run on `gpt-oss:120b`. If users will run the module with `gpt-oss:20b`, or with another model, the results must be checked for that model.
+3. **Variation between runs.** Running the same version several times would show how often the verdict changes without any change in the prompt.
+4. **Finding the sentences.** This validation starts from sentences that the module found. *P* values in tables are not checked, and *p* values without a decimal point ("*p* = 1") are not found.
+5. **Whole papers.** Two sentences were drawn per paper, and every database counted equally. The results describe this sample of sentences. They do not show how often a complete paper gets at least one false alarm, which matters more to an author who uses Metacheck.
+
+## Conclusion
+
+The flags of version 5e are mostly right: the coder agreed with `r pct(fl("Version 5e", "right") / fl("Version 5e", "coded"))` of them, on sentences that were not used to write the prompt. In sentences with a *p* value above .05, for which the module was mainly built, it found `r pct(ns_found / ns_all)` of the misinterpretations according to one human coder. How well it finds errors in sentences with only significant *p* values or only confidence intervals is not known yet. Coding a random sample of part 4 is the next step, followed by a test on new sentences after the new rules have been added to the prompt.
+
+## Reproducibility {.unnumbered}
+
+All numbers in this report are calculated from the files in the folder `data/` when the report is rendered. The LLM output itself is included as data, because running the models again requires a computer with a large graphics card and can give slightly different answers. The complete model output and the scripts that ran the models are kept in the development repository, `Lakens/llm_p_ci_interpretation`. Claude Code wrote the analysis code and a first draft of this report. This report was rendered with `r R.version.string`.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
+
+## Appendix: the prompt of version 5e {#sec-prompt}
+
+```{r}
+#| label: read-prompt
+#| include: false
+module <- new.env()
+sys.source("prompt/stat_p_ci_interpretation_v5e.R", module)
+prompt <- module$.p_ci_v5_prompts()
+show_text <- function(x) cat('<pre style="white-space: pre-wrap; font-size: 0.8em;">', gsub("\n", "&#10;", htmltools::htmlEscape(x), fixed = TRUE), "</pre>\n\n", sep = "")
+```
+
+The texts below are read from the source code of the module. For each sentence, the module sends the statistic with its label, the sentence and the next sentence. The model was run with temperature 0 and with low reasoning effort. When a sentence got no usable answer, it was sent again, up to three times, at temperature 1.
+
+### The absence check
+
+```{r}
+#| results: asis
+show_text(prompt$absence)
+```
+
+### The definition check
+
+```{r}
+#| results: asis
+show_text(prompt$definition)
+```
+
+## Appendix: all errors of version 5e in the coded sentences {#sec-errors}
+
+```{r}
+#| results: asis
+errors_5e <- errors_5e[order(errors_5e$error, errors_5e$type, as.integer(errors_5e$rowid)), ]
+tab <- data.frame(
+  Row = errors_5e$rowid,
+  Error = ifelse(errors_5e$error == "miss", "Miss", "False alarm"),
+  Type = errors_5e$type,
+  Statistic = htmltools::htmlEscape(errors_5e$statistic),
+  `Sentence and next sentence` = paste0(htmltools::htmlEscape(errors_5e$sentence),
+    ifelse(is.na(errors_5e$next_sentence), "", paste0("<br><em>Next:</em> ", htmltools::htmlEscape(errors_5e$next_sentence)))),
+  check.names = FALSE)
+cat('::: {style="font-size: 0.8em;"}\n\n```{=html}\n')
+cat(kable(tab, format = "html", escape = FALSE, row.names = FALSE), sep = "\n")
+cat("\n```\n\n:::\n")
+```

@@ -1,0 +1,5 @@
+rowid,strength,reason
+2626,clear,"Model fit claimed from p > .05: ""fitted the data adequately"" (p = .169). Same rule and same paper as sentence 2625."
+2777,clear,"""Demonstrates no substantial enhancement"" (p = .916). Follows the wording ""no large differences"", which the rules now count as a misinterpretation."
+1944,borderline,"""With homogeneity of variance assumed"" (Levene's test, p > .05). An assumption check, but ""assumed"" is weaker than ""the variances were equal""."
+2584,borderline,"""Assuming HWE (the locus does not deviate significantly ..., P = 1.00)"". The test result is worded correctly, but the assumption is then used."

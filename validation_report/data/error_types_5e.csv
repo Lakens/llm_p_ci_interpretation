@@ -1,0 +1,34 @@
+rowid,error,type
+1149,false alarm,Correct wording with 'significant' or 'statistical'
+1826,false alarm,Correct wording with 'significant' or 'statistical'
+2386,false alarm,Correct wording with 'significant' or 'statistical'
+3011,false alarm,Correct wording with 'significant' or 'statistical'
+3183,false alarm,Correct wording with 'significant' or 'statistical'
+3260,false alarm,Correct wording with 'significant' or 'statistical'
+3312,false alarm,Correct wording with 'significant' or 'statistical'
+3595,false alarm,Correct wording with 'significant' or 'statistical'
+1215,false alarm,"Sentence, caption or table that only reports a statistic"
+1334,false alarm,"Sentence, caption or table that only reports a statistic"
+1486,false alarm,"Sentence, caption or table that only reports a statistic"
+1706,false alarm,"Sentence, caption or table that only reports a statistic"
+3220,false alarm,"Sentence, caption or table that only reports a statistic"
+1318,false alarm,"Sentence, caption or table that only reports a statistic"
+1414,false alarm,Claim about something other than the errors the module looks for
+1490,false alarm,Claim about something other than the errors the module looks for
+2326,false alarm,Claim about something other than the errors the module looks for
+2633,false alarm,Claim about something other than the errors the module looks for
+2735,false alarm,Claim about something other than the errors the module looks for
+2764,false alarm,Claim about something other than the errors the module looks for
+1763,false alarm,Wording the coder accepted
+2260,false alarm,Wording the coder accepted
+1686,miss,"Correct 'not significant', followed by a conclusion of no effect"
+2049,miss,"Correct 'not significant', followed by a conclusion of no effect"
+3427,miss,"Correct 'not significant', followed by a conclusion of no effect"
+3542,miss,"Correct 'not significant', followed by a conclusion of no effect"
+2319,miss,Direct statement of no effect or equal groups
+2420,miss,Direct statement of no effect or equal groups
+3049,miss,Direct statement of no effect or equal groups
+3147,miss,Direct statement of no effect or equal groups
+2625,miss,Model fit claimed from p > .05
+3196,miss,Model fit claimed from p > .05
+1317,miss,p value read as ruling out chance
