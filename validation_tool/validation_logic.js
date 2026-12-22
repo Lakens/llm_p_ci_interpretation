@@ -1,15 +1,34 @@
-// validation_logic.js — reads the coding workbook (round2/round2_test_for_coding.xlsx), puts the
+// validation_logic.js — reads a coding workbook (round2/round2_fresh_for_coding.xlsx or
+// round2/round2_test_for_coding.xlsx), puts the
 // sentences in coding order, turns a verdict on the module into human codes, and writes/reads the
 // coder's CSV. Used by validation_tool.html; also loadable in Node for testing.
 (function (root) {
   "use strict";
 
-  var SEED = "p_ci_round2_test";   // same order for every coder
+  // The two sets of sentences. Their rowids overlap (both run from 1 to 3,600), so each set has
+  // its own code file. The seed gives the same order for every coder.
+  // In the fresh set the third judgment is the other version of the module instead of Fable's review.
+  var SETS = {
+    fresh: { label: "Fresh set (batches 4-10)", book: "round2_fresh_for_coding.xlsx", seed: "p_ci_round2_fresh", prefix: "codes_fresh_" },
+    test:  { label: "Test set (parts 1 and 2 coded in December)", book: "round2_test_for_coding.xlsx", seed: "p_ci_round2_test", prefix: "codes_" }
+  };
   var PARTS = [
-    { key: "part1", label: "Part 1" },   // module, Claude and Fable do not all agree (133)
-    { key: "part2", label: "Part 2" },   // all three flagged (186)
-    { key: "part3", label: "Part 3" }    // all three: not misinterpreted (3,281), a random sample to code
+    { key: "part1", label: "Part 1" },   // the three judgments do not all agree (test set: 133)
+    { key: "part2", label: "Part 2" },   // all three flagged (test set: 186)
+    { key: "part3", label: "Part 3" },   // none of the three flagged, with a p value above .05 (test set: 509)
+    { key: "part4", label: "Part 4" }    // none of the three flagged, the rest (test set: 2,772): only significant p values, CI only, unclear
   ];
+
+  // Does the sentence report a p value above .05? Either a p value the module labelled
+  // "[nonsignificant]", or an unlabelled one written as "p = 0.82", "p > .1", "p-value = .917".
+  function hasNonsigP(statistic) {
+    return String(statistic || "").split(/;\s*/).some(function (s) {
+      if (/\[nonsignificant\]/i.test(s)) return true;
+      if (/\[significant\]/i.test(s)) return false;
+      var m = /\bp(?:[\s-]*values?)?\s*(=|>|\u2265|>=)\s*(\d*\.?\d+)/i.exec(s);
+      return !!m && Number(m[2]) > 0.05 && Number(m[2]) <= 1;
+    });
+  }
 
   // Random order that is the same every time (seeded by text).
   function seededShuffle(list, seedText) {
@@ -42,9 +61,11 @@
     if (!raw.length) throw new Error("the workbook has no sheet 'to_code' (or it is empty)");
     var categories = rows(wb, "lists").map(function (r) { return txt(r.category).trim(); }).filter(Boolean);
 
+    var set = "other_misinterpreted" in raw[0] ? "fresh" : "test", third = set === "fresh" ? "other_" : "fable_";
+
     var items = raw.map(function (r) {
-      var m = bool(r.model_misinterpreted), c = bool(r.claude_misinterpreted), f = bool(r.fable_misinterpreted);
-      var part = (m === true && c === true && f === true) ? "part2" : (m === c && c === f) ? "part3" : "part1";
+      var m = bool(r.model_misinterpreted), c = bool(r.claude_misinterpreted), f = bool(r[third + "misinterpreted"]);
+      var part = (m === true && c === true && f === true) ? "part2" : (m === c && c === f) ? (hasNonsigP(r.statistic) ? "part3" : "part4") : "part1";
       return {
         rowid: txt(r.rowid), coding_order: txt(r.coding_order), part: part,
         database: txt(r.database), paper_id: txt(r.paper_id), stratum: txt(r.stratum),
@@ -53,17 +74,18 @@
                  explanation: txt(r.model_explanation), feedback: txt(r.model_feedback) },
         claude: { misinterpreted: c, category: txt(r.claude_category), certainty: txt(r.claude_certainty),
                   quoted_claim: txt(r.claude_quoted_claim), why: txt(r.claude_why) },
-        fable: { misinterpreted: f, category: txt(r.fable_category), certainty: txt(r.fable_certainty), why: txt(r.fable_why) }
+        third: { label: set === "fresh" ? "Other module version (" + txt(r.other_version) + ")" : "Fable (second review)",
+                 misinterpreted: f, category: txt(r[third + "category"]), certainty: txt(r[third + "certainty"]), why: txt(r[third + "why"]) }
       };
     });
 
     // Parts in order; within each part a fixed random order (part 3 is sorted by database in the workbook)
     var ordered = [];
     PARTS.forEach(function (p) {
-      ordered = ordered.concat(seededShuffle(items.filter(function (it) { return it.part === p.key; }), SEED + ":" + p.key));
+      ordered = ordered.concat(seededShuffle(items.filter(function (it) { return it.part === p.key; }), SETS[set].seed + ":" + p.key));
     });
     ordered.forEach(function (it, i) { it.order = i + 1; });
-    return { items: ordered, categories: categories, parts: PARTS };
+    return { set: set, items: ordered, categories: categories, parts: PARTS };
   }
 
   // ---- verdicts ------------------------------------------------------------------
@@ -219,11 +241,11 @@
     return out;
   }
 
-  function csvName(coder) {
-    return "codes_" + String(coder).trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".csv";
+  function csvName(coder, set) {
+    return SETS[set || "test"].prefix + String(coder).trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".csv";
   }
 
-  var api = { buildData: buildData, seededShuffle: seededShuffle, VERDICTS: VERDICTS, verdictAllowed: verdictAllowed,
+  var api = { SETS: SETS, buildData: buildData, hasNonsigP: hasNonsigP, seededShuffle: seededShuffle, VERDICTS: VERDICTS, verdictAllowed: verdictAllowed,
               needsCategory: needsCategory, categoryChoices: categoryChoices, defaultCategory: defaultCategory,
               humanCodes: humanCodes, findRanges: findRanges, statisticParts: statisticParts, claimNeedles: claimNeedles, highlight: highlight,
               esc: esc, codesToCsv: codesToCsv, csvToCodes: csvToCodes, mergeCodes: mergeCodes, csvName: csvName };

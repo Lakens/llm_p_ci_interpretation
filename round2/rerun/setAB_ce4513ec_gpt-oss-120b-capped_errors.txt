@@ -1,0 +1,744 @@
+[61] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form report | note 
+STAT: [0.41, 1.07]; 95 % CI
+S: Early trophic feeding versus enteral fasting for very preterm or very low birth weight infants (effect on mortality) 8 (0) RCT 558 (0) Early trophic feeding is associated with a non-significant reduction in mortality 0.66 [0.41, 1.07] [33] Delayed introduction of progressive enteral feeds and slow or rapid advancement of feeds to prevent necrotising enterocolitis (NEC) in very low birth weight infants 8 (0) RCT Delayed introduction 1092 (0) Delaying introduction of progressive enteral feeds to four days or more after birth did not reduce the risk of NEC (typical RR 0.93, 95 % CI 0.64 to 1.34; 8 trials; 1092 infants) [22].
+NEXT: 
+REPORT: Early trophic feeding is associated with a non‑significant reduction in mortality 0.66 [0.41, 1.07]
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant result (CI includes 1) without asserting that the effect is absent or drawing a conclusion that requires absence.
+
+[69] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form report | note 
+STAT: p = 3.4 × 10 -4; p = 0.54
+S: (2014) [30] Leukocyte 0.153 0.387 0.500 0.003 Neutrophil -0.126 0.476 0.343 0.047 Monocyte 0.095 0.594 0.1730.328 digital span (backward) change in patients (r = 0.57, p = 3.4 × 10 -4 ) but not in controls (r = 0.09, p = 0.54) (Fig. 4).
+NEXT: 
+REPORT: but not in controls (r = 0.09, p = 0.54)
+CONCLUSION: 
+WHY: The authors simply state the nonsignificant correlation for controls without asserting that the effect is absent, which is a correct report of the result.
+
+[79] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p = 0.40
+S: There was no significant effect of CA on the base rate amplitudes (p = 0.40), indicative of a similar neural synchronization to the flickering stimuli independent of CA history.
+NEXT: Similarly, the composite score of CA was not significantly associated with base rate amplitudes (p = 0.21).
+REPORT: There was no significant effect of CA on the base rate amplitudes (p = 0.40)
+CONCLUSION: indicative of a similar neural synchronization to the flickering stimuli independent of CA history
+WHY: The sentence reports a nonsignificant p‑value and then draws a conclusion that the neural synchronization is similar, which requires assuming the effect is absent.
+
+[146] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form none | note 
+STAT: 95% CI
+S: In Cox proportional hazard and competing risk regression models, previous MI history was significantly associated with higher risks of all-cause death (HR 1.32, 95% CI 1.03-1.68), cardiovascular death (HR 1.39, 95% CI 1.03-1.88), and any hospitalization (HR 1.22, 95% CI 1.06-1.40); COPD history was significantly associated with higher risks of any hospitalization (HR 2.09, 95% CI 1.75-2.50) and HF When analyzed as a continuous variable, per 1point increase in the C 2 HEST score was associated with increased risks of all-cause death (HR 1.20, 95% CI 1.08-1.33), cardiovascular death (HR 1.15, 95% CI 1.00-1.33), any hospitalization (HR 1.22, 95% CI 1.14-1.29), and HF hospitalization (HR 1.14, 9
+NEXT: The cumulative incidences of these outcomes in different risk strata were shown in Fig. 1, and the differences in all-cause death, cardiovascular death, any hospitalization, and HF hospitalization risks among different risk strata were of statistical significance (all P < 0.001).
+REPORT: 
+CONCLUSION: 
+WHY: All reported confidence intervals exclude the null value, so the results are significant; there is no nonsignificant statistic to evaluate.
+
+[177] MISS | human TRUE p_other | new FALSE NA | v4 TRUE | form report | note 
+STAT: p ≤ 0.1 
+S: It was assessed using the chi-squared test, with p ≤ 0.1 indicating heterogeneity.
+NEXT: The I² statistic was used to determine the degree of heterogeneity [28, 34].
+REPORT: It was assessed using the chi-squared test, with p ≤ 0.1 indicating heterogeneity.
+CONCLUSION: 
+WHY: The sentence merely reports the nonsignificant chi‑squared result; no further claim is made, but because it is a heterogeneity test used to justify a model, the claim is out of scope.
+
+[213] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p > 0.05; p < 0.0001
+S: While total cement thickness values were comparable in the long-term sintering protocol (p > 0.05), statistical significance was detected among the groups in the short-term sintering protocol (p < 0.0001).
+NEXT: When the impact of sintering time on the crowns was evaluated, statistical significance was detected in 3Y-TZP Generation 2 (p = 0.0016) and 4Y-TZP (p < 0.0001).
+REPORT: values were comparable in the long-term sintering protocol (p > 0.05)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant result as ‘comparable’, which is a factual report of the test outcome without asserting the effect is absent.
+
+[307] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p > 0.05
+S: No differences were found between M1, P1 and P2 (p > 0.05) when volumetric changes were calculated as percentage of the total volume.
+NEXT: Deviation analysis revealed that the radicular areas mostly affected by shape change were the apex and bucco-medial side.
+REPORT: No differences were found between M1, P1 and P2 (p > 0.05) when volumetric changes were calculated as percentage of the total volume.
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant result using wording like "No differences were found", which is a correct report rather than a claim that the effect is absent.
+
+[326] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: P = 0.50; 95% CI
+S: No difference of bond failure rate was found between the direct and indirect bonding (RR = 1.13, 95% CI = 0.78-Fig. 2 Risk of bias summary 1.64, I² = 22%, P = 0.50).
+NEXT: Subgroup analyses (Additional file 1: Figure S1) on the age of participants (children and adults) and adhesive types (self-curing and lightcured) showed no significant difference in bond failure rate between the direct and indirect bonding groups either.
+REPORT: No difference of bond failure rate was found between the direct and indirect bonding (RR = 1.13, 95% CI = 0.78‑Fig. 2 Risk of bias summary 1.64, I² = 22%, P = 0.50)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant result using wording like “No difference … was found”, which is a correct report rather than a claim that the effect is absent or a conclusion drawn from it.
+
+[401] FALSE ALARM | human FALSE  | new TRUE p_no_evidence | v4 TRUE | form report | note 
+STAT: p = .328; p = .626
+S: First, however, we ascertained that at trial 13, there was no evidence of a statistical difference (based on random noise) between the negative-retraction and negative no-retraction conditions (p = .328), or between the positive-retraction and positive no-retraction conditions (p = .626).
+NEXT: For the purpose of comparing to the neutral condition, the conditions were thus collapsed into a combined negative or positive condition according to target-statement valence.
+REPORT: there was no evidence of a statistical difference (based on random noise) between the negative-retraction and negative no-retraction conditions (p = .328), or between the positive-retraction and positive no-retraction conditions (p = .626)
+CONCLUSION: 
+WHY: The authors interpret the nonsignificant p‑values (p = .328 and p = .626) as indicating that there is "no evidence of a statistical difference." This treats a nonsignificant p‑value as showing an absence of evidence, which is a known misinterpretation (p_no_evidence). A nonsignificant result does not prove that there is no effect; it merely fails to provide sufficient evidence to reject the null hypothesis.
+
+[408] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .044; p = .070; 95% CI; [-0.26, -0.00]; [-0.31, 0.01]
+S: Psychological overinvolvement predicted change in sleep efficiency from T1 to T3, β = -0.13, 95% CI [-0.26, -0.00], p = .044, but not sleep efficiency level at T3, β = -0.15, [-0.31, 0.01], p = .070.
+NEXT: The association between overinvolvement and T3 sleep efficiency was attenuated when including sleep efficiency at T1 as a predictor.
+REPORT: but not sleep efficiency level at T3, β = -0.15, [-0.31, 0.01], p = .070
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant p‑value and confidence interval without stating that the effect is absent, and no further claim about this result is made.
+
+[419] FALSE ALARM | human FALSE  | new TRUE ci_confidence_in_realized_interval | v4 FALSE | form none | note 
+STAT: [0.29, 2.61]
+S: The original effect was reported as d = 1.45, 95% [0.29, 2.61] (Mazar, Amir, & Ariely, 2008).
+NEXT: Following the argument of Albers et al. (2018), we could state there is a 50% chance the effect is greater than 1.45.
+REPORT: 
+CONCLUSION: 
+WHY: The authors treat the reported 95 % confidence interval as if it provides a probability statement about the true effect size for this specific study ("50% chance the effect is greater than 1.45"). In frequentist inference, a confidence level refers to the long‑run proportion of intervals that would contain the true parameter if the experiment were repeated many times; it does not assign a probability to the parameter lying in any particular interval or being above a specific value. Therefore the claim misinterprets the meaning of the confidence interval.
+
+[446] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.06
+S: In the modelcomparison analysis, all predictors except Semantics (p = 0.06) explain unique variance for adults and -againall except entrenchment do so for the older children.
+NEXT: One difference is that entrenchment explains unique variance for the younger children (though neither entrenchment nor preemption did so in the raw-scores analysis).
+REPORT: all predictors except Semantics (p = 0.06) explain unique variance for adults
+CONCLUSION: 
+WHY: The sentence merely reports that Semantics did not reach significance (p = .06) without asserting that the effect is absent or drawing a conclusion that requires absence.
+
+[449] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .024; p = .002; p = .360; [0.08, 0.67]; [0.20, 0.80]; [-0.15, 0.42]
+S: Similar to the ratings, OEC effects were larger in the HH condition than in the LL condition, p = .024, d = 0.38, [0.08, 0.67], BF10 = 3.35, as well as larger than in the LL-E condition, p = .002, d = 0.50, [0.20, 0.80], BF10 = 33.10, while the LL and LL-E conditions did not differ, p = .360, d = 0.13, [-0.15, 0.42], BF10 = 0.23.
+NEXT: The variance was also similar in the LL (0.28) and the LL-E (0.31) conditions, F(92, 94) = 0.91, p = .634.
+REPORT: while the LL and LL‑E conditions did not differ, p = .360, d = 0.13, [-0.15, 0.42], BF10 = 0.23
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant test (p = .360, CI includes 0) without asserting that the effect is absent or drawing a further conclusion.
+
+[453] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p=.505
+S: In contrast, choice frequency during training did not have a statistically significant effect (b=-0.029, t(1238)=-0.667, p=.505).
+NEXT: The results point toward value-based but not frequency-based processes underlying changes in stimulus valuation in our paradigm.
+REPORT: choice frequency during training did not have a statistically significant effect (b=-0.029, t(1238)=-0.667, p=.505)
+CONCLUSION: The results point toward value-based but not frequency-based processes underlying changes in stimulus valuation in our paradigm.
+WHY: The sentence reports a nonsignificant effect and the next sentence draws a conclusion that frequency‑based processes are absent, which requires the effect to be truly absent.
+
+[494] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p =0.897
+S: We ran another model with proportion of accuracy as the attention score and obtained similar results, χ²(2) = 0.22, p =0.897.
+NEXT: 
+REPORT: We ran another model with proportion of accuracy as the attention score and obtained similar results, χ²(2) = 0.22, p =0.897.
+CONCLUSION: 
+WHY: The sentence only reports the nonsignificant test result without stating that the effect is absent or drawing a conclusion that requires absence.
+
+[545] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .754
+S: A one-way ANOVA with the full sample on the posttest data only, did not reveal an effect of Condition either, F(2, 72) = 0.28, p = .754, ηp² =.01.
+NEXT: 
+REPORT: did not reveal an effect of Condition either, F(2, 72) = 0.28, p = .754, ηp² =.01
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant ANOVA result using language like 'did not reveal an effect', which is a correct report rather than a claim that the effect is absent.
+
+[571] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form absence | note 
+STAT: p = .04; p = .09
+S: The results were similar, both indicating a difference between the two conditions (model 1: χ 2 (1) = 4.18, p = .04, model 2: χ 2 (1) = 3.04, p = .09).
+NEXT: 
+REPORT: model 2: χ 2 (1) = 3.04, p = .09
+CONCLUSION: both indicating a difference between the two conditions
+WHY: The authors report a nonsignificant p = .09 but then state the results indicate a difference, asserting the effect is present, which is an absence claim.
+
+[576] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .50
+S: While the two older adult groups did not differ in the average MMSE score (p = .50), one participant in the older old group showed a MMSE score of 25 which is below the cut-off (26) for possible cognitive impairments (Perneczky, Wagenpfeil, Komossa, Grimmer, & et al., 2006).
+NEXT: To confirm that the results reported in the paper were not due to this particular participant, we ran our main analyses after removing this participant.
+REPORT: did not differ in the average MMSE score (p = .50)
+CONCLUSION: 
+WHY: The sentence reports a nonsignificant difference without asserting that the groups are the same, and no further claim about the effect is made.
+
+[609] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p > .05
+S: Of the soil chemical variables, we found no differences in total carbon (Figure 3a), total phosphorus (Figure 3c), organic carbon (Figure 3d), and microbial biomass carbon (Figure 3h) among grazing intensity treatments (p > .05).
+NEXT: However, we found significantly lower levels of total nitrogen (Figure 3b), ammonium nitrogen (Figure 3e), microbial biomass nitrogen (Figure 3i), and available phosphorus (Figure 3g) in the HG intensity treatments compared to no grazing (p < .05).
+REPORT: we found no differences in total carbon (Figure 3a), total phosphorus (Figure 3c), organic carbon (Figure 3d), and microbial biomass carbon (Figure 3h) among grazing intensity treatments (p > .05)
+CONCLUSION: 
+WHY: The sentence reports a nonsignificant result using the wording 'we found no differences', which is a correct report of the statistical outcome, not a claim that the effect is absent.
+
+[652] FALSE ALARM | human FALSE  | new TRUE ci_vague | v4 TRUE | form none | note 
+STAT: 95% confidence interval
+S: The coverage of a 95% confidence interval will be about 83%.
+NEXT: 
+REPORT: The coverage of a 95% confidence interval will be about 83%.
+CONCLUSION: 
+WHY: The sentence attempts to describe what a 95% confidence interval means but gives an incorrect and vague statement about its coverage (claiming it will be about 83%). It does not correctly explain that the 95% confidence level refers to the long‑run proportion of such intervals that would contain the true parameter across repeated sampling. This mischaracterisation fits the 'ci_vague' category, which covers incomplete or inaccurate descriptions of confidence intervals.
+
+[676] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: P < 0.01; P = 0.70
+S: In the introduction to eastern Australia, native samples of A. populifolia had significantly higher H E (Table 1) than did introduced samples (A 1 introduction: Mann-Whitney U, P < 0.01), while in the introduction to Western Australia, H E was not different between native and intro-duced samples (A 2 introduction: Mann-Whitney U, P = 0.70).
+NEXT: Diversity was low within the second introduction: We found a single genotype across all seven loci in one A. populifolia sample from the northeastern extreme of the native range (Umlalazi) and three samples from Australia (Beachport, Narooma and Wairo Beach).
+REPORT: H E was not different between native and introduced samples (A 2 introduction: Mann-Whitney U, P = 0.70)
+CONCLUSION: 
+WHY: The authors simply state the nonsignificant result ('was not different') without asserting the effect is absent or drawing a further conclusion.
+
+[704] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .32; p = .41; p = .57
+S: Pairwise Φst (Φ ST = -0.017-0.00571, p = .32-.81), pairwise θ ST (θ ST = -0.02-0.0043, p = .41-0.78), and AMOVA (variance explained = -0.13%, F ST = 0.001, p = .57) did not suggest divergence between any sampling sites.
+NEXT: We were unable to compare our data to other published data for Mexican olive ridleys (i.e., López-Castro & Rocha-Olivares, 2005) due to the lack of a consistent, systematic nomenclature for olive ridley haplotypes (P. Dutton, personal communication).
+REPORT: Pairwise Φst (Φ ST = -0.017-0.00571, p = .32-.81), pairwise θ ST (θ ST = -0.02-0.0043, p = .41-0.78), and AMOVA (variance explained = -0.13%, F ST = 0.001, p = .57) did not suggest divergence between any sampling sites.
+CONCLUSION: 
+WHY: The authors simply report that the nonsignificant tests did not suggest divergence, which is a correct description of the statistical outcome without asserting that divergence is absent.
+
+[765] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p-value < .001; p = .001; p = .125
+S: There was an overall significant difference in geographic range sizes between guilds (Kruskal-Wallis chi-squared = 15.496, df = 2, p-value < .001) and a pairwise Wilcoxon test showed that vertebrate range size differed from plants (p = .001) and land snails (p = .001), but not between plants and land snails (p = .125). reptiles and seven of these were geckos (Gekkonidae).
+NEXT: Most vertebrate taxa were associated with rocky substrates (evidenced by the importance of the TRI covariate) but occurred over large parts of the study area and on multiple geology types (Appendix S1).
+REPORT: but not between plants and land snails (p = .125)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant p‑value for the plant‑vs‑snail comparison without asserting that the groups are the same, so it is a correct report.
+
+[778] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form conclusion | note 
+STAT: p-values > .3
+S: For the other 20 rounds that did appear to find the global optimum for the simple model, a complex model was never supported by the log-likelihood ratio test (p-values > .3) and model residuals appeared appropriately distributed.
+NEXT: Given these results, we concluded that the simple model (divergence with no migration) was the most appropriate one to consider moving forward.
+REPORT: a complex model was never supported by the log-likelihood ratio test (p-values > .3)
+CONCLUSION: Given these results, we concluded that the simple model (divergence with no migration) was the most appropriate one to consider moving forward.
+WHY: The sentence reports a nonsignificant test and then draws a conclusion that the simple model is appropriate, which requires assuming the complex model effect is absent.
+
+[794] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: P = .8707; P = 0.2225
+S: Survival from larva to adult did not vary among parental crosses at 26°C (Fig. 1; G-value = 3.093, df = 7, P = .8707) or at 34°C (G-value = 9.684, df = 7, P = 0.2225).
+NEXT: Across all hybrid crosses, the survival from early larvae to adulthood did not vary when reared at 34°C (Table 3; G-value = 6.999, df = 19, P = 0.9943).
+REPORT: Survival from larva to adult did not vary among parental crosses at 26°C (Fig. 1; G-value = 3.093, df = 7, P = .8707) or at 34°C (G-value = 9.684, df = 7, P = 0.2225).
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant test results and states that survival did not vary, which is a correct reporting of the statistical outcome without asserting the effect is absent.
+
+[832] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p=0.96; p=0.29
+S: No significant differences were detected on the beam (Control 0.55 ± 0.38 vs Dox 0.55 ± 0.32, p=0.96). (i) Frequency of spontaneously evoked rearing events remained unchanged during silencing (Control 7.62 ± 4.89 vs Dox 9.46 ± 4.74, p=0.29).
+NEXT: There was a slight, but significant increase in the duration of the rearing events during silencing (Control 1.56 ± 0.31 s vs Dox 1.92 ± 0.47 s, p=0.045). (j) Trunk angle during swimming remained unchanged during silencing (Control 10.23 ± 2.87˚vs Dox 9.49 ± 3.78˚, p=0.54).
+REPORT: No significant differences were detected on the beam (Control 0.55 ± 0.38 vs Dox 0.55 ± 0.32, p=0.96). (i) Frequency of spontaneously evoked rearing events remained unchanged during silencing (Control 7.62 ± 4.89 vs Dox 9.46 ± 4.74, p=0.29).
+CONCLUSION: 
+WHY: The sentence reports nonsignificant p‑values using wording like “No significant differences were detected” and does not assert that the effect is absent or draw a further conclusion.
+
+[836] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p>0.05; p<0.01 
+S: No significant difference in the RI of P26 SPNs was measured in the presence of NASPM (Figure 3D; p>0.05); yet, at hyperpolarized voltage ranges AMPAR-mediated current was still increased in Tor1a +/Dgag SPNs (Figure 3D; two-way ANOVA, p<0.01 at HP =À70 mV).
+NEXT: These results further excluded possible alterations of AMPAR surface composition.
+REPORT: No significant difference in the RI of P26 SPNs was measured in the presence of NASPM (Figure 3D; p>0.05)
+CONCLUSION: These results further excluded possible alterations of AMPAR surface composition.
+WHY: The sentence reports a nonsignificant result and then the next sentence draws a conclusion that the effect is absent (excludes alterations), which is a conclusion form.
+
+[897] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p < 0.05; p < 0.01; p = 0.54; p = 0.017; p = 0.0049
+S: (B) Baseline mood parameters estimated with non-z-scored happiness ratings showed the same relationship to depressive symptoms as average happiness with lower parameters in volatile than stable environments. *p < 0.05, **p < 0.01. mood parameters estimated using our happiness model fit to non-z-scored happiness ratings showed the same relationship to depressive symptoms (stable: Spearman's r(73) = À0.07, p = 0.54; volatile: Spearman's r(73) = À0.28, p = 0.017; volatile -stable, standardised: Spearman's r(73) = À0.32, p = 0.0049; see Figure 6B).
+NEXT: 
+REPORT: Spearman's r(73) = -0.07, p = 0.54
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant correlation (p = 0.54) without asserting that the effect is absent or drawing a conclusion that requires absence.
+
+[913] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p>0.2 
+S: Despite this additional cognitive demand, performance with movements suppressed was quite similar to performance when the participant moved freely (within 0-20%) -in all three cases, the differences in performance were not significant (p>0.2 in all cases, Student's t test).
+NEXT: Data are from T6's trial days 595 and 598.
+REPORT: the differences in performance were not significant (p>0.2 in all cases, Student's t test)
+CONCLUSION: 
+WHY: The sentence only reports that the differences were not significant, without asserting that the effect is absent or drawing a further conclusion.
+
+[982] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p=0.496; p=0.710
+S: No effect was observed on the rate of dynamic Ca 2+ activity (Ca 2+ event rates, p=0.496; amplitudes, p=0.710; paired t-test, n = 5; Figure 3W and Figure 3-figure supplement4).
+NEXT: These data show that activation of medial septal cholinergic neurons was sufficient to impact hippocampal LFP state and to increase neuronal Ca 2+ activity.
+REPORT: No effect was observed on the rate of dynamic Ca 2+ activity (Ca 2+ event rates, p=0.496; amplitudes, p=0.710; paired t-test, n = 5; Figure 3W and Figure 3-figure supplement4)
+CONCLUSION: These data show that activation of medial septal cholinergic neurons was sufficient to impact hippocampal LFP state and to increase neuronal Ca 2+ activity.
+WHY: The sentence reports a nonsignificant result using the phrase “No effect was observed…”, which is a correct report; the following sentence draws a separate conclusion not directly tied to this nonsignificant statistic, so the claim form remains a report.
+
+[1022] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form report | note 
+STAT: p = 0.221; p = 0.005
+S: A significant difference was observed between these two levels in terms of the number of 10.3389/fpsyg.2025.1591311 Frontiers in 06 frontiersin.org = 0.002], number of phonemes [F(1, 298) = 1.506, p = 0.221, ηfoot_0 p = 0.005]), ensuring no confounding effects on the SM impact in the right visual field advantage and bilateral redundancy gain analyses.2
+NEXT: 
+REPORT: A significant difference was observed between these two levels in terms of the number of ... number of phonemes [F(1, 298) = 1.506, p = 0.221, ηfoot_0 p = 0.005]
+CONCLUSION: 
+WHY: The authors state that a significant difference was observed, which is a report of the test result (even though the p‑value is nonsignificant), and no further conclusion is drawn from it.
+
+[1045] MISS | human TRUE p_no_evidence | new FALSE NA | v4 TRUE | form report | note 
+STAT: 95% CI; [-0.251, 0.498]
+S: For Q16 ("Getting close to wild animals is dangerous"), the credible interval included zero (E = 0.123, 95% CI = [-0.251, 0.498]), meaning no clear evidence of an association, which suggests that risk assessment of proximity to wildlife does not correlate with the level of connection to the animals (Supplementary Table 4).
+NEXT: In addition, we asked participants to choose one or more options regarding (1) their understanding of the consequences of getting close to wild animals in their habitat, and ( 2) what actions they would take when visiting tourist sites to observe wild animals (Table 2).
+REPORT: the credible interval included zero (E = 0.123, 95% CI = [-0.251, 0.498]), meaning no clear evidence of an association
+CONCLUSION: 
+WHY: The sentence reports that the interval includes zero and states there is no clear evidence, which is a correct reporting of a nonsignificant result without asserting the effect is absent.
+
+[1112] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form report | note 
+STAT: p = 0.28
+S: Similarly, no significant difference in the number of correctly selected applicants between the data visualization groups was found in the second task (t(91) = 1.09, p = 0.28).
+NEXT: Again, the group with the overall matching score (M = 4.26, SD = 0.77) selected as many correct applicants as the group with a 5-point rating of the key indicators (M = 4.43, SD = 0.68).
+REPORT: no significant difference in the number of correctly selected applicants between the data visualization groups was found in the second task (t(91) = 1.09, p = 0.28)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant test result using the phrase 'no significant difference ... was found', which is a correct report rather than a claim of absence or a further conclusion.
+
+[1120] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.722; p = 0.951
+S: As Table 4 shows that, throughout the regression equation, gender did not predict play willingness (β = 0.160, p = 0.722) and had a non-significant effect on curiosity (β = -0.003, p = 0.951).
+NEXT: Similarly, age did not predict play willingness (β = 0.005, p = 0.908) and curiosity (β = 0.270, p = 0.635).
+REPORT: gender did not predict play willingness (β = 0.160, p = 0.722) and had a non‑significant effect on curiosity (β = -0.003, p = 0.951)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant p‑values and describes the findings as a non‑significant effect, which is a correct reporting of the result rather than a claim that the effect is absent.
+
+[1127] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p = 0.054
+S: Finally, concerning between-subjects effects, a tendency toward significance was found for the main effect Handedness: F (1,24) = 4.1035, p = 0.054, indicating a significant difference between the left-handedness (M = -3.06, SE = 2.32) and right-handedness (M = -9.70, SE = 2.32).
+NEXT: 
+REPORT: a tendency toward significance was found for the main effect Handedness: F (1,24) = 4.1035, p = 0.054
+CONCLUSION: indicating a significant difference between the left‑handedness (M = -3.06, SE = 2.32) and right‑handedness (M = -9.70, SE = 2.32)
+WHY: The authors report a nonsignificant p‑value but then claim it shows a significant difference, which is a conclusion that requires the effect to be absent.
+
+[1132] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form NA | note 
+STAT: p < 0.001; 95% CI
+S: The BAM intervention, but not the PEI, improved patients' quality of life at T1 relative to baseline (MD = -10.14, 95% CI: -16.19 --4.09, SE = 2.47, p < 0.001) and this improvement remained stable at T2 (MD = 0.62, 95% CI: -5.37 -6.61, SE = 2.44, p = 1).
+NEXT: 
+REPORT: NA
+CONCLUSION: NA
+WHY: The sentence merely reports the effect size, its 95 % confidence interval, standard error, and the p‑value. It does not make any claim about what the p‑value or confidence interval means (e.g., probability that the parameter lies in the interval, chance of the result, etc.). Therefore there is no misinterpretation of the statistic.
+
+[1143] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.449
+S: No association was found between education level and negative-only anthropomorphism, χ 2 (3, N = 445) = 2.65, p = 0.449.
+NEXT: Additional chi-squared tests examined age, spirituality, professional involvement with animals, pet species, pet sex, pet age, and duration of ownership.
+REPORT: No association was found between education level and negative-only anthropomorphism, χ² (3, N = 445) = 2.65, p = 0.449.
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant test result using the phrase "No association was found," which is a correct reporting of a nonsignificant finding, not a claim that the effect is absent.
+
+[1353] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form absence | note 
+STAT: P = 0.073 ; P = 0.002 ; P = 0.544 
+S: Similarly, inferred functional metagenomics using PiCrust 21 showed statistically significant enrichment of riboflavin biosynthesis pathway genes RibC (P = 0.073 8) and RibD (P = 0.002 5), but not RibA (P = 0.544 6) in the AP microbiome compared to gingiva (Fig. 10b-d).
+NEXT: Vα7.2+CD161-Vα7.2+CD161+ Blood (not matched) Control tissue AP tissue FSC-H SSC-H CD45 SSC-A CD45 CD161 FSC-A SSC-A DCM FSC-A CD3 Vα7.2 MR1:5-OP-RU Fig 4 FACS analysis of single suspension cell isolates from AP and gingival control tissues.
+REPORT: but not RibA (P = 0.544 6)
+CONCLUSION: 
+WHY: The authors state that RibA was not enriched ("but not RibA") based on a nonsignificant p‑value, asserting the effect is absent.
+
+[1469] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .4725; p = .1015
+S: The hue and the interaction effect were not observed (F(2.9, 26.2) = .9, p = .4725, η² P = .0870, the hue effect, F(7.0, 63.1) = 1.8, p = .1015, η² P = .1671, the interaction).
+NEXT: The results for contrast enhancement showed no significant differences for the two factors.
+REPORT: The hue and the interaction effect were not observed (F(2.9, 26.2) = .9, p = .4725, η² P = .0870, the hue effect, F(7.0, 63.1) = 1.8, p = .1015, η² P = .1671, the interaction)
+CONCLUSION: 
+WHY: The authors simply state that the hue and interaction effects were not observed and give nonsignificant p‑values, which is a correct reporting of a nonsignificant result.
+
+[1493] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form NA | note 
+STAT: p < 0.001; p = 1.0
+S: Pitch-position mapping was present only in the pitch identification task and only for the upper location (474 vs. 510 ms, p < 0.001, Cohen's d = 0.46) but not the lower one (492 vs. 487 ms, p = 1.0).
+NEXT: Moreover, a significant difference between upper and central positions during low pitch identification was also found (510 vs. 490 ms, p = 0.001, Cohen's d = 0.26) which speaks of inhibitory process.
+REPORT: NA
+CONCLUSION: NA
+WHY: The sentence merely reports the p‑values (p < 0.001 and p = 1.0) alongside descriptive statistics. It does not make any claim about what the p‑values mean (e.g., probability of the null hypothesis, chance, etc.), so there is no misinterpretation to flag.
+
+[1500] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p > .05
+S: This ANOVA did not show any effect (p > .05).
+NEXT: Furthermore, the Wilcoxon signed-rank test did not reveal any significant effect on backward (T2 on T1) masking, forward (T1 on T2) masking, or amplitudes of the ABIs between luminance and S-cone gratings (Zs<-.94, ps > .05).
+REPORT: This ANOVA did not show any effect (p > .05).
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant ANOVA result without stating that the effect is absent, which matches the 'report' form.
+
+[1678] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .388
+S: The CCT condition did not account for additional variance, ∆R² = .005, F(1, 155) = 0.75, p = .388.
+NEXT: However, there was a significant interaction between age and CCT condition (second panel of Figure 3), ∆R² = .033, F(1, 154) = 5.42, p = .021.
+REPORT: The CCT condition did not account for additional variance, ∆R² = .005, F(1, 155) = 0.75, p = .388.
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant p‑value and describes the result without stating that the effect is absent or drawing a conclusion that requires absence.
+
+[1697] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form absence | note 
+STAT: p = .001; p = .211
+S: Furthermore, although neither of the interactions reached statistical significance, subjects paid significantly more attention to almost sure probabilities (i.e., 98%) than sure probabilities (i.e., 100%) only in the WTP-trials, b = -0.43, t(37) = -3.52, p = .001, whereas this was not the case in attractiveness trials, b = -0.20, t(37) = -1.27, p = .211.
+NEXT: Similarly, subjects paid significantly more attention to outcomes of almost sure vs. sure probabilities in the WTP-trials, b = -0.30, t(37) = -2.46, p = .019, but not in the attractiveness trials, b = -0.09, t(37) = -0.66, p = .513.
+REPORT: whereas this was not the case in attractiveness trials, b = -0.20, t(37) = -1.27, p = .211
+CONCLUSION: 
+WHY: The authors state that the effect was not present in attractiveness trials, asserting the groups were the same despite the nonsignificant p‑value.
+
+[1700] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p < .01; p = .53 
+S: There was a group-diffusion effect in the denominator only condition, F(1,28) = 21.37, p < .01, and no effect in the numerator-plus-denominator condition, F(1,28) = 0.41, p = .53 -replicating the previous results in a single experiment.
+NEXT: But there was also a ratio bias in the numerator only condition, F (1,26) = 36.71, p < .001.
+REPORT: no effect in the numerator-plus-denominator condition, F(1,28) = 0.41, p = .53
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant result by stating there was no effect, which is a correct reporting of the test outcome, not a claim that the effect is absent.
+
+[1705] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p<.001; p>.3 
+S: Predicting DG transfer using linear regression, there is a significant positive interaction between frame [0=Give,1=Equalize] and TOG choice [0=Efficient,1=Equitable] (b=.470, p<.001), as in the earlier studies; but no significant interaction between Norm and TOG choice nor any higherorder interactions (p>.3 for all); see Figure 4 and SI, Table S5.
+NEXT: Thus, regardless of the descriptive norm information, it is the case that under the Equalize frame, subjects who choose the equitable TOG option give more in the DG than those who choose the efficient option; and under the Give frame, the opposite is true.
+REPORT: but no significant interaction between Norm and TOG choice nor any higherorder interactions (p>.3 for all)
+CONCLUSION: Thus, regardless of the descriptive norm information, it is the case that under the Equalize frame, subjects who choose the equitable TOG option give more in the DG than those who choose the efficient option; and under the Give frame, the opposite is true.
+WHY: The authors report a nonsignificant interaction (p>.3) and then conclude that norm information does not affect the pattern, which requires assuming the effect is absent.
+
+[1745] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .232
+S: However, in our sample of 44 NBA games favourites won against our presented point spreads 59.1% of the time (i.e., in 26 out of 44 games; this was not greater than the chance expectation, t(43) = 1.21, p = .232).
+NEXT: Thus, it is possible that participants' observed favourite bias may have been due in part to participants correctly perceiving favourites to be the superior ATS prediction, on average, in our sample of NBA games.
+REPORT: this was not greater than the chance expectation, t(43) = 1.21, p = .232
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant test result without stating that the effect is absent or drawing a conclusion that requires absence; it is a correct report of the finding.
+
+[1750] FALSE ALARM | human FALSE  | new TRUE p_no_evidence | v4 FALSE | form conclusion | note 
+STAT: p = .48
+S: In Model 2, this estimate remained close to 0 and again did not reach significance (b = .001, p = .48).
+NEXT: Thus, we found no evidence of a bias toward seeking confirming information.
+REPORT: did not reach significance (b = .001, p = .48)
+CONCLUSION: Thus, we found no evidence of a bias toward seeking confirming information.
+WHY: The sentence reports a nonsignificant p‑value and then draws a conclusion that the bias is absent, which requires the effect to be truly zero.
+
+[1776] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form conclusion | note 
+STAT: ps > .40
+S: Differences of choice proportions between all other formats (all-numeric, graphed-probability, all-graphed) were not reliable (all ps > .40).
+NEXT: Thus, graphical lottery outcomes together with numerical probabilities was the only format that reduced risk aversion in choice proportions.
+REPORT: Differences of choice proportions between all other formats (all-numeric, graphed-probability, all-graphed) were not reliable (all ps > .40).
+CONCLUSION: Thus, graphical lottery outcomes together with numerical probabilities was the only format that reduced risk aversion in choice proportions.
+WHY: The sentence reports a nonsignificant result ('not reliable'), and the following sentence draws a conclusion that the other formats had no effect, which requires assuming the effect is absent.
+
+[1784] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p >.20 
+S: In other words, when forecast justifications spurred raters to update their predictions, there was a similar decrease in prediction error associated with justifications written by process, hybrid and outcome accountable forecasters (p >.20 for all pairwise comparisons).
+NEXT: Figure 2 summarizes the results.
+REPORT: there was a similar decrease in prediction error associated with justifications written by process, hybrid and outcome accountable forecasters (p >.20 for all pairwise comparisons)
+CONCLUSION: 
+WHY: The sentence reports a nonsignificant p‑value and describes the result as a 'similar decrease', which is a factual report rather than a claim that the effect is absent.
+
+[1803] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.118; p = 0.240; p = 0.681
+S: Preference did not interact with group × type (β = -0.125, SE = 0.076, t = -1.632, p = 0.118), group × presentation (β = 0.073, SE = 0.062, t = 1.175, p = 0.240), or with group × presentation × type (β = 0.059, SE = 0.142, t = 0.417, p = 0.681) either.
+NEXT: 
+REPORT: Preference did not interact with group × type (β = -0.125, SE = 0.076, t = -1.632, p = 0.118), group × presentation (β = 0.073, SE = 0.062, t = 1.175, p = 0.240), or with group × presentation × type (β = 0.059, SE = 0.142, t = 0.417, p = 0.681) either.
+CONCLUSION: 
+WHY: The sentence reports that the interactions were not significant, which is a correct reporting of the nonsignificant results without asserting that the effects are absent.
+
+[1813] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form report | note 
+STAT: p = .976 
+S: Using the respective SUBTLEX databases, frequency in occurrences per million was controlled between the L1 English and L2 Spanish targets, t(98) = .03, p = .976 (see Table 2; Brysbaert & New, 2009; Cuetos et al., 2011).
+NEXT: That said, presumably the L2 Spanish words had a lower subjective frequency for our participants given their language dominance profile.
+REPORT: p = .976 (see Table 2; Brysbaert & New, 2009; Cuetos et al., 2011).
+CONCLUSION: 
+WHY: The sentence only reports the nonsignificant p‑value without stating that the effect is absent or drawing a conclusion that requires absence.
+
+[1834] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p < 0.9950
+S: The partially constrained model fit as well as the full model, χ 2 (3) = 0.07, p < 0.9950.
+NEXT: The fully constrained model, by contrast, incurred a significant loss of fit compared to the partially constrained model, χ 2 (42) = 96.88, p <0.0001.
+REPORT: The partially constrained model fit as well as the full model, χ 2 (3) = 0.07, p < 0.9950.
+CONCLUSION: 
+WHY: The sentence reports a nonsignificant test (p < 0.9950) and does not assert that the effect is absent or draw a further conclusion.
+
+[1859] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form absence | note 
+STAT: p = .10
+S: However, if alerting cues predicted that no target was about to appear (i.e. targets only followed with a probability of p = .10), the cues had no effects on participants' performance.
+NEXT: Alerting cues predicting that targets appear shortly could be allowed access to modulating the state of phasic alertness for perception and action, leading to the beneficial effects on reaction times.
+REPORT: the cues had no effects on participants' performance
+CONCLUSION: 
+WHY: The authors state as a fact that the cues had no effect, which asserts the effect is absent despite the nonsignificant p‑value.
+
+[1865] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p = .73; p = .37
+S: Indeed, including perspective type in the models did not significantly improve model fit for neither pointing error (χ 2 (4) = 2.03, p = .73) nor pointing latency (χ 2 (4) = 4.26, p = .37).
+NEXT: The comparable performance across the three perspectives is illustrated in Figure 4c and 4d.
+REPORT: did not significantly improve model fit for neither pointing error (χ 2 (4) = 2.03, p = .73) nor pointing latency (χ 2 (4) = 4.26, p = .37)
+CONCLUSION: The comparable performance across the three perspectives is illustrated in Figure 4c and 4d.
+WHY: The sentence reports nonsignificant p‑values (report), and the next sentence draws a conclusion that the perspectives have comparable performance, which assumes the effect is absent.
+
+[1904] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .255; p = .300
+S: Pinches on the probe were carried out with significantly larger force exertion 4 illustrates, this difference between the two trial parts was similar to Experiment 1 when using AUC (F (1,51) = 1.33, p = .255, η² G = .25), with the interaction between experiment (Exp. 1 or 2) and part (prime or probe) being non-significant (F (1,51) = 1.10, p = .300, η² G < .01.
+NEXT: When it comes to peak force, the main effect of experiment was similarly non-significant, (F (1,51) = 1.25, p = .269, η² G = .02), but there was a small but significant interaction with part (F (1,51) = 6.75, p = .012, η² G < .01).
+REPORT: p = .255, η² G = .25), ... p = .300, η² G < .01
+CONCLUSION: 
+WHY: The sentence only reports the nonsignificant p‑values (p = .255 and p = .300) without stating that the effect is absent or drawing a conclusion that requires absence.
+
+[2037] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p > 0.05
+S: In the validity assessment, similar jump height was detected among devices (p > 0.05).
+NEXT: There was almost perfect agreement between the Polar V800 compared to a force platform for the SJ and CMJ tests (Mean ICCs = 0.95; no systematic bias ± random errors in SJ mean: -0.38 ± 2.10 cm, p > 0.05).
+REPORT: similar jump height was detected among devices (p > 0.05)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant result using the verb 'detected', which is a reporting statement, not a claim of absence or a further conclusion.
+
+[2075] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.01; p = 0.03; p = 0.50; p = 0.09
+S: Working memory significantly declined during exercise in CON as measured by S7 (p = 0.01) and OSPAN (p = 0.03); however, it was preserved in ICE with no change at the end of exercise in either S7 or OSPAN scores compared to baseline (p = 0.50, p = 0.09, respectively).
+NEXT: Following precooling, Th (-0.59°C, p < 0.001) and Tc (-0.67°C, p = 0.005) were significantly decreased in ICE compared to CON.
+REPORT: preserved in ICE with no change at the end of exercise in either S7 or OSPAN scores compared to baseline (p = 0.50, p = 0.09, respectively)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant p‑values and states there was “no change”, which is a correct reporting of the result rather than a claim that the effect is absent.
+
+[2228] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form conclusion | note 
+STAT: p-value > 0.01 
+S: We considered the most parsimonious model with a p-value > 0.01 to be most likely.
+NEXT: 
+REPORT: p-value > 0.01
+CONCLUSION: We considered the most parsimonious model with a p-value > 0.01 to be most likely.
+WHY: The sentence reports a nonsignificant p‑value and then infers that the model is most likely, which requires assuming the effect is absent.
+
+[2415] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form conclusion | note 
+STAT: p = .004; p > .37
+S: Finally, the correlation between the "transformative" and "in the brain" ratings was significant only in the conscious (r(24) = .513, p = .004), but not the subliminal experience (r(24) = .171, p > .37).
+NEXT: Thus, gaining consciousness renders a perceptual experience more embodied, even when compared to a subliminal experience that confers precisely the same sensation.
+REPORT: but not the subliminal experience (r(24) = .171, p > .37)
+CONCLUSION: Thus, gaining consciousness renders a perceptual experience more embodied, even when compared to a subliminal experience that confers precisely the same sensation.
+WHY: The nonsignificant correlation for the subliminal condition is reported and then used to conclude that consciousness makes the experience more embodied, which requires assuming the effect is absent.
+
+[2429] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form absence | note 
+STAT: p < 0.0001; p = 0.24; p = 0.09
+S: First, we find strong correlations between guessing scores and iconicity ratings for the domains Sound (Pearson's r = 0.74, p < 0.0001), Motion (Pearson's r = 0.66, p < 0.0001), and Shape (Pearson's r = 0.64, p < 0.0001), but not Texture (Pearson's r = 0.38, p = 0.24) or Colour/ Visual ideophones (Pearson's r = 0.34, p = 0.09).
+NEXT: Again, this follows the ordering of the implicational hierarchy, with stronger correlations found in more 'basic' semantic categories for ideophones.
+REPORT: but not Texture (Pearson's r = 0.38, p = 0.24) or Colour/ Visual ideophones (Pearson's r = 0.34, p = 0.09)
+CONCLUSION: 
+WHY: The authors state that there was no correlation for Texture and Colour, asserting the effect is absent despite nonsignificant p‑values.
+
+[2434] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p > .1; 95% CI
+S: M = .24), but this difference was not statistically significant (β = -.12, 95% CI = [-.29, .045], t = -1.44, p > .1).foot_1 English ratings were not different overall than Chinese ratings (M = .36 vs.
+NEXT: M = .37; β = .007, 95% CI = [-.04, .058], t = .27, p > .1).
+REPORT: this difference was not statistically significant (β = -.12, 95% CI = [-.29, .045], t = -1.44, p > .1)
+CONCLUSION: 
+WHY: The authors only state that the difference was not statistically significant, without asserting that the effect is absent or drawing a further conclusion.
+
+[2443] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.43
+S: However, in Experiment 3, we observe near-ceiling performance for the physical reasoning model, as its likelihood is not distinguishable from the likelihood of the "where" data itself ( p = 0.43).
+NEXT: 
+REPORT: its likelihood is not distinguishable from the likelihood of the "where" data itself ( p = 0.43)
+CONCLUSION: 
+WHY: The sentence merely reports the nonsignificant test result without stating that the effect is absent or drawing a conclusion that requires absence.
+
+[2449] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p = .329
+S: A paired samples t test indicated nonsignificant differences between accurate identification of biological (M = 0.86, SD = 0.07) and nonbiological (M = 0.88, SD = 0.16) stimuli before cTBS, t(22) = 0.928, p = .329.
+NEXT: As such, any observed differences in accuracy across the task conditions were hypothesized to reflect cTBS stimulation, not task difficulty.
+REPORT: nonsignificant differences between accurate identification of biological (M = 0.86, SD = 0.07) and nonbiological (M = 0.88, SD = 0.16) stimuli before cTBS, t(22) = 0.928, p = .329.
+CONCLUSION: As such, any observed differences in accuracy across the task conditions were hypothesized to reflect cTBS stimulation, not task difficulty.
+WHY: The authors first report a nonsignificant test result and then infer that any observed differences must be due to cTBS rather than task difficulty, which treats the nonsignificant finding as evidence of no effect.
+
+[2551] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.61
+S: In the Feedback-Switch condition, children selected the unknown box on 53.7% of task trials, which was also not different from chance ( p = 0.61).
+NEXT: By contrast, children in the Feedback-Stay condition chose to explore on 76.85% of trials, which significantly differed from chance (p = 0.001).
+REPORT: which was also not different from chance ( p = 0.61)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant test result without stating that the effect is absent, which is a correct report.
+
+[2598] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .0001; p = .47
+S: A post-hoc comparison of these estimated slopes revealed that the color attraction bias for unique features (B = -.02, SE = .01, df = 8030, t = -3.90, p = .0001) but not shared features (B = .003, SE = .01, df = 8030, t = 0.71, p = .47) declined across learning.
+NEXT: Post-hoc t tests on bias scores in each block revealed that in the last block of learning participants showed somewhat greater attraction bias for shared than for unique features (t(84) = 2.26, p = .03), though this effect is marginal after multiple comparisons correction (FDR corrected p = .08).
+REPORT: but not shared features (B = .003, SE = .01, df = 8030, t = 0.71, p = .47) declined across learning
+CONCLUSION: 
+WHY: The authors simply state the nonsignificant result without asserting the effect is absent, so it is a report.
+
+[2657] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.13
+S: A branch-site model test for positive selection on protein sequence, however, could not distinguish between positive selection on this branch and a null model without positive selection (ΔLRT = 0.65, p = 0.13).
+NEXT: As the terminal threespine stickleback branches contain only a few substitutions (N Ã dN = 5.2 and S Ã dS = 1.0 on the sweep haplotype branch and N Ã dN = 1.9 and S Ã dS = 1.0 on the nonsweep haplotype branch), the low divergence of the two haplotypes has likely limited our power to distinguish the 
+REPORT: could not distinguish between positive selection on this branch and a null model without positive selection (ΔLRT = 0.65, p = 0.13)
+CONCLUSION: 
+WHY: The authors simply state the test did not distinguish the models (nonsignificant result) without asserting the effect is absent or drawing a conclusion that requires absence.
+
+[2718] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.11; p = 0.13; p = 0.19
+S: We found no difference when comparing blindsight-positive and -negative patients (t = 1.7, p = 0.11, df = 12), and hMT+ lesion size showed no association with LGN-hMT+ functional connectivity (t = 1.6, p = 0.13, df = 13), hMT+ activity (t = 1.4, p = 0.19, df = 13), or behavioural performance (t = 1.6, p = 0.13, df = 13) in paired t tests using lesion size as the dependent variable.
+NEXT: 
+REPORT: We found no difference when comparing blindsight-positive and -negative patients (t = 1.7, p = 0.11, df = 12), and hMT+ lesion size showed no association with LGN-hMT+ functional connectivity (t = 1.6, p = 0.13, df = 13), hMT+ activity (t = 1.4, p = 0.19, df = 13), or behavioural performance (t = 1.6, p = 0.13, df = 13) in paired t tests using lesion size as the dependent variable.
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant results using phrasing like "found no difference" and "showed no association", which are reporting statements, not claims of absence or further conclusions.
+
+[2912] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p < 0.001; p = 0.29; 95% CI
+S: AOR, adjusted odds ratio; WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. https://doi.org/10.1371/journal.pmed.1003929.g001 CI 1.17-1.22, p < 0.001) and similar in the <18 years age group (AOR 1.05, 95% CI 0.96-1.13, p = 0.29) relative to the oldest group.
+NEXT: Within each marital status, the AOR of late or no prenatal care initiation increased with younger maternal age, with a steeper age gradient among marital births.
+REPORT: AOR 1.05, 95% CI 0.96-1.13, p = 0.29
+CONCLUSION: 
+WHY: The sentence merely reports the nonsignificant odds ratio and its confidence interval without asserting the effect is absent or drawing a conclusion that requires absence.
+
+[2915] FALSE ALARM | human FALSE  | new TRUE p_no_evidence | v4 FALSE | form conclusion | note 
+STAT: 95% CI; [1.05, 1.19]; [0.95, 1.06]; [0.81, 0.98]
+S: Adjusted FPM analysis indicated evidence of an association between trainee-performed TKR and a small increased risk of early all-cause revision up to, but not exceeding, 4 years follow-up (1 year: HR 1.12 (95% CI [1.05, 1.19]), 4 years: HR 1.00 (95% CI [0.95, 1.06]), 16 years: HR 0.89 (95% CI [0.81, 0.98])).
+NEXT: This association was not explained by the level of supervision.
+REPORT: HR 1.00 (95% CI [0.95, 1.06])
+CONCLUSION: Adjusted FPM analysis indicated evidence of an association between trainee‑performed TKR and a small increased risk of early all‑cause revision up to, but not exceeding, 4 years follow‑up
+WHY: The nonsignificant 4‑year confidence interval is reported, but the authors then claim there is evidence of an association and a small increased risk, which assumes the effect is truly present—a conclusion that requires the effect to be absent of uncertainty.
+
+[3034] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p<0.5; p>0.05
+S: COPD was seen with equal frequency at private services as well as public sector (2664,15.6% vs. 1252,15.5%; p<0.5) and there was no significant effect of HDI (848,16.5 vs.1086 HDI (848,16.5 vs. ,14.9 vs. 1982,15.5;,15.5; p>0.05) (Figs 5 and 6).
+NEXT: COPD also showed seasonal variation (peak 21.1% winter vs. trough 8.1% summer; p<0.001) (Fig 7), the peaks were seen in winters in all except central regions where peak was seen in autumn (Fig 8B).
+REPORT: COPD was seen with equal frequency at private services as well as public sector (2664,15.6% vs. 1252,15.5%; p<0.5) and there was no significant effect of HDI (848,16.5 vs.1086 HDI (848,16.5 vs. ,14.9 vs. 1982,15.5;,15.5; p>0.05)
+CONCLUSION: 
+WHY: The authors state the result was not significant ('no significant effect of HDI', p>0.05) without asserting the effect is absent or drawing a further conclusion.
+
+[3073] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.041; p = 0.023; p = 0.004; p = 0.026; p = 0.019; p = 0.067
+S: The prodromal group scored lower than the psychotic group on PQ9 (p = 0.041), PQ11 (p = 0.023), PQ13 (p = 0.041), PQ17 (p = 0.004), PQ20 (p = 0.026), and PQ21 (p = 0.019), without any difference on other items (p = 0.067-0.949).
+NEXT: Logistic regression of SIPS dichotomized diagnoses by PQ-B items.
+REPORT: without any difference on other items (p = 0.067-0.949)
+CONCLUSION: 
+WHY: The authors simply report a nonsignificant result as ‘without any difference’, which is a correct report rather than a claim that the effect is absent.
+
+[3105] FALSE ALARM | human FALSE  | new TRUE p_no_evidence | v4 FALSE | form conclusion | note 
+STAT: p > 0.05
+S: There was no statistical difference in infants' looking time to each familiarization object, whether objects were presented in conjunction with the zebra finch vocalization or with infant-directed speech (from [6]; independent t-tests were all p > 0.05).
+NEXT: This is consistent with prior evidence that infants' visual attention during familiarization is comparable, whether visual stimuli were accompanied by linguistic or non-linguistic stimuli [6, 15].
+REPORT: There was no statistical difference in infants' looking time to each familiarization object, whether objects were presented in conjunction with the zebra finch vocalization or with infant-directed speech (from [6]; independent t-tests were all p > 0.05).
+CONCLUSION: This is consistent with prior evidence that infants' visual attention during familiarization is comparable, whether visual stimuli were accompanied by linguistic or non‑linguistic stimuli [6, 15].
+WHY: The sentence reports a nonsignificant result and the following sentence draws a conclusion that the groups are comparable, which requires assuming the effect is absent.
+
+[3129] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = 0.07; p = 0.33
+S: We failed to detect any association between NDVI and either LW (variance explained: 13.3%; edf = 3.64; F = 2.22; p = 0.07) or graminoid feeding (variance explained: 1.12%; edf = 1; F = 0.95; p = 0.33).
+NEXT: 
+REPORT: We failed to detect any association between NDVI and either LW (variance explained: 13.3%; edf = 3.64; F = 2.22; p = 0.07) or graminoid feeding (variance explained: 1.12%; edf = 1; F = 0.95; p = 0.33).
+CONCLUSION: 
+WHY: The sentence merely reports the nonsignificant tests using language like “failed to detect,” which is a correct report of the result without asserting the effect is absent.
+
+[3134] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form absence | note 
+STAT: p-value < 0.001; pvalue = 0.141
+S: The canopy height of stands used by roosting bats (mean 20 ± 7 m) differed significantly from random for bats as a whole (KS D(128) = 1.0, p-value < 0.001) (Fig 9), but not between male and females (female: mean 20 ± 7 m; male: mean 20 ± 7 m; KS D(33,92) = 0.224, pvalue = 0.141).
+NEXT: Likewise, stands used by roosting bats were on slopes (mean 6 ± 5 m) that differed significantly from random for bats as a whole (KS D(128) = 0.985, p-value < 0.001) ( Fig 10), but not between male and females (female: mean 5 ± 4 m; male: mean 6 ± 5 m; KS D (33,92) = 0.072, p-value = 0.999).
+REPORT: but not between male and females (female: mean 20 ± 7 m; male: mean 20 ± 7 m; KS D(33,92) = 0.224, pvalue = 0.141)
+CONCLUSION: 
+WHY: The authors state that there was no difference between males and females, asserting the groups are the same despite a nonsignificant p‑value.
+
+[3164] FALSE ALARM | human FALSE  | new TRUE ci_vague | v4 TRUE | form none | note 
+STAT: 95%CI
+S: The total export value of traditional Chinese medicinal products showed a significant upward trend from 2013 to 2022, with AAPC being 6.9211 (95%CI 5.9176 to 7.9341), which 95%CI was statistically significant.
+NEXT: It was categorized into four periods.
+REPORT: 
+CONCLUSION: 
+WHY: The sentence treats the 95% confidence interval itself as a marker of statistical significance, implying that the interval being "significant" conveys meaning about the result. This is a vague or incomplete description of what a confidence interval represents; it does not correctly state that the confidence level refers to the long‑run coverage property of the interval‑producing procedure. Therefore the claim misinterprets the meaning of a confidence interval.
+
+[3197] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .002; p = .933
+S: Results did not support this prediction, with super-recognisers (SR-Weak) showing the same advantage over Controls in 1 images and 8 image conditions (main effect of photoboard size: F(1, 59) = 11.04, p = .002, ηp² = .16; non-sig interaction: F(1, 59) < 1, p = .933, ηp² = .00; see S1 Appendix for further details).
+NEXT: 'Butcher on the bus': Face-in-place recognition memory test.
+REPORT: non-sig interaction: F(1, 59) < 1, p = .933, ηp² = .00
+CONCLUSION: 
+WHY: The sentence merely reports the nonsignificant interaction result without stating that the effect is absent or drawing a conclusion that requires absence.
+
+[3231] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 FALSE | form conclusion | note 
+STAT: p = .15
+S: However, the correlation across all participants between the predictability effects produced by these two measurements was not significant (r = .23, p = .15).
+NEXT: This null result could be interpreted to reflect no effect; however, it could suggest that these two measurements are not redundant and reflect processes that are at least partially independent.
+REPORT: the correlation across all participants between the predictability effects produced by these two measurements was not significant (r = .23, p = .15)
+CONCLUSION: This null result could be interpreted to reflect no effect; however, it could suggest that these two measurements are not redundant and reflect processes that are at least partially independent.
+WHY: The authors first report the nonsignificant correlation and then draw a conclusion that the null result may indicate no effect, which requires assuming the effect is absent.
+
+[3276] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .28; p = .39; p = .29; p = .17
+S: Results from Day 1 (see Fig. S1 in the Supplemental Material available online) indicated that the incompatible and compatible-control groups did not differ in performance-RT: F(1, 33) = 1.19, ηp² = .035, p = .28; percentage correct: F(1, 33) = 0.77, ηp² = .023, p = .39or change in performance across blocks during the training run-RT: F(4.33, 142.79) = 1.25, ηp² = .036, p = .29; percentage correct: F(19, 627) = 1.31, ηp² = .038, p = .17.
+NEXT: The groups also performed comparably in the Day 1 posttraining test-RT group main effect: F(1, 33) = 0.39, ηp² = .012, p = .54; RT Block × Group interaction: F(3, 99) = 1.59, ηp² = .047, p = .20; percentage correct group main effect: F(1, 33) = 1.98, ηp² = .057, p = .17; percentage correct Block × G
+REPORT: the incompatible and compatible‑control groups did not differ in performance‑RT: … p = .28; percentage correct: … p = .39; change in performance across blocks during the training run‑RT: … p = .29; percentage correct: … p = .17
+CONCLUSION: 
+WHY: The sentence merely reports that the nonsignificant p‑values indicate no observed difference, without drawing any further inference that the effect is absent.
+
+[3290] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .186
+S: This relationship was similar across age groups-Age Group × Attentional Lapse Rate: b = 0.76, SE = 0.57, t(113) = 1.33, p = .186, r = .12 (Table S16).
+NEXT: However, higher lapse rates were only related to worse memory in children and adults with the highest lapse rates-children: b = -0.87, SE = 0.38, t(57) = -2.32, p = .024, r = .29; all adults: b = -0.11, SE = 0.43, t(56) = -0.26, p = .796, r = .03; high-lapse group of adults: b = -1.98, SE = 0.92, t(
+REPORT: This relationship was similar across age groups‑Age Group × Attentional Lapse Rate: b = 0.76, SE = 0.57, t(113) = 1.33, p = .186, r = .12 (Table S16).
+CONCLUSION: 
+WHY: The sentence merely reports the nonsignificant interaction (p = .186) without asserting that the effect is absent or drawing a further conclusion.
+
+[3297] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .187; p = .268
+S: Similarly, for streak correct, there was neither an effect of .01 Trips Dwell Time < .001 .001 < .001 (s) 6 4 2 0 Streak Correct Experiment 2a 8 6 4 2 0 30 25 20 15 10 5 0 Experiment 2b .001 .08 < .001 .001 Trips No-Delay Condition Long-Delay Condition Dwell Time < .001 < .001 < .001 (s) 6 4 2 0 Streak Correct 8 6 4 2 0 30 25 20 15 10 5 0 .07 .003 < .001 No-Delay Condition Long-Delay Condition One-Shot Condition No-Delay Condition Long-Delay Condition One-Shot Condition No-Delay Condition Long-Delay Condition No-Delay Condition Long-Delay Condition One-Shot Condition No-Delay Condition Long-Delay Condition One-Shot Condition site (China: M = 2.34, SD = 0.89, United States: M = 2.09, SD = 0.5
+NEXT: 
+REPORT: χ2 = 1.74, p = .187, ηp² = .03 ... χ2 = 2.63, p = .268, ηp² = .04
+CONCLUSION: 
+WHY: The sentence only states the chi‑square statistics and their nonsignificant p‑values without asserting that the effect is absent or drawing any further inference.
+
+[3298] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .063; p = .286
+S: For trips, there was neither an effect of site (China: M = 3.71 times, SD = 1.13, United States: M = 4.14 times, SD = 1.30; χ2 = 3.45, p = .063, ηp² = .05), nor an interaction between condition and site (χ2 = 1.14, p = .286, ηp² = .02).
+NEXT: Similarly, for streak correct, there was neither an effect of .01 Trips Dwell Time < .001 .001 < .001 (s) 6 4 2 0 Streak Correct Experiment 2a 8 6 4 2 0 30 25 20 15 10 5 0 Experiment 2b .001 .08 < .001 .001 Trips No-Delay Condition Long-Delay Condition Dwell Time < .001 < .001 < .001 (s) 6 4 2 0 Str
+REPORT: For trips, there was neither an effect of site (China: M = 3.71 times, SD = 1.13, United States: M = 4.14 times, SD = 1.30; χ2 = 3.45, p = .063, ηp² = .05), nor an interaction between condition and site (χ2 = 1.14, p = .286, ηp² = .02).
+CONCLUSION: 
+WHY: The sentence only reports the nonsignificant p‑values without asserting that the effect is absent or drawing a conclusion that requires absence.
+
+[3301] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form none | note 
+STAT: [0.71, 0.82]; [0.53, 0.66]; [0.62, 0.73]; [0.59, 0.71]; [0.60, 0.84]; [0.53, 0.88]
+S: For the restricted-access group, the CI for mean preference ratio for lick-cluster size for 8% fructose following positive contrast did not include the 0.77 [0.71, 0.82] 0.59 [0.53, 0.66] 0.68 [0.62, 0.73] 0.65 [0.59, 0.71] 0.72 [0.60, 0.84] 0.70 [0.53, 0.88] indifference point of 0.5 (and the mean preference ratios for the free-and restricted-access groups were similar, with an almost total overlap between the respective CIs).
+NEXT: 
+REPORT: 
+CONCLUSION: 
+WHY: All reported confidence intervals lie above the null value (0.5), so the result is not nonsignificant; therefore no claim about a nonsignificant statistic is present.
+
+[3304] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form report | note 
+STAT: p = .22; p < .001; 95% CI; [-0.11, 0.49]; [0.59, 1.31]
+S: As can be seen in the figure, we observed for the first time a case in which Cartesian errors were uncorrelated (mean r = .04, 95% CI = [-.03, .11]), t(42) = 1.24, p = .22, d = 0.19, 95% CI for d = [-0.11, 0.49], and polar errors were correlated (mean r = .16, 95% CI = [.10, .21]), t(42) = 6.23, p < .001, d = 0.95, 95% CI for d = [0.59, 1.31].
+NEXT: The difference between these two values was significant, t(42) = 2.98, p = .005, d = 0.46, 95% CI for d = [0.14, 0.77].
+REPORT: we observed for the first time a case in which Cartesian errors were uncorrelated (mean r = .04, 95% CI = [-.03, .11]), t(42) = 1.24, p = .22, d = 0.19, 95% CI for d = [-0.11, 0.49]
+CONCLUSION: 
+WHY: The authors simply report the nonsignificant result using 'we observed', without asserting the effect is absent or drawing a conclusion that requires absence.
+
+[3306] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: p = .007; p = .21
+S: We ran a model separately for each group and found an effect of iconicity in the younger children, β = 0.39, SE = 0.15, χ(1) = 7.30, p = .007, but not the older children, β = -0.77, SE = 0.61, χ(1) = 1.60, p = .21.
+NEXT: This finding must be interpreted with caution, in light of the marginally significant interaction.
+REPORT: but not the older children, β = -0.77, SE = 0.61, χ(1) = 1.60, p = .21
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant p‑value for older children without asserting the effect is absent or drawing a conclusion that requires absence.
+
+[3372] MISS | human TRUE nonsig_absence | new FALSE NA | v4 FALSE | form report | note 
+STAT: p = .002; p = .675; p = .006; p = .019
+S: I observed the hypothesized effect of framing (Wald = 9.17, df = 1, p = .002): Pairwise comparisons revealed that a similarly large majority of participants indeed took the bet among the control condition (76%; 72 of 95) and among the both-pass condition (73%; 68 of 93; Wald = 0.18, p = .675)-yet significantly fewer bothfail participants (57%; 55 of 97) took this same bet (both fail vs. control: Wald = 7.64, p = .006; both fail vs. both pass: Wald = 5.53, p = .019).
+NEXT: 
+REPORT: Wald = 0.18, p = .675
+CONCLUSION: 
+WHY: The sentence only reports the nonsignificant comparison (p = .675) without asserting the effect is absent or drawing a further conclusion.
+
+[3391] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form conclusion | note 
+STAT: p = .16; p < .001; 95% CI; [66.99, 71.35]; [66.04, 69.91]; [-0.003, 0.016]; [61.45, 70.78]; [0.034, 0.063]
+S: 95% CI = [66.99, 71.35]) and probable memories (M = 67.97, 95% CI = [66.04, 69.91]; p = .16, b = 0.007, 95% CI = [-0.003, 0.016]), but improbably early memories had a reliably higher word count than improbably late memories (M = 66.11, 95% CI = [61.45, 70.78]; p < .001, b = 0.049, 95% CI = [0.034, 0.063]).
+NEXT: Although reliably different, memories across all three categories had negligible differences in word count (~3 words); thus, contrary to the suggestion that early memories are fragments, the present findings show that they are similar in length to both probable and improbably late first memories.
+REPORT: p = .16, b = 0.007, 95% CI = [-0.003, 0.016]
+CONCLUSION: thus, contrary to the suggestion that early memories are fragments, the present findings show that they are similar in length to both probable and improbably late first memories.
+WHY: The nonsignificant p‑value and CI are reported, and the authors then conclude that the memories are similar in length, which assumes the effect is truly absent.
+
+[3397] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: p > .103
+S: Reaction time also did not predict pupil size at any of the time points (t < 1.627, p > .103).
+NEXT: Inclusion of saccade amplitude and onset latency to the model yielded highly similar results (see Section S2 in the Supplemental Material), illustrating the robustness of the direction effect.
+REPORT: did not predict pupil size at any of the time points (t < 1.627, p > .103)
+CONCLUSION: 
+WHY: The sentence reports the nonsignificant finding using language like “did not predict”, which is a correct report of the test result and no further claim about the effect’s absence is made.
+
+[3402] FALSE ALARM | human FALSE  | new TRUE nonsig_absence | v4 TRUE | form absence | note 
+STAT: P < 0.001; P > 0.1
+S: Indeed, at univariate tests a significant effect of "condition" (F (2, 80) ¼ 20.702, P < 0.001) and a significant interaction "condition*group" (F (2, 80) ¼ 13.718, P < 0.001) were found only in APB and not in ADM (always P > 0.1).
+NEXT: See Figure 3A and B.
+REPORT: always P > 0.1
+CONCLUSION: 
+WHY: The authors state that the effect was not found in ADM, interpreting the nonsignificant p > 0.1 as evidence that the effect is absent.
+
+[3445] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: P = 0.09; P = 0.45
+S: When we assessed stimulation effects on parameters from the bestfitting model, theta tACS over the rTPJ non-significantly tended to increase aversion to advantageous inequity, non-parametric Wilcoxon test: W = 130, P = 0.09, without affecting disadvantageous inequity aversion, W = 170, P = 0.45.
+NEXT: Beta rTPJ tACS showed no significant effects, all P > 0.13.
+REPORT: theta tACS over the rTPJ non‑significantly tended to increase aversion to advantageous inequity, non‑parametric Wilcoxon test: W = 130, P = 0.09, without affecting disadvantageous inequity aversion, W = 170, P = 0.45
+CONCLUSION: 
+WHY: The sentence only reports the nonsignificant test results and does not assert that the effect is absent or draw a conclusion that requires absence.
+
+[3465] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note 
+STAT: P = .66
+S: No difference in performance was observed for TMS applied over the left cerebellum and the vertex, t(31) = .44, P = .66.
+NEXT: Mean correct RTs were 1148 ms (s.d. = 266) for vertex TMS, 1140 ms (s.d. = 272) for left cerebellum TMS and 1122 ms (s.d. = 257) for vermis TMS.
+REPORT: No difference in performance was observed for TMS applied over the left cerebellum and the vertex, t(31) = .44, P = .66.
+CONCLUSION: 
+WHY: The sentence reports a nonsignificant result using the phrase 'No difference ... was observed', which is a correct report rather than a claim of absence or a further conclusion.
+
+[3486] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: P = 0.73
+S: In turn, participants presented with happy and surprised bodies discriminated between them with a similar level of accuracy in the averted (mean accuracy: 65%, SD = 6.8) and facing orientations (65%, SD = 5.3), t( 19) < 1, P = 0.73.
+NEXT: To clarify the significant TMS site by emotional valence interaction, we conducted an analysis of the main effect of TMS within each emotional valence condition.
+REPORT: t(19) < 1, P = 0.73
+CONCLUSION: 
+WHY: The sentence reports a nonsignificant test (P = 0.73) without asserting that the effect is absent or drawing a further conclusion.
+
+[3579] MISS | human TRUE nonsig_not_found | new FALSE NA | v4 TRUE | form report | note maybe not observed is something we should allow less - ambivalent about it myself.
+STAT: Ps >0.26
+S: Across all twenty trials, no differences were observed between healthy comparison (light grey), BDC (dark grey), and amygdala patients (green; all Ps >0.26).
+NEXT: However, all three comparison groups differed significantly from the vmPFC and dlPFC patients.
+REPORT: no differences were observed between healthy comparison (light grey), BDC (dark grey), and amygdala patients (green; all Ps >0.26)
+CONCLUSION: 
+WHY: The authors simply report that no differences were observed (a nonsignificant result) without asserting that the groups are truly the same.
+
+[3598] MISS | human TRUE nonsig_absence | new FALSE NA | v4 TRUE | form report | note 
+STAT: P = 0.51; P = 0.18
+S: Meanwhile, decision time in the likeable player condition showed no difference with that in the dislikeable player condition, in either the first run [4451.53 ± 289.41 ms vs 4203.67 ± 238.94 ms; t(58) = 0.66, P = 0.51, Cohen's d = 0.17] or the second run [2718.40 ± 162.80 ms vs 2435.44 ± 133.47 ms; t(58) = 1.35, P = 0.18, Cohen's d = 0.34].
+NEXT: Gambling performance.
+REPORT: decision time in the likeable player condition showed no difference with that in the dislikeable player condition, in either the first run [...] P = 0.51 [...] or the second run [...] P = 0.18
+CONCLUSION: 
+WHY: The authors simply report that the test showed no difference and give the nonsignificant p‑values, without asserting that the effect is absent or drawing a further conclusion.
+

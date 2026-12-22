@@ -67,29 +67,44 @@
   <span class="title">p value and CI validation</span>
   <button id="folderBtn" class="primary" title="Chrome or Edge: the repository folder llm_p_ci_interpretation; codes go to validation_tool/codes">Open repository folder</button>
   <label id="fileLabel" class="status">or choose the workbook <input type="file" id="bookFile" accept=".xlsx"></label>
+  <label class="status">Sentences <select id="setChoice"></select></label>
   <label class="status">Coder <input id="coder" placeholder="your name" autocomplete="off"></label>
   <span id="status" class="status"></span>
 </header>
-<main id="main"><p class="empty">Click <b>Open repository folder</b> and choose the folder <b>llm_p_ci_interpretation</b>. The tool reads <code>round2/round2_test_for_coding.xlsx</code> and saves your codes in <code>validation_tool/codes</code>. The browser remembers the folder next time.<br><br>Type your name under <b>Coder</b>: each coder gets an own file.<br><br>In Safari or Firefox: choose the workbook file instead, and use "Download CSV".</p></main>
+<main id="main"><p class="empty">Click <b>Open repository folder</b> and choose the folder <b>llm_p_ci_interpretation</b>. The tool reads the workbook of the chosen set of sentences from <code>round2</code> and saves your codes in <code>validation_tool/codes</code>. The browser remembers the folder next time.<br><br>Type your name under <b>Coder</b>: each coder gets an own file.<br><br>In Safari or Firefox: choose the workbook file instead, and use "Download CSV".</p></main>
 
 <script>
 "use strict";
 var V = window.PciValidation;
-var BOOK = "round2_test_for_coding.xlsx";
+var chosenSet = "fresh", BOOK = "", folder = null;
 var data = null, codes = {}, pos = 0, coder = "", codesDir = null, writing = Promise.resolve();
 var $ = function (id) { return document.getElementById(id); };
 var esc = V.esc;
 function setStatus(text, cls) { var s = $("status"); s.textContent = text; s.className = "status " + (cls || ""); }
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function lsKey() { return "pci_codes_" + V.csvName(coder); }
+function fileName() { return V.csvName(coder, data ? data.set : chosenSet); }
+function lsKey() { return "pci_codes_" + fileName(); }
 
 if (!window.showDirectoryPicker) { $("folderBtn").style.display = "none"; $("fileLabel").firstChild.textContent = "Choose the workbook "; }
 coder = lsGet("pci_coder") || ""; $("coder").value = coder;
+function chooseSet(s) { chosenSet = V.SETS[s] ? s : "fresh"; BOOK = V.SETS[chosenSet].book; $("setChoice").value = chosenSet; lsSet("pci_set", chosenSet); }
+$("setChoice").innerHTML = Object.keys(V.SETS).map(function (k) { return '<option value="' + k + '">' + V.esc(V.SETS[k].label) + "</option>"; }).join("");
+chooseSet(lsGet("pci_set") || "fresh");
+$("setChoice").addEventListener("change", function () {
+  var wanted = this.value;
+  commitNotes();
+  if (data && coder && !readyToLeave()) { this.value = chosenSet; return; }
+  chooseSet(wanted);
+  data = null; codes = {}; pos = 0;
+  $("main").innerHTML = '<p class="empty">Open the repository folder, or choose the workbook <code>' + esc(BOOK) + "</code>.</p>";
+  if (folder) openFolder(folder); else setStatus("", "");
+});
 
 // ---- workbook --------------------------------------------------------------------
 function loadWorkbook(buf, sourceName) {
   data = V.buildData(XLSX.read(buf, { type: "array" }));
+  chooseSet(data.set);
   setStatus("Loaded " + sourceName + ": " + data.items.length + " sentences" + (codesDir ? "; codes go to validation_tool/codes" : ""), "ok");
   return loadCodes();
 }
@@ -123,7 +138,7 @@ function openFolder(h) {
       base = b;
       if (!bookHandle) { setStatus("No round2/" + BOOK + " in folder '" + h.name + "': choose the folder llm_p_ci_interpretation", "warn"); return; }
       return base.getDirectoryHandle("codes", { create: true }).then(function (cd) {
-        codesDir = cd;
+        codesDir = cd; folder = h;
         $("folderBtn").textContent = "Folder: " + h.name;
         return bookHandle.getFile();
       }).then(function (f) { return f.arrayBuffer().then(function (buf) { return loadWorkbook(buf, f.name); }); });
@@ -169,11 +184,13 @@ $("coder").addEventListener("keydown", function (e) { if (e.key === "Enter") { e
 
 function loadCodes() {
   codes = {};
+  var mine = data, forCoder = coder;
   if (!coder) { renderNoCoder(); return Promise.resolve(); }
   var fromLs = {}; var s = lsGet(lsKey()); if (s) { try { fromLs = JSON.parse(s); } catch (e) {} }
-  var fromFile = codesDir ? codesDir.getFileHandle(V.csvName(coder)).then(function (fh) { return fh.getFile(); })
+  var fromFile = codesDir ? codesDir.getFileHandle(fileName()).then(function (fh) { return fh.getFile(); })
     .then(function (f) { return f.text(); }).then(V.csvToCodes).catch(function () { return {}; }) : Promise.resolve({});
   return fromFile.then(function (ff) {
+    if (data !== mine || coder !== forCoder) return;   // another set or coder was chosen meanwhile
     codes = V.mergeCodes(fromLs, ff);
     pos = firstUncoded(0); if (pos < 0) pos = 0;
     render();
@@ -189,7 +206,7 @@ function renderNoCoder() {
 function persist() {
   lsSet(lsKey(), JSON.stringify(codes));
   if (!codesDir) { setStatus("Kept in this browser; use Download CSV", ""); return; }
-  var csv = V.codesToCsv(coder, data.items, codes), name = V.csvName(coder);
+  var csv = V.codesToCsv(coder, data.items, codes), name = fileName();
   writing = writing.then(function () {
     return codesDir.getFileHandle(name, { create: true })
       .then(function (fh) { return fh.createWritable(); })
@@ -305,9 +322,9 @@ function render() {
       agree + (o.why ? '<div class="meta">' + esc(o.why) + "</div>" : "") + (extra || "") + "</div>";
   }
   var reveal = coded
-    ? '<div class="reveal">' + other("Claude (first review)", it.claude, it.claude.quoted_claim ? '<div class="meta">Quoted (blue line in the text): “' + esc(it.claude.quoted_claim) + '”</div>' : "") +
-      other("Fable (second review)", it.fable) + "</div>"
-    : '<div class="hidden">The judgments of Claude and Fable appear after you choose a verdict.</div>';
+    ? '<div class="reveal">' + other("Claude (blind review)", it.claude, it.claude.quoted_claim ? '<div class="meta">Quoted (blue line in the text): “' + esc(it.claude.quoted_claim) + '”</div>' : "") +
+      other(it.third.label, it.third) + "</div>"
+    : '<div class="hidden">The other two judgments appear after you choose a verdict.</div>';
 
   $("main").innerHTML =
     '<div class="top"><span class="meta progress">' + prog + "<span>total " + total + " of " + data.items.length + "</span></span>" +
@@ -347,7 +364,7 @@ function render() {
 
 function download() {
   var blob = new Blob([V.codesToCsv(coder, data.items, codes)], { type: "text/csv;charset=utf-8" });
-  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = V.csvName(coder);
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
   document.body.appendChild(a); a.click(); a.remove();
 }
 

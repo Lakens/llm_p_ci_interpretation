@@ -1,0 +1,24 @@
+rowid,human_misinterpreted,human_category,rule
+1143,TRUE,nonsig_not_found,not_found: 'No association was found'
+1500,TRUE,nonsig_not_found,not_found: 'This ANOVA did not show any effect'
+2498,TRUE,nonsig_not_found,not_found: 'We also found no interaction'
+2718,TRUE,nonsig_not_found,not_found: 'We found no difference'
+307,TRUE,nonsig_not_found,not_found: 'No differences were found'
+3129,TRUE,nonsig_not_found,not_found: 'We failed to detect any association'
+326,TRUE,nonsig_not_found,not_found: 'No difference ... was found'
+3465,TRUE,nonsig_not_found,not_found: 'No difference in performance was observed'
+3556,TRUE,nonsig_not_found,not_found: 'No group differences were found'
+442,TRUE,nonsig_not_found,not_found: 'No non-uniform DIF was found'
+982,TRUE,nonsig_not_found,not_found: 'No effect was observed'
+958,TRUE,nonsig_not_found,not_found: 'we did not see any expansion'
+108,TRUE,nonsig_not_found,not_found (was nonsig_absence): 'We observed no correlation'
+1469,TRUE,nonsig_not_found,not_found (was nonsig_absence): 'were not observed'
+3579,TRUE,nonsig_not_found,not_found (was nonsig_absence): 'no differences were observed'
+609,TRUE,nonsig_not_found,not_found (was nonsig_absence): 'we found no differences'
+2836,TRUE,nonsig_not_found,not_found (was nonsig_absence): 'The prespecified responder analysis showed no effects'
+545,TRUE,nonsig_not_found,not_found (was nonsig_absence): 'did not reveal an effect'
+2489,TRUE,p_no_evidence,evidence wording takes precedence (was nonsig_absence): 'we found no evidence that'
+1179,TRUE,nonsig_absence,conclusion in the next sentence: 'This indicates that the loss ... is a non-structural loss'
+3446,TRUE,nonsig_absence,"conclusion in the next sentence: 'Thus, the role of the rTPJ ... can be explained'"
+3306,TRUE,nonsig_not_found,"not_found: found carries over in found an effect ... in the younger children, but not the older children"
+184,TRUE,nonsig_not_found,"not_found: observed carries over in especially observed for milk ..., but not for cheese"

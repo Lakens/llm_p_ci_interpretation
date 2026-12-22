@@ -84,8 +84,8 @@
 args <- commandArgs(trailingOnly = TRUE)
 step <- args[1]
 redo <- "redo" %in% args # rewrite this step's files instead of skipping them
-if (is.na(step) || !step %in% c("status", "start", "stop", "setup", "setup120b", "find", "sample", "split", "judge", "excel")) {
-  stop("Give one step: status, start, stop, setup, setup120b, find, sample, split, judge or excel", call. = FALSE)
+if (is.na(step) || !step %in% c("status", "start", "stop", "setup", "setup120b", "setup20b", "find", "sample", "split", "judge", "excel")) {
+  stop("Give one step: status, start, stop, setup, setup120b, setup20b, find, sample, split, judge or excel", call. = FALSE)
 }
 
 # ── status, start, stop: the SURF GPU workspace ──────────────────────────────
@@ -230,6 +230,35 @@ if (step == "setup120b") {
     "ollama pull gpt-oss:120b >/dev/null 2>&1",
     "printf 'FROM gpt-oss:120b\\nPARAMETER num_predict 2000\\n' > /mnt/scratch/ollama-120b/Modelfile",
     "ollama create gpt-oss:120b-capped -f /mnt/scratch/ollama-120b/Modelfile >/dev/null 2>&1",
+    "ollama list",
+    "df -h / /mnt/scratch | tail -2",
+    sep = "\n"))
+  message(paste(out, collapse = "\n"))
+  quit(save = "no")
+}
+
+# ── 0c: setup20b ─────────────────────────────────────────────────────────────
+# Since 12 December 2026 the workspace's own Ollama (port 11434) holds only
+# gpt-oss:120b, with 15 GB left on the boot disk, too little to add
+# gpt-oss:20b safely. This starts a second Ollama for gpt-oss:20b-capped
+# that keeps its models on /mnt/scratch (wiped when the workspace restarts;
+# then run this again) and listens on 127.0.0.1:11500, with the context of
+# 16,384 tokens the November runs had. The workspace's own Ollama is not
+# touched. Judge with it: ROUND2_REMOTE_PORT=11500. Stop it afterwards with
+# "pkill -f 'ollama serve' -u $(whoami)" on the workspace, or a restart.
+if (step == "setup20b") {
+  out <- ssh_run(paste(
+    "set -e",
+    "sudo mkdir -p /mnt/scratch/ollama-20b && sudo chown $(whoami) /mnt/scratch/ollama-20b",
+    "export OLLAMA_HOST=127.0.0.1:11500 OLLAMA_MODELS=/mnt/scratch/ollama-20b",
+    "if ! curl -s http://127.0.0.1:11500/api/version >/dev/null; then",
+    "  OLLAMA_CONTEXT_LENGTH=16384 OLLAMA_KEEP_ALIVE=-1 setsid nohup ollama serve >/mnt/scratch/ollama-20b/serve.log 2>&1 < /dev/null &",
+    "  sleep 5",
+    "fi",
+    "ollama pull gpt-oss:20b >/dev/null 2>&1",
+    "printf 'FROM gpt-oss:20b\\nPARAMETER num_predict 2000\\n' > /mnt/scratch/ollama-20b/Modelfile",
+    "ollama create gpt-oss:20b-capped -f /mnt/scratch/ollama-20b/Modelfile >/dev/null 2>&1",
+    "ollama --version",
     "ollama list",
     "df -h / /mnt/scratch | tail -2",
     sep = "\n"))
@@ -410,8 +439,9 @@ if (step == "judge") {
   if (is.na(set_name) || !set_name %in% c("dev", "test")) {
     stop("Give the set: judge dev <batch> or judge test final", call. = FALSE)
   }
-  if (set_name == "test" && !"final" %in% args) {
-    stop("The test set is for the final test only; run 'judge test final'", call. = FALSE)
+  if (set_name == "test" && !any(c("final", "rows") %in% args)) {
+    stop("The test set is for the final test only; run 'judge test final' ",
+         "(or 'judge test rows <file>' to judge chosen test sentences again)", call. = FALSE)
   }
 
   # LLM settings. Keys are read from the .Renviron in OneDrive Documents,
@@ -561,6 +591,43 @@ if (step == "judge") {
     }
     write.csv(tab, f, row.names = FALSE)
     message("Saved: ", f)
+  }
+
+  # chosen test sentences again ----
+  # "judge test rows <file>" (22 December 2026): judge only the test sentences
+  # whose rowid is listed in that CSV (column rowid), with the module version
+  # chosen by ROUND2_MODULE, e.g. to compare a new prompt with the human codes
+  # made in validation_tool/. Writes round2/rerun/<file>_<version>.csv and
+  # leaves the final test results untouched.
+  if (set_name == "test" && "rows" %in% args) {
+    subset_file <- args[which(args == "rows") + 1]
+    if (is.na(subset_file) || !file.exists(subset_file)) stop("Give an existing CSV after 'rows'", call. = FALSE)
+    test <- read.csv(test_path, stringsAsFactors = FALSE)
+    split_tab <- read.csv(test_split_path, stringsAsFactors = FALSE, na.strings = character(0))
+    test <- merge(test, split_tab, by = "rowid", all.x = TRUE)
+    keep <- read.csv(subset_file, stringsAsFactors = FALSE)$rowid
+    rows <- test[test$rowid %in% keep, , drop = FALSE]
+    message(nrow(rows), " test sentences from ", subset_file, ", module ", module_path)
+    res <- judge(rows)
+    tab <- res$table
+    n_missing <- sum(is.na(tab$misinterpreted))
+    message(sprintf("%d sentences in %.0f s (%.1f s each); %d without a judgment, %d flagged",
+                    nrow(rows), res$secs, res$secs / nrow(rows), n_missing,
+                    sum(tab$misinterpreted, na.rm = TRUE)))
+    if (res$failed || n_missing > 0) {
+      stop("Not saved: run again to ask only for the missing judgments", call. = FALSE)
+    }
+    version <- substr(unname(tools::md5sum(module_path)), 1, 8)
+    tab$module_version <- version
+    rerun_dir <- file.path(out_dir, "rerun")
+    dir.create(rerun_dir, showWarnings = FALSE)
+    model_tag <- if (MODEL == "ollama/gpt-oss:20b-capped") "" else
+      paste0("_", gsub("[^A-Za-z0-9.]+", "-", sub("^[a-z]+/", "", MODEL)))
+    if (REASONING != "low") model_tag <- paste0(model_tag, "_", REASONING)
+    f <- file.path(rerun_dir, sprintf("%s_%s%s.csv", tools::file_path_sans_ext(basename(subset_file)), version, model_tag))
+    write.csv(tab[order(tab$rowid), ], f, row.names = FALSE)
+    message("Saved: ", f)
+    quit(save = "no")
   }
 
   # final test ----
