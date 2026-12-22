@@ -245,7 +245,7 @@ Misinterpretations that all three judges missed can only be found in parts 3 and
 
 ```{r}
 #| label: tbl-nonsig
-#| tbl-cap: "Sentences in the fresh set with a *p* value above .05: misinterpretations found, and flags that were right."
+#| tbl-cap: "Sentences in the fresh set with a *p* value above .05: misinterpretations found (recall), flags that were right (precision), and F1."
 x <- t(nonsig_scores)
 m <- x[, "found"] + x[, "misses"]
 f <- x[, "found"] + x[, "false_alarms"]
@@ -253,8 +253,12 @@ kable(data.frame(Judge = rownames(x),
   `Misinterpretations found` = sprintf("%d of %d (%s)", x[, "found"], m, pct(x[, "found"] / m)),
   `95% CI` = mapply(ci_text, x[, "found"], m),
   `Flags right` = sprintf("%d of %d (%s)", x[, "found"], f, pct(x[, "found"] / f)),
-  `95% CI ` = mapply(ci_text, x[, "found"], f), check.names = FALSE), row.names = FALSE, align = "lrrrr")
+  `95% CI ` = mapply(ci_text, x[, "found"], f),
+  F1 = formatC(f1(x[, "found"], x[, "false_alarms"], x[, "misses"]), format = "f", digits = 2),
+  check.names = FALSE), row.names = FALSE, align = "lrrrrr")
 ```
+
+The F1 value combines the two percentages in @tbl-nonsig into one number between 0 and 1. It is the harmonic mean of the share of misinterpretations found (recall) and the share of flags that are right (precision): 2 × right flags / (2 × right flags + false alarms + misses). F1 gives false alarms and misses the same weight. A wrong flag may be worse for an author than a missed error, so F1 should be read together with the two percentages. F1 cannot be calculated for the whole fresh set yet, because the number of misses in part 4 is not known.
 
 Two remarks belong with this result. First, the sentences of part 3 were coded quickly, with a median of `r round(seconds("part3"), 1)` seconds per sentence, against `r round(seconds("part1"))` seconds in part 1. Most of these sentences are easy to judge, because they say "no significant difference" or only report numbers. As a check, Claude read all sentences of part 3 again after the coding, with long sentences shortened, and knowing that they had been coded as correct. It agreed with the code of all but `r nrow(questions)` sentences, which are listed in @tbl-questions. The coder looked at these again and decided that none of them is a misinterpretation, so the codes were kept. This decision has little influence on the result: if all `r nrow(questions)` were counted as misinterpretations, version 5e would have found `r pct(ns_found / (ns_all + nrow(questions)))` instead of `r pct(ns_found / ns_all)`.
 

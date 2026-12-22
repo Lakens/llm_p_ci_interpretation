@@ -11,6 +11,8 @@ score <- function(verdict, human) {
   c(n = length(human), agree = sum(verdict == human), found = sum(verdict & human),
     false_alarms = sum(verdict & !human), misses = sum(!verdict & human))
 }
+# F1: the harmonic mean of precision and recall
+f1 <- function(found, false_alarms, misses) 2 * found / (2 * found + false_alarms + misses)
 # exact (Clopper-Pearson) 95% interval of a proportion
 ci <- function(x, n) as.numeric(binom.test(x, n)$conf.int)
 pct <- function(x, digits = 0) paste0(formatC(100 * x, format = "f", digits = digits), "%")

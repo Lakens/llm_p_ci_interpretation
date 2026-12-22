@@ -2822,17 +2822,18 @@ Table 7: Agreement with the human coder in part 1 of the fresh set, the sentenc
 <div id="tbl-nonsig" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nonsig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinterpretations found, and flags that were right.
+Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinterpretations found (recall), flags that were right (precision), and F1.
 </figcaption>
 <div aria-describedby="tbl-nonsig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 14%">
-<col style="width: 33%">
-<col style="width: 14%">
-<col style="width: 22%">
-<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 31%">
+<col style="width: 13%">
+<col style="width: 21%">
+<col style="width: 13%">
+<col style="width: 6%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2841,6 +2842,7 @@ Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinter
 <th style="text-align: right;">95% CI</th>
 <th style="text-align: right;">Flags right</th>
 <th style="text-align: right;">95% CI</th>
+<th style="text-align: right;">F1</th>
 </tr>
 </thead>
 <tbody>
@@ -2850,6 +2852,7 @@ Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinter
 <td style="text-align: right;">92% to 98%</td>
 <td style="text-align: right;">174 of 190 (92%)</td>
 <td style="text-align: right;">87% to 95%</td>
+<td style="text-align: right;">0.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Version 5e</td>
@@ -2857,6 +2860,7 @@ Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinter
 <td style="text-align: right;">91% to 98%</td>
 <td style="text-align: right;">173 of 186 (93%)</td>
 <td style="text-align: right;">88% to 96%</td>
+<td style="text-align: right;">0.94</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Claude</td>
@@ -2864,6 +2868,7 @@ Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinter
 <td style="text-align: right;">82% to 92%</td>
 <td style="text-align: right;">160 of 170 (94%)</td>
 <td style="text-align: right;">89% to 97%</td>
+<td style="text-align: right;">0.91</td>
 </tr>
 </tbody>
 </table>
@@ -2872,6 +2877,7 @@ Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinter
 </figure>
 </div>
 </div>
+<p>The F1 value combines the two percentages in <a href="#tbl-nonsig" class="quarto-xref">Table 8</a> into one number between 0 and 1. It is the harmonic mean of the share of misinterpretations found (recall) and the share of flags that are right (precision): 2 × right flags / (2 × right flags + false alarms + misses). F1 gives false alarms and misses the same weight. A wrong flag may be worse for an author than a missed error, so F1 should be read together with the two percentages. F1 cannot be calculated for the whole fresh set yet, because the number of misses in part 4 is not known.</p>
 <p>Two remarks belong with this result. First, the sentences of part 3 were coded quickly, with a median of 3.8 seconds per sentence, against 25 seconds in part 1. Most of these sentences are easy to judge, because they say “no significant difference” or only report numbers. As a check, Claude read all sentences of part 3 again after the coding, with long sentences shortened, and knowing that they had been coded as correct. It agreed with the code of all but 4 sentences, which are listed in <a href="#tbl-questions" class="quarto-xref">Table 9</a>. The coder looked at these again and decided that none of them is a misinterpretation, so the codes were kept. This decision has little influence on the result: if all 4 were counted as misinterpretations, version 5e would have found 93% instead of 95%.</p>
 <div class="cell">
 <div id="tbl-questions" class="cell quarto-float quarto-figure quarto-figure-center anchored">
