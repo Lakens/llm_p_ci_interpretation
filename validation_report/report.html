@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Daniel Lakens">
-<meta name="dcterms.date" content="2026-12-22">
+<meta name="dcterms.date" content="2026-12-23">
 
 <title>Development and validation of a Metacheck module that detects misinterpretations of p values and confidence intervals</title>
 <style>
@@ -2195,40 +2195,54 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
   <li><a href="#what-the-module-checks" id="toc-what-the-module-checks" class="nav-link" data-scroll-target="#what-the-module-checks"><span class="header-section-number">1</span> What the module checks</a></li>
-  <li><a href="#sec-data" id="toc-sec-data" class="nav-link" data-scroll-target="#sec-data"><span class="header-section-number">2</span> Where the sentences came from</a>
+  <li><a href="#sec-claude" id="toc-sec-claude" class="nav-link" data-scroll-target="#sec-claude"><span class="header-section-number">2</span> Can Claude make the reference codes?</a>
   <ul class="collapse">
-  <li><a href="#round-1-a-first-check-in-one-journal" id="toc-round-1-a-first-check-in-one-journal" class="nav-link" data-scroll-target="#round-1-a-first-check-in-one-journal"><span class="header-section-number">2.1</span> Round 1: a first check in one journal</a></li>
-  <li><a href="#round-2-sentences-from-18-paper-databases" id="toc-round-2-sentences-from-18-paper-databases" class="nav-link" data-scroll-target="#round-2-sentences-from-18-paper-databases"><span class="header-section-number">2.2</span> Round 2: sentences from 18 paper databases</a></li>
+  <li><a href="#how-often-do-they-agree" id="toc-how-often-do-they-agree" class="nav-link" data-scroll-target="#how-often-do-they-agree"><span class="header-section-number">2.1</span> How often do they agree?</a></li>
+  <li><a href="#why-do-they-disagree" id="toc-why-do-they-disagree" class="nav-link" data-scroll-target="#why-do-they-disagree"><span class="header-section-number">2.2</span> Why do they disagree?</a></li>
+  <li><a href="#claude-knows-which-judgments-are-uncertain" id="toc-claude-knows-which-judgments-are-uncertain" class="nav-link" data-scroll-target="#claude-knows-which-judgments-are-uncertain"><span class="header-section-number">2.3</span> Claude knows which judgments are uncertain</a></li>
+  <li><a href="#what-this-means-for-new-reference-codes" id="toc-what-this-means-for-new-reference-codes" class="nav-link" data-scroll-target="#what-this-means-for-new-reference-codes"><span class="header-section-number">2.4</span> What this means for new reference codes</a></li>
   </ul></li>
-  <li><a href="#sec-development" id="toc-sec-development" class="nav-link" data-scroll-target="#sec-development"><span class="header-section-number">3</span> How the prompt was written</a>
+  <li><a href="#sec-data" id="toc-sec-data" class="nav-link" data-scroll-target="#sec-data"><span class="header-section-number">3</span> Where the sentences came from</a>
   <ul class="collapse">
-  <li><a href="#the-rules" id="toc-the-rules" class="nav-link" data-scroll-target="#the-rules"><span class="header-section-number">3.1</span> The rules</a></li>
-  <li><a href="#the-versions" id="toc-the-versions" class="nav-link" data-scroll-target="#the-versions"><span class="header-section-number">3.2</span> The versions</a></li>
-  <li><a href="#versions-1-to-4-compared-with-claude" id="toc-versions-1-to-4-compared-with-claude" class="nav-link" data-scroll-target="#versions-1-to-4-compared-with-claude"><span class="header-section-number">3.3</span> Versions 1 to 4: compared with Claude</a></li>
-  <li><a href="#versions-5-to-5e-compared-with-the-human-coder" id="toc-versions-5-to-5e-compared-with-the-human-coder" class="nav-link" data-scroll-target="#versions-5-to-5e-compared-with-the-human-coder"><span class="header-section-number">3.4</span> Versions 5 to 5e: compared with the human coder</a></li>
+  <li><a href="#round-1-a-first-check-in-one-journal" id="toc-round-1-a-first-check-in-one-journal" class="nav-link" data-scroll-target="#round-1-a-first-check-in-one-journal"><span class="header-section-number">3.1</span> Round 1: a first check in one journal</a></li>
+  <li><a href="#round-2-sentences-from-18-paper-databases" id="toc-round-2-sentences-from-18-paper-databases" class="nav-link" data-scroll-target="#round-2-sentences-from-18-paper-databases"><span class="header-section-number">3.2</span> Round 2: sentences from 18 paper databases</a></li>
   </ul></li>
-  <li><a href="#sec-coding" id="toc-sec-coding" class="nav-link" data-scroll-target="#sec-coding"><span class="header-section-number">4</span> How the fresh set was coded</a></li>
-  <li><a href="#sec-results" id="toc-sec-results" class="nav-link" data-scroll-target="#sec-results"><span class="header-section-number">5</span> Agreement with the human coder</a>
+  <li><a href="#sec-development" id="toc-sec-development" class="nav-link" data-scroll-target="#sec-development"><span class="header-section-number">4</span> How the prompt was written</a>
   <ul class="collapse">
-  <li><a href="#are-the-flags-right" id="toc-are-the-flags-right" class="nav-link" data-scroll-target="#are-the-flags-right"><span class="header-section-number">5.1</span> Are the flags right?</a></li>
-  <li><a href="#which-misinterpretations-are-missed" id="toc-which-misinterpretations-are-missed" class="nav-link" data-scroll-target="#which-misinterpretations-are-missed"><span class="header-section-number">5.2</span> Which misinterpretations are missed?</a></li>
-  <li><a href="#what-kind-of-errors-remain" id="toc-what-kind-of-errors-remain" class="nav-link" data-scroll-target="#what-kind-of-errors-remain"><span class="header-section-number">5.3</span> What kind of errors remain?</a></li>
+  <li><a href="#the-rules" id="toc-the-rules" class="nav-link" data-scroll-target="#the-rules"><span class="header-section-number">4.1</span> The rules</a></li>
+  <li><a href="#the-versions" id="toc-the-versions" class="nav-link" data-scroll-target="#the-versions"><span class="header-section-number">4.2</span> The versions</a></li>
+  <li><a href="#versions-1-to-4-compared-with-claude" id="toc-versions-1-to-4-compared-with-claude" class="nav-link" data-scroll-target="#versions-1-to-4-compared-with-claude"><span class="header-section-number">4.3</span> Versions 1 to 4: compared with Claude</a></li>
+  <li><a href="#versions-5-to-5e-compared-with-the-human-coder" id="toc-versions-5-to-5e-compared-with-the-human-coder" class="nav-link" data-scroll-target="#versions-5-to-5e-compared-with-the-human-coder"><span class="header-section-number">4.4</span> Versions 5 to 5e: compared with the human coder</a></li>
   </ul></li>
-  <li><a href="#sec-improve" id="toc-sec-improve" class="nav-link" data-scroll-target="#sec-improve"><span class="header-section-number">6</span> How the validation can be improved</a>
+  <li><a href="#sec-coding" id="toc-sec-coding" class="nav-link" data-scroll-target="#sec-coding"><span class="header-section-number">5</span> How the fresh set was coded</a></li>
+  <li><a href="#sec-results" id="toc-sec-results" class="nav-link" data-scroll-target="#sec-results"><span class="header-section-number">6</span> Agreement with the human coder</a>
   <ul class="collapse">
-  <li><a href="#to-complete-this-validation" id="toc-to-complete-this-validation" class="nav-link" data-scroll-target="#to-complete-this-validation"><span class="header-section-number">6.1</span> To complete this validation</a></li>
-  <li><a href="#to-get-a-better-estimate-of-the-accuracy" id="toc-to-get-a-better-estimate-of-the-accuracy" class="nav-link" data-scroll-target="#to-get-a-better-estimate-of-the-accuracy"><span class="header-section-number">6.2</span> To get a better estimate of the accuracy</a></li>
-  <li><a href="#to-test-what-has-not-been-tested" id="toc-to-test-what-has-not-been-tested" class="nav-link" data-scroll-target="#to-test-what-has-not-been-tested"><span class="header-section-number">6.3</span> To test what has not been tested</a></li>
+  <li><a href="#are-the-flags-right" id="toc-are-the-flags-right" class="nav-link" data-scroll-target="#are-the-flags-right"><span class="header-section-number">6.1</span> Are the flags right?</a></li>
+  <li><a href="#which-misinterpretations-are-missed" id="toc-which-misinterpretations-are-missed" class="nav-link" data-scroll-target="#which-misinterpretations-are-missed"><span class="header-section-number">6.2</span> Which misinterpretations are missed?</a></li>
+  <li><a href="#what-kind-of-errors-remain" id="toc-what-kind-of-errors-remain" class="nav-link" data-scroll-target="#what-kind-of-errors-remain"><span class="header-section-number">6.3</span> What kind of errors remain?</a></li>
   </ul></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">7</span> Conclusion</a></li>
+  <li><a href="#sec-later" id="toc-sec-later" class="nav-link" data-scroll-target="#sec-later"><span class="header-section-number">7</span> Can the prompt still be improved?</a>
+  <ul class="collapse">
+  <li><a href="#two-new-rules-and-a-shorter-prompt" id="toc-two-new-rules-and-a-shorter-prompt" class="nav-link" data-scroll-target="#two-new-rules-and-a-shorter-prompt"><span class="header-section-number">7.1</span> Two new rules, and a shorter prompt</a></li>
+  <li><a href="#one-check-for-nonsignificant-p-values" id="toc-one-check-for-nonsignificant-p-values" class="nav-link" data-scroll-target="#one-check-for-nonsignificant-p-values"><span class="header-section-number">7.2</span> One check for nonsignificant <em>p</em> values</a></li>
+  <li><a href="#a-question-that-hides-correct-flags" id="toc-a-question-that-hides-correct-flags" class="nav-link" data-scroll-target="#a-question-that-hides-correct-flags"><span class="header-section-number">7.3</span> A question that hides correct flags</a></li>
+  </ul></li>
+  <li><a href="#sec-improve" id="toc-sec-improve" class="nav-link" data-scroll-target="#sec-improve"><span class="header-section-number">8</span> How the validation can be improved</a>
+  <ul class="collapse">
+  <li><a href="#to-complete-this-validation" id="toc-to-complete-this-validation" class="nav-link" data-scroll-target="#to-complete-this-validation"><span class="header-section-number">8.1</span> To complete this validation</a></li>
+  <li><a href="#to-get-a-better-estimate-of-the-accuracy" id="toc-to-get-a-better-estimate-of-the-accuracy" class="nav-link" data-scroll-target="#to-get-a-better-estimate-of-the-accuracy"><span class="header-section-number">8.2</span> To get a better estimate of the accuracy</a></li>
+  <li><a href="#to-test-what-has-not-been-tested" id="toc-to-test-what-has-not-been-tested" class="nav-link" data-scroll-target="#to-test-what-has-not-been-tested"><span class="header-section-number">8.3</span> To test what has not been tested</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">9</span> Conclusion</a></li>
   <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
-  <li><a href="#sec-prompt" id="toc-sec-prompt" class="nav-link" data-scroll-target="#sec-prompt"><span class="header-section-number">8</span> Appendix: the prompt of version 5e</a>
+  <li><a href="#sec-prompt" id="toc-sec-prompt" class="nav-link" data-scroll-target="#sec-prompt"><span class="header-section-number">10</span> Appendix: the prompt of version 5e</a>
   <ul class="collapse">
-  <li><a href="#the-absence-check" id="toc-the-absence-check" class="nav-link" data-scroll-target="#the-absence-check"><span class="header-section-number">8.1</span> The absence check</a></li>
-  <li><a href="#the-definition-check" id="toc-the-definition-check" class="nav-link" data-scroll-target="#the-definition-check"><span class="header-section-number">8.2</span> The definition check</a></li>
+  <li><a href="#the-absence-check" id="toc-the-absence-check" class="nav-link" data-scroll-target="#the-absence-check"><span class="header-section-number">10.1</span> The absence check</a></li>
+  <li><a href="#the-definition-check" id="toc-the-definition-check" class="nav-link" data-scroll-target="#the-definition-check"><span class="header-section-number">10.2</span> The definition check</a></li>
   </ul></li>
-  <li><a href="#sec-errors" id="toc-sec-errors" class="nav-link" data-scroll-target="#sec-errors"><span class="header-section-number">9</span> Appendix: all errors of version 5e in the coded sentences</a></li>
+  <li><a href="#sec-errors" id="toc-sec-errors" class="nav-link" data-scroll-target="#sec-errors"><span class="header-section-number">11</span> Appendix: all errors of version 5e in the coded sentences</a></li>
+  <li><a href="#sec-disagreements" id="toc-sec-disagreements" class="nav-link" data-scroll-target="#sec-disagreements"><span class="header-section-number">12</span> Appendix: all disagreements between the human coder and Claude</a></li>
   </ul>
 </nav>
 </div>
@@ -2253,7 +2267,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 22, 2026</p>
+      <p class="date">December 23, 2026</p>
     </div>
   </div>
   
@@ -2267,10 +2281,12 @@ vertical-align: -.125em;
 
 <section id="summary" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="summary">Summary</h2>
-<p>The Metacheck module <code>stat_p_ci_interpretation</code> asks a large language model (LLM) whether a sentence that reports a <em>p</em> value or confidence interval misinterprets that statistic. The most common error is reading a nonsignificant result as showing that there is no effect. This report describes how the prompt was written, where the manually coded sentences came from, how well the module agrees with the human coder so far, and what is needed to complete the validation.</p>
-<p>The current version of the module (5e) was run on 2,520 sentences that were not used to write the prompt. It flagged 212 of them. The coder has judged 211 of these flags, and 189 were right (90%, 95% CI 85% to 93%).</p>
-<p>In sentences that report a <em>p</em> value above .05, where nearly all misinterpretations occur, version 5e found 173 of the 182 misinterpretations (95%, 95% CI 91% to 98%). 491 of the 492 sentences of this kind have a clear code.</p>
-<p>How many misinterpretations the module misses in the other sentences is not yet known. Almost all of these sentences report only significant <em>p</em> values, or only a confidence interval. Just 3 of the 1,997 that nobody flagged have been coded. <a href="#sec-improve" class="quarto-xref">Section 6</a> lists what remains to be done.</p>
+<p>The Metacheck module <code>stat_p_ci_interpretation</code> asks a large language model (LLM) whether a sentence that reports a <em>p</em> value or confidence interval misinterprets that statistic. The most common error is reading a nonsignificant result as showing that there is no effect. This report describes how the prompt was written, where the manually coded sentences came from, how well Claude and the module agree with the human coder, and what is needed to complete the validation.</p>
+<p>Version 5e of the module was run on 2,520 sentences that were not used to write the prompt. It flagged 212 of them. The coder has judged 211 of these flags, and 189 were right (90%, 95% CI 85% to 93%).</p>
+<p>In sentences that report a <em>p</em> value above .05, where nearly all misinterpretations occur, version 5e found 173 of the 184 misinterpretations (94%, 95% CI 90% to 97%). 491 of the 492 sentences of this kind have a clear code.</p>
+<p>Claude, a different LLM, judged the same sentences from written rules. In the sentences with a <em>p</em> value above .05 it agreed with the human coder on 93% (Cohen’s kappa = .85). Most disagreements concern sentences that Claude had marked as borderline, or rules that differed between Claude and the coder (<a href="#sec-claude" class="quarto-xref">Section 2</a>).</p>
+<p>Six later versions of the prompt (5f to 5k) did not agree with the coder clearly more often than version 5e. Nearly all misinterpretations concern nonsignificant <em>p</em> values, so the module can check only these by default (<a href="#sec-later" class="quarto-xref">Section 7</a>).</p>
+<p>How many misinterpretations the module misses in the other sentences is not yet known. Almost all of these sentences report only significant <em>p</em> values, or only a confidence interval. Just 3 of the 1,997 that nobody flagged have been coded. <a href="#sec-improve" class="quarto-xref">Section 8</a> lists what remains to be done.</p>
 </section>
 <section id="what-the-module-checks" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="what-the-module-checks"><span class="header-section-number">1</span> What the module checks</h2>
@@ -2282,7 +2298,7 @@ vertical-align: -.125em;
 <li><strong>Ask the LLM two separate questions.</strong> The <em>absence check</em> looks for nonsignificant results that are read as showing no effect or no difference. It is skipped when every <em>p</em> value in the sentence is significant. The <em>definition check</em> looks for incorrect statements about what a <em>p</em> value or confidence interval means.</li>
 <li><strong>Decide in code.</strong> In the absence check the LLM does not give a verdict. It quotes the relevant words and classifies the form of the claim. Fixed rules then turn these answers into a verdict and a category.</li>
 </ol>
-<p>The categories the module can assign are described in full in <a href="#sec-prompt" class="quarto-xref">Section 8</a>. Four of them cover almost all cases found in practice:</p>
+<p>The categories the module can assign are described in full in <a href="#sec-prompt" class="quarto-xref">Section 10</a>. Four of them cover almost all cases found in practice:</p>
 <ul>
 <li><code>nonsig_absence</code>: a nonsignificant result read as no effect, no difference, or equal groups (“the groups did not differ”, <em>p</em> = .41).</li>
 <li><code>nonsig_not_found</code>: the study is said not to have found the effect, without the word “significant” (“no difference was found”). This wording can be defended, so the feedback is milder, and on its own it does not turn the result of the module red.</li>
@@ -2290,30 +2306,275 @@ vertical-align: -.125em;
 <li><code>p_other</code>: another incorrect statement about what a <em>p</em> value is or means.</li>
 </ul>
 </section>
-<section id="sec-data" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-data"><span class="header-section-number">2</span> Where the sentences came from</h2>
-<section id="round-1-a-first-check-in-one-journal" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="round-1-a-first-check-in-one-journal"><span class="header-section-number">2.1</span> Round 1: a first check in one journal</h3>
+<section id="sec-claude" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-claude"><span class="header-section-number">2</span> Can Claude make the reference codes?</h2>
+<p>Coding sentences by hand takes a lot of time. If Claude gives the same codes as the human coder, Claude could make reference codes for new sentences. This section shows how often the two agree, and why they disagree.</p>
+<p>Claude judged two sets of sentences: a <strong>test set</strong> and a later <strong>fresh set</strong> (<a href="#sec-data" class="quarto-xref">Section 3</a> describes them). It worked from written instructions (folder <code>review_rules/</code>), without seeing the verdicts of the module. The human coder, who also decided on the rules, saw Claude’s verdict in the fresh set only after choosing a verdict.</p>
+<section id="how-often-do-they-agree" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="how-often-do-they-agree"><span class="header-section-number">2.1</span> How often do they agree?</h3>
+<div class="cell">
+<div id="tbl-claude" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-claude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Agreement between the human coder and Claude on whether a sentence contains a misinterpretation. Kappa corrects for the agreement expected by chance.
+</figcaption>
+<div aria-describedby="tbl-claude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 20%">
+<col style="width: 13%">
+<col style="width: 7%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sentences</th>
+<th style="text-align: right;">Agreement</th>
+<th style="text-align: right;">95% CI</th>
+<th style="text-align: right;">Kappa</th>
+<th style="text-align: right;">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fresh set, <em>p</em> &gt; .05 (all sentences)</td>
+<td style="text-align: right;">457 of 491 (93%)</td>
+<td style="text-align: right;">90% to 95%</td>
+<td style="text-align: right;">.85</td>
+<td style="text-align: right;">.80 to .90</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fresh set, all coded sentences</td>
+<td style="text-align: right;">484 of 525 (92%)</td>
+<td style="text-align: right;">90% to 94%</td>
+<td style="text-align: right;">.83</td>
+<td style="text-align: right;">.78 to .88</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Test set, all coded sentences</td>
+<td style="text-align: right;">250 of 313 (80%)</td>
+<td style="text-align: right;">75% to 84%</td>
+<td style="text-align: right;">.44</td>
+<td style="text-align: right;">.31 to .56</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The first row of <a href="#tbl-claude" class="quarto-xref">Table 1</a> is the best estimate. The fresh set is a random sample, and all its sentences with a <em>p</em> value above .05 were coded, so these sentences were not selected on anyone’s verdict. The agreement in this row is high: 93%, with a kappa of .85. The other two rows also contain sentences that were coded because the judges disagreed. In the test set this is the case for 125 of the 313 sentences, and there Claude also followed older rules. The kappa of .44 therefore says little about how well Claude would do on a new sample.</p>
+<p>The errors go mostly in one direction. In the sentences with a <em>p</em> value above .05, Claude missed 24 of the 184 misinterpretations and gave 10 false alarms.</p>
+</section>
+<section id="why-do-they-disagree" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="why-do-they-disagree"><span class="header-section-number">2.2</span> Why do they disagree?</h3>
+<p>Claude Code read all 104 disagreements in the two sets and gave each a cause (<a href="#tbl-causes" class="quarto-xref">Table 2</a>). All these sentences are printed in <a href="#sec-disagreements" class="quarto-xref">Section 12</a>, so that the grouping can be checked. The coder has not checked it yet.</p>
+<div class="cell">
+<div id="tbl-causes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Causes of the disagreements between the human coder and Claude.
+</figcaption>
+<div aria-describedby="tbl-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 69%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cause</th>
+<th style="text-align: right;">Fresh set</th>
+<th style="text-align: right;">Test set</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Different instructions: ‘not found’ wording</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Different instructions: size of the effect</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Different instructions: marginal significance</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other: the written rules support Claude’s verdict</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other: Claude missed a clear case</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">104</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Different instructions (54 of 104).</strong> Several rules were changed after Claude had judged the sentences. In these cases Claude followed the instructions it had been given, and the human codes follow the later rules:</p>
+<ul>
+<li><em>“Not found” wording.</em> In the test set, Claude was told that “no association was found” is correct. It now counts as a mild misinterpretation.</li>
+<li><em>Bayes factors and credible intervals.</em> In the test set, Claude was told that an absence claim is out of scope when a Bayes factor or credible interval supports it. A Bayes factor that is only reported next to the <em>p</em> value no longer excuses the claim.</li>
+<li><em>Model fit and assumption tests.</em> Claude was told that these are out of scope. “The normality of the data was confirmed (<em>P</em> &gt; 0.05)” is now a misinterpretation.</li>
+<li><em>Size of the effect.</em> Claude was told that a claim about size is not an absence claim. “No large differences”, concluded from <em>p</em> &gt; .05, is now a misinterpretation.</li>
+<li><em>Marginal significance.</em> Claude was told that this is out of scope. The coder counts the flag of the module as right.</li>
+</ul>
+<p><strong>Borderline sentences (31 of 104).</strong> For each sentence, Claude noted whether its judgment was clear or borderline before the coder had seen the sentence. The disagreements in this group were marked as borderline, and no difference in the instructions explains them. In some, the start of the sentence is missing, or it refers to an earlier sentence that Claude did not see (“This was not the case for the cPMNs”, <em>P</em> = 0.262), so that it is not known whether the word “significant” was used. In other sentences the wording allows two readings. An equals sign between two conditions can be an absence claim or a short notation for “not significantly different”, and “this null effect” can be a conclusion or a name for a nonsignificant result.</p>
+<p><strong>Other causes (19 of 104).</strong> These are disagreements about which Claude was certain:</p>
+<ul>
+<li>In 8 sentences the text contradicts the statistic or is hard to interpret, such as “significant differences” with <em>ps</em> &gt; .05.</li>
+<li>In 10 sentences the written rules seem to support Claude’s verdict and not the human code. For example, “did not reach significance (<em>p</em> = .48). Thus, we found no evidence of a bias” was coded as correct, although a conclusion in the next sentence should count. The coder looked at some of these sentences again and kept the code.</li>
+<li>In 1 sentence Claude missed a clear absence claim (“a similar level of accuracy”, <em>P</em> = .73).</li>
+</ul>
+<p>Together, different instructions and borderline sentences account for 85 of the 104 disagreements (82%). One caution is needed: Claude Code made this grouping, and is itself a Claude model.</p>
+</section>
+<section id="claude-knows-which-judgments-are-uncertain" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="claude-knows-which-judgments-are-uncertain"><span class="header-section-number">2.3</span> Claude knows which judgments are uncertain</h3>
+<div class="cell">
+<div id="tbl-certainty" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-certainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Agreement with the human coder, separately for judgments that Claude called clear and borderline.
+</figcaption>
+<div aria-describedby="tbl-certainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 39%">
+<col style="width: 23%">
+<col style="width: 22%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sentences</th>
+<th style="text-align: left;">Claude’s judgment</th>
+<th style="text-align: right;">Agreement</th>
+<th style="text-align: right;">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fresh set, <em>p</em> &gt; .05</td>
+<td style="text-align: left;">Clear</td>
+<td style="text-align: right;">425 of 436 (97%)</td>
+<td style="text-align: right;">96% to 99%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fresh set, <em>p</em> &gt; .05</td>
+<td style="text-align: left;">Borderline</td>
+<td style="text-align: right;">32 of 55 (58%)</td>
+<td style="text-align: right;">44% to 71%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Test set, all coded sentences</td>
+<td style="text-align: left;">Clear</td>
+<td style="text-align: right;">217 of 257 (84%)</td>
+<td style="text-align: right;">79% to 89%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Test set, all coded sentences</td>
+<td style="text-align: left;">Borderline</td>
+<td style="text-align: right;">33 of 56 (59%)</td>
+<td style="text-align: right;">45% to 72%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>When Claude called its judgment clear, the coder agreed in 97.5% of the fresh sentences with a <em>p</em> value above .05. When Claude called it borderline, the two agreed in only 58% (<a href="#tbl-certainty" class="quarto-xref">Table 3</a>). Claude called few sentences borderline: 68 of the 2,520 in the fresh set.</p>
+</section>
+<section id="what-this-means-for-new-reference-codes" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="what-this-means-for-new-reference-codes"><span class="header-section-number">2.4</span> What this means for new reference codes</h3>
+<p>The agreement is high enough to let Claude do most of the coding, but not all of it. Suppose that a person had coded only the 55 borderline sentences among the 491 with a <em>p</em> value above .05, and Claude’s verdict had been used for the rest. Then 11 codes (2.2%) would differ from the human codes. If the person had also coded the sentences on which Claude and version 5e disagree, 78 sentences in total, 2 would differ.</p>
+<p>There are three reasons not to use Claude’s codes without any human coding:</p>
+<ol type="1">
+<li>Version 5e of the module agrees with the coder at least as often as Claude does, on 467 against 457 of the 491 sentences (kappa = .90). A reference that is not more accurate than the module cannot show small differences between versions of the module. Part of this difference comes from the older rules that Claude followed.</li>
+<li>Claude has not yet judged new sentences with the final rules. The disagreements caused by different instructions should then disappear, but this has not been tested.</li>
+<li>The coder saw the verdict of the module before deciding, and one person made all human codes. There is no sign that the coder was strongly influenced by this verdict: when it differed from Claude’s, the coder’s first choice was the verdict on the screen in 90 of 188 cases (48%). Still, it is not known how well two people would agree, and Claude cannot be expected to agree more often with a person than another person would.</li>
+</ol>
+<p>For the next set, a good procedure is therefore: Claude judges all sentences with the final rules; a person codes the sentences that Claude calls borderline and those on which Claude and the module disagree; and the person codes a random sample of the remaining sentences without seeing any verdict, to measure how often Claude’s codes are wrong.</p>
+</section>
+</section>
+<section id="sec-data" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-data"><span class="header-section-number">3</span> Where the sentences came from</h2>
+<section id="round-1-a-first-check-in-one-journal" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="round-1-a-first-check-in-one-journal"><span class="header-section-number">3.1</span> Round 1: a first check in one journal</h3>
 <p>In September 2026 the first version of the module was run on 220 papers from <em>Psychological Science</em>, with the model DeepSeek V4.1 Flash. A stratified sample of 435 sentences was judged a second time by Claude, an LLM made by Anthropic. The module had given a verdict on 392 of these sentences, and the two agreed on 384 (98.0%). No human judged these sentences. The papers were from one journal, so a larger and broader sample was drawn for round 2.</p>
 </section>
-<section id="round-2-sentences-from-18-paper-databases" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="round-2-sentences-from-18-paper-databases"><span class="header-section-number">2.2</span> Round 2: sentences from 18 paper databases</h3>
+<section id="round-2-sentences-from-18-paper-databases" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="round-2-sentences-from-18-paper-databases"><span class="header-section-number">3.2</span> Round 2: sentences from 18 paper databases</h3>
 <p>The sampling frame was 16,847 papers in 18 databases, which cover psychology, medicine, dentistry, ecology, biology, sports science and general journals. The module found 166,404 sentences with a <em>p</em> value or confidence interval in them. From each database, 100 papers were drawn at random for a <strong>test set</strong> and 100 other papers for a <strong>development set</strong>, among papers with at least two such sentences. Two sentences were then drawn at random from each paper. Both sets therefore have 3,600 sentences, and no paper is in both. <em>Psychological Science</em> papers used in round 1 were left out.</p>
-<p>The development set was divided at random into 10 batches of 360 sentences. <a href="#tbl-sets" class="quarto-xref">Table 1</a> shows how each set was used.</p>
+<p>The development set was divided at random into 10 batches of 360 sentences. <a href="#tbl-sets" class="quarto-xref">Table 4</a> shows how each set was used.</p>
 <div class="cell">
 <div id="tbl-sets" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 1: The sets of sentences and what each was used for.
+Table 4: The sets of sentences and what each was used for.
 </figcaption>
 <div aria-describedby="tbl-sets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 28%">
-<col style="width: 6%">
-<col style="width: 50%">
-<col style="width: 15%">
+<col style="width: 26%">
+<col style="width: 5%">
+<col style="width: 53%">
+<col style="width: 14%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2345,7 +2606,7 @@ Table 1: The sets of sentences and what each was used for.
 <tr class="even">
 <td style="text-align: left;">Development, batches 4 to 10 (the fresh set)</td>
 <td style="text-align: right;">2,520</td>
-<td style="text-align: left;">Test of versions 5d and 5e</td>
+<td style="text-align: left;">Test of versions 5d and 5e; the coded sentences were then used to compare versions 5f to 5k</td>
 <td style="text-align: right;">526</td>
 </tr>
 </tbody>
@@ -2358,10 +2619,10 @@ Table 1: The sets of sentences and what each was used for.
 <p>The test set was meant to be used only once. After version 4 had been tested, the coded test sentences showed which errors the module made, and these sentences were used to improve the prompt. The test set can therefore no longer give an unbiased estimate for later versions. Batches 4 to 10 of the development set had not been used for anything, so they became the <strong>fresh set</strong> on which the final comparison is based.</p>
 </section>
 </section>
-<section id="sec-development" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="sec-development"><span class="header-section-number">3</span> How the prompt was written</h2>
-<section id="the-rules" class="level3" data-number="3.1">
-<h3 data-number="3.1" class="anchored" data-anchor-id="the-rules"><span class="header-section-number">3.1</span> The rules</h3>
+<section id="sec-development" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-development"><span class="header-section-number">4</span> How the prompt was written</h2>
+<section id="the-rules" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="the-rules"><span class="header-section-number">4.1</span> The rules</h3>
 <p>The researcher decided what counts as a misinterpretation, one rule at a time, when sentences came up for which the existing rules gave no clear answer. The rules were written down and given to the LLMs that made the reference judgments (folder <code>review_rules/</code>). The main decisions are:</p>
 <ul>
 <li>Wording that keeps the statistical meaning is correct: “did not differ significantly”, “no statistical difference”, “not reliable”.</li>
@@ -2371,15 +2632,15 @@ Table 1: The sets of sentences and what each was used for.
 <li>A Bayes factor that is only reported next to the <em>p</em> value does not make an absence claim correct. A claim that is explicitly drawn from a Bayes factor, or from an equivalence test, is out of scope.</li>
 <li>“Marginally significant” and “trend” are left to another Metacheck module. When this module flags such a sentence anyway, the coder counts the flag as right.</li>
 </ul>
-<p>Three rules changed while the fresh set was being coded, after the module had been run. First, claims that a model fits, or that an assumption holds, because <em>p</em> &gt; .05 were out of scope and are now misinterpretations. Second, “no large differences”, concluded from <em>p</em> &gt; .05, is now a misinterpretation, because “large” is not defined. Third, a flag on “marginally significant” now counts as right. <strong>The prompt of version 5e does not contain the first two changes yet.</strong></p>
+<p>Three rules changed while the fresh set was being coded, after the module had been run. First, claims that a model fits, or that an assumption holds, because <em>p</em> &gt; .05 were out of scope and are now misinterpretations. Second, “no large differences”, concluded from <em>p</em> &gt; .05, is now a misinterpretation, because “large” is not defined. Third, a flag on “marginally significant” now counts as right. <strong>The prompt of version 5e does not contain the first two changes. They were added in version 5f.</strong></p>
 </section>
-<section id="the-versions" class="level3" data-number="3.2">
-<h3 data-number="3.2" class="anchored" data-anchor-id="the-versions"><span class="header-section-number">3.2</span> The versions</h3>
-<p>The prompts were written with the help of Claude Code, and the researcher decided on the changes. <a href="#tbl-versions" class="quarto-xref">Table 2</a> lists the versions. The complete source code of each version is in the folder <code>prompt/</code>, and the prompt of version 5e is printed in <a href="#sec-prompt" class="quarto-xref">Section 8</a>.</p>
+<section id="the-versions" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="the-versions"><span class="header-section-number">4.2</span> The versions</h3>
+<p>The prompts were written with the help of Claude Code, and the researcher decided on the changes. <a href="#tbl-versions" class="quarto-xref">Table 5</a> lists the versions. Versions 5f to 5k were written after the fresh set had been coded, and are discussed in <a href="#sec-later" class="quarto-xref">Section 7</a>. The complete source code of each version is in the folder <code>prompt/</code>, and the prompt of version 5e is printed in <a href="#sec-prompt" class="quarto-xref">Section 10</a>.</p>
 <div id="tbl-versions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 2: The versions of the prompt. Version 5b was a draft that was not run on the coded sentences.
+Table 5: The versions of the prompt. Version 5b was a draft that was not run on the coded sentences.
 </figcaption>
 <div aria-describedby="tbl-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2436,20 +2697,50 @@ Table 2: The versions of the prompt. Version 5b was a draft that was not run on
 <td style="text-align: left;">22 December</td>
 <td style="text-align: left;">“But not in B” takes the meaning of the clause it continues</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">5f</td>
+<td style="text-align: left;">22 December</td>
+<td style="text-align: left;">The two new rules: model fit and assumption tests, and “no large differences”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5g</td>
+<td style="text-align: left;">23 December</td>
+<td style="text-align: left;">Same rules in a shorter prompt, with every rule stated once</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5h</td>
+<td style="text-align: left;">23 December</td>
+<td style="text-align: left;">Wording of 5f, in a separate check for nonsignificant <em>p</em> values only</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5i</td>
+<td style="text-align: left;">23 December</td>
+<td style="text-align: left;">As 5h, but the LLM gives two answers: how the result is reported, and what is concluded from it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5j</td>
+<td style="text-align: left;">23 December</td>
+<td style="text-align: left;">As 5i, with the prompt written again from the beginning, starting with definitions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5k</td>
+<td style="text-align: left;">23 December</td>
+<td style="text-align: left;">As 5j, but the two questions are sent in two separate, shorter prompts</td>
+</tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
 </section>
-<section id="versions-1-to-4-compared-with-claude" class="level3" data-number="3.3">
-<h3 data-number="3.3" class="anchored" data-anchor-id="versions-1-to-4-compared-with-claude"><span class="header-section-number">3.3</span> Versions 1 to 4: compared with Claude</h3>
-<p>Versions 2 to 4 were written with development batches 1 and 2. Claude judged these sentences without seeing the module’s answers, and the disagreements showed where the prompt or the rules had to change. Batch 3 was not used to write the rules, and served as a first test. The model was <code>gpt-oss:20b</code> <span class="citation" data-cites="openai2025">(<a href="#ref-openai2025" role="doc-biblioref">OpenAI 2025</a>)</span>, an open model that can run on a university’s own computers. The runs in <a href="#tbl-dev" class="quarto-xref">Table 3</a> were made with a draft of version 4. The final version 4 differs from it only in the category given to some flagged sentences.</p>
+<section id="versions-1-to-4-compared-with-claude" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="versions-1-to-4-compared-with-claude"><span class="header-section-number">4.3</span> Versions 1 to 4: compared with Claude</h3>
+<p>Versions 2 to 4 were written with development batches 1 and 2. Claude judged these sentences without seeing the module’s answers, and the disagreements showed where the prompt or the rules had to change. Batch 3 was not used to write the rules, and served as a first test. The model was <code>gpt-oss:20b</code> <span class="citation" data-cites="openai2025">(<a href="#ref-openai2025" role="doc-biblioref">OpenAI 2025</a>)</span>, an open model that can run on a university’s own computers. The runs in <a href="#tbl-dev" class="quarto-xref">Table 6</a> were made with a draft of version 4. The final version 4 differs from it only in the category given to some flagged sentences.</p>
 <div class="cell">
 <div id="tbl-dev" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dev-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 3: Version 4 compared with Claude’s judgments on the development batches.
+Table 6: Version 4 compared with Claude’s judgments on the development batches.
 </figcaption>
 <div aria-describedby="tbl-dev-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2507,12 +2798,12 @@ Table 3: Version 4 compared with Claude’s judgments on the development batche
 <p>On the test set, version 4 agreed with Claude on 3,471 of 3,600 sentences (96.4%). This percentage gives a favourable impression, because most sentences contain no misinterpretation. Version 4 found 189 of the 229 misinterpretations according to Claude (83%), and 189 of its 278 flags were right (68%).</p>
 <p>A second Claude model (Fable 5.2) judged the whole test set under the same rules, and agreed with the first review on 3,582 of the 3,600 sentences. This shows that LLMs apply the written rules consistently. It does not show that they apply them as a person would.</p>
 </section>
-<section id="versions-5-to-5e-compared-with-the-human-coder" class="level3" data-number="3.4">
-<h3 data-number="3.4" class="anchored" data-anchor-id="versions-5-to-5e-compared-with-the-human-coder"><span class="header-section-number">3.4</span> Versions 5 to 5e: compared with the human coder</h3>
+<section id="versions-5-to-5e-compared-with-the-human-coder" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="versions-5-to-5e-compared-with-the-human-coder"><span class="header-section-number">4.4</span> Versions 5 to 5e: compared with the human coder</h3>
 <p>The researcher then coded 322 sentences of the test set: all 133 on which the module, Claude and Fable did not all agree, all 186 that all three had flagged, and 3 others. The coder could decide on 125 of the disagreements, and agreed with the module on 53 of those, with Claude on 76, and with Fable on 77. The Claude judgments are therefore useful for finding difficult sentences, but they cannot replace human codes.</p>
 <p>Two kinds of errors stood out. The module missed conclusions that followed correct wording (“not significant, so the groups were equal”), and it wrongly flagged sentences in which “significant” applied to the whole sentence. Versions 5 to 5e were written to solve these problems. Each was run on the larger model <code>gpt-oss:120b</code>, on a computer of SURF, the IT cooperative of Dutch education and research. The versions were run on two groups of sentences:</p>
 <ul>
-<li>the 313 coded test sentences on which the coder was not unsure (<a href="#tbl-rounds" class="quarto-xref">Table 4</a>);</li>
+<li>the 313 coded test sentences on which the coder was not unsure (<a href="#tbl-rounds" class="quarto-xref">Table 7</a>);</li>
 <li>300 test sentences that nobody had flagged before, to see whether a new version starts to flag correct sentences.</li>
 </ul>
 <p>Before version 5 was scored, 23 codes were changed to follow the new rules about “not found” wording and about conclusions in the next sentence. These changes are listed in <code>data/recode_test_set.csv</code>, and the original codes were kept.</p>
@@ -2520,7 +2811,7 @@ Table 3: Version 4 compared with Claude’s judgments on the development batche
 <div id="tbl-rounds" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 4: Prompt versions compared with the human codes on the coded test sentences. These sentences were used to improve the prompt, so the table shows progress during development and not the accuracy of the module.
+Table 7: Prompt versions compared with the human codes on the coded test sentences. These sentences were used to improve the prompt, so the table shows progress during development and not the accuracy of the module.
 </figcaption>
 <div aria-describedby="tbl-rounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2599,11 +2890,11 @@ Table 4: Prompt versions compared with the human codes on the coded test senten
 </figure>
 </div>
 </div>
-<p>Two remarks help to read <a href="#tbl-rounds" class="quarto-xref">Table 4</a>. The first row cannot be compared fairly with the others, because 185 of the 313 sentences were selected precisely because version 4 on <code>gpt-oss:20b</code> had flagged them. And small differences mean little. Between versions 5d and 5e, 11 errors disappeared and 12 new ones appeared, although mainly one rule was changed. Versions 5d and 5e did equally well here, so both were run on the fresh set.</p>
+<p>Two remarks help to read <a href="#tbl-rounds" class="quarto-xref">Table 7</a>. The first row cannot be compared fairly with the others, because 185 of the 313 sentences were selected precisely because version 4 on <code>gpt-oss:20b</code> had flagged them. And small differences mean little. Between versions 5d and 5e, 11 errors disappeared and 12 new ones appeared, although mainly one rule was changed. Versions 5d and 5e did equally well here, so both were run on the fresh set.</p>
 </section>
 </section>
-<section id="sec-coding" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="sec-coding"><span class="header-section-number">4</span> How the fresh set was coded</h2>
+<section id="sec-coding" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="sec-coding"><span class="header-section-number">5</span> How the fresh set was coded</h2>
 <p>Versions 5d and 5e judged all 2,520 sentences of the fresh set. Claude (Opus 5.6) judged them as well, in parts of 90 sentences, following the written rules and without seeing the module’s answers.</p>
 <p>The human codes were made by one coder, the researcher, with a small web page that is included in the folder <code>validation_tool/</code> (<a href="#fig-tool" class="quarto-xref">Figure 1</a>). For each sentence it shows the statistic, the sentence, the next sentence, and the verdict of the module. The coder chooses “module correct”, “module wrong”, “right flag, wrong category” or “unsure”. Four choices in the design are meant to reduce bias:</p>
 <ul>
@@ -2622,12 +2913,12 @@ Figure 1: The validation tool, after a verdict was chosen. The statistic is mar
 </figcaption>
 </figure>
 </div>
-<p>The sentences are divided into four parts, so that the sentences most likely to show errors are coded first (<a href="#tbl-parts" class="quarto-xref">Table 5</a>).</p>
+<p>The sentences are divided into four parts, so that the sentences most likely to show errors are coded first (<a href="#tbl-parts" class="quarto-xref">Table 8</a>).</p>
 <div class="cell">
 <div id="tbl-parts" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 5: The four parts of the fresh set, and the number of sentences coded so far.
+Table 8: The four parts of the fresh set, and the number of sentences coded so far.
 </figcaption>
 <div aria-describedby="tbl-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2684,18 +2975,18 @@ Table 5: The four parts of the fresh set, and the number of sentences coded so 
 </figure>
 </div>
 </div>
-<p>Sentences on which the coder was unsure are left out of the results. The codes of two sentences (2625 and 3196) were changed for the analysis, because they had been coded before the rule about model fit was settled. They are listed in <code>data/recode_fresh_set.csv</code>. With the original codes, version 5d agrees with the coder on 488 and version 5e on 494 of the 525 coded sentences, instead of 490 and 492.</p>
+<p>Sentences on which the coder was unsure are left out of the results. The codes of four sentences were changed for the analysis. Sentences 2625, 3196 and 2626 claim that a model fits, and had been coded before the rule about model fit was settled. Sentence 2777 claims “no substantial enhancement”. The coder calls 2626 and 2777 borderline errors. The changes are listed in <code>data/recode_fresh_set.csv</code>. With the original codes, version 5d agrees with the coder on 488 and version 5e on 494 of the 525 coded sentences, instead of 488 and 490.</p>
 </section>
-<section id="sec-results" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="sec-results"><span class="header-section-number">5</span> Agreement with the human coder</h2>
-<section id="are-the-flags-right" class="level3" data-number="5.1">
-<h3 data-number="5.1" class="anchored" data-anchor-id="are-the-flags-right"><span class="header-section-number">5.1</span> Are the flags right?</h3>
-<p>This question can be answered well, because every sentence flagged by one of the judges has been coded (<a href="#tbl-flags" class="quarto-xref">Table 6</a>).</p>
+<section id="sec-results" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="sec-results"><span class="header-section-number">6</span> Agreement with the human coder</h2>
+<section id="are-the-flags-right" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="are-the-flags-right"><span class="header-section-number">6.1</span> Are the flags right?</h3>
+<p>This question can be answered well, because every sentence flagged by one of the judges has been coded (<a href="#tbl-flags" class="quarto-xref">Table 9</a>).</p>
 <div class="cell">
 <div id="tbl-flags" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-flags-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 6: Flags that the human coder judged to be right, in the fresh set. The confidence intervals treat the sentences as independent.
+Table 9: Flags that the human coder judged to be right, in the fresh set. The confidence intervals treat the sentences as independent.
 </figcaption>
 <div aria-describedby="tbl-flags-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2756,16 +3047,16 @@ Table 6: Flags that the human coder judged to be right, in the fresh set. The c
 </div>
 </div>
 <p>Version 5e gives one false alarm for about every 115 sentences it checks. When all three judges flagged a sentence, the coder agreed in 161 of 161 cases.</p>
-<p>The human codes contain 200 misinterpretations. Of these, 161 are <code>nonsig_absence</code>, 16 are <code>p_no_evidence</code>, and 14 are <code>nonsig_not_found</code>. Only 9 belong to any of the other categories, which concern the meaning of <em>p</em> values and confidence intervals.</p>
+<p>The human codes contain 202 misinterpretations. Of these, 163 are <code>nonsig_absence</code>, 16 are <code>p_no_evidence</code>, and 14 are <code>nonsig_not_found</code>. Only 9 belong to any of the other categories, which concern the meaning of <em>p</em> values and confidence intervals.</p>
 </section>
-<section id="which-misinterpretations-are-missed" class="level3" data-number="5.2">
-<h3 data-number="5.2" class="anchored" data-anchor-id="which-misinterpretations-are-missed"><span class="header-section-number">5.2</span> Which misinterpretations are missed?</h3>
-<p><a href="#tbl-part1" class="quarto-xref">Table 7</a> shows the sentences on which the judges disagree. These are the most difficult sentences, so the agreement in this table says nothing about the agreement in general. It does show how the judges compare with each other.</p>
+<section id="which-misinterpretations-are-missed" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="which-misinterpretations-are-missed"><span class="header-section-number">6.2</span> Which misinterpretations are missed?</h3>
+<p><a href="#tbl-part1" class="quarto-xref">Table 10</a> shows the sentences on which the judges disagree. These are the most difficult sentences, so the agreement in this table says nothing about the agreement in general. It does show how the judges compare with each other.</p>
 <div class="cell">
 <div id="tbl-part1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-part1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 7: Agreement with the human coder in part 1 of the fresh set, the sentences on which the judges disagree.
+Table 10: Agreement with the human coder in part 1 of the fresh set, the sentences on which the judges disagree.
 </figcaption>
 <div aria-describedby="tbl-part1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2817,12 +3108,12 @@ Table 7: Agreement with the human coder in part 1 of the fresh set, the sentenc
 </div>
 <p>Claude judged the sentences before model-fit tests and assumption checks were in scope, so some of its misses are the result of the old rule and not of its judgment.</p>
 <p>The two versions of the module give a different verdict on 24 coded sentences. Version 5e is right on 13 of these and version 5d on 11, which is no clear difference (sign test, <em>p</em> = .84). The same sentences give a small check of whether the coder followed the verdict on the screen: the coder agreed with the version that was shown on 14 of the 24. With so few sentences, such an influence cannot be ruled out.</p>
-<p>Misinterpretations that all three judges missed can only be found in parts 3 and 4. <strong>Part 3 has now been coded completely, and the coder found no misinterpretations in its 282 sentences.</strong> This makes it possible to say what share of all misinterpretations is found, but only for sentences with a <em>p</em> value above .05 (<a href="#tbl-nonsig" class="quarto-xref">Table 8</a>).</p>
+<p>Misinterpretations that all three judges missed can only be found in parts 3 and 4. <strong>Part 3 has been coded completely, and only 2 of its 282 sentences contain a misinterpretation. Both are borderline.</strong> This makes it possible to say what share of all misinterpretations is found, but only for sentences with a <em>p</em> value above .05 (<a href="#tbl-nonsig" class="quarto-xref">Table 11</a>).</p>
 <div class="cell">
 <div id="tbl-nonsig" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nonsig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinterpretations found (recall), flags that were right (precision), and F1.
+Table 11: Sentences in the fresh set with a <em>p</em> value above .05: misinterpretations found (recall), flags that were right (precision), and F1.
 </figcaption>
 <div aria-describedby="tbl-nonsig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2848,27 +3139,27 @@ Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinter
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Version 5d</td>
-<td style="text-align: right;">174 of 182 (96%)</td>
-<td style="text-align: right;">92% to 98%</td>
+<td style="text-align: right;">174 of 184 (95%)</td>
+<td style="text-align: right;">90% to 97%</td>
 <td style="text-align: right;">174 of 190 (92%)</td>
 <td style="text-align: right;">87% to 95%</td>
-<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.93</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Version 5e</td>
-<td style="text-align: right;">173 of 182 (95%)</td>
-<td style="text-align: right;">91% to 98%</td>
+<td style="text-align: right;">173 of 184 (94%)</td>
+<td style="text-align: right;">90% to 97%</td>
 <td style="text-align: right;">173 of 186 (93%)</td>
 <td style="text-align: right;">88% to 96%</td>
 <td style="text-align: right;">0.94</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Claude</td>
-<td style="text-align: right;">160 of 182 (88%)</td>
-<td style="text-align: right;">82% to 92%</td>
+<td style="text-align: right;">160 of 184 (87%)</td>
+<td style="text-align: right;">81% to 91%</td>
 <td style="text-align: right;">160 of 170 (94%)</td>
 <td style="text-align: right;">89% to 97%</td>
-<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.90</td>
 </tr>
 </tbody>
 </table>
@@ -2877,13 +3168,13 @@ Table 8: Sentences in the fresh set with a <em>p</em> value above .05: misinter
 </figure>
 </div>
 </div>
-<p>The F1 value combines the two percentages in <a href="#tbl-nonsig" class="quarto-xref">Table 8</a> into one number between 0 and 1. It is the harmonic mean of the share of misinterpretations found (recall) and the share of flags that are right (precision): 2 × right flags / (2 × right flags + false alarms + misses). F1 gives false alarms and misses the same weight. A wrong flag may be worse for an author than a missed error, so F1 should be read together with the two percentages. F1 cannot be calculated for the whole fresh set yet, because the number of misses in part 4 is not known.</p>
-<p>Two remarks belong with this result. First, the sentences of part 3 were coded quickly, with a median of 3.8 seconds per sentence, against 25 seconds in part 1. Most of these sentences are easy to judge, because they say “no significant difference” or only report numbers. As a check, Claude read all sentences of part 3 again after the coding, with long sentences shortened, and knowing that they had been coded as correct. It agreed with the code of all but 4 sentences, which are listed in <a href="#tbl-questions" class="quarto-xref">Table 9</a>. The coder looked at these again and decided that none of them is a misinterpretation, so the codes were kept. This decision has little influence on the result: if all 4 were counted as misinterpretations, version 5e would have found 93% instead of 95%.</p>
+<p>The F1 value combines the two percentages in <a href="#tbl-nonsig" class="quarto-xref">Table 11</a> into one number between 0 and 1. It is the harmonic mean of the share of misinterpretations found (recall) and the share of flags that are right (precision): 2 × right flags / (2 × right flags + false alarms + misses). F1 gives false alarms and misses the same weight. A wrong flag may be worse for an author than a missed error, so F1 should be read together with the two percentages. F1 cannot be calculated for the whole fresh set yet, because the number of misses in part 4 is not known.</p>
+<p>Two remarks belong with this result. First, the sentences of part 3 were coded quickly, with a median of 3.8 seconds per sentence, against 25 seconds in part 1. Most of these sentences are easy to judge, because they say “no significant difference” or only report numbers. As a check, Claude read all sentences of part 3 again after the coding, with long sentences shortened, and knowing that they had been coded as correct. It questioned the code of 4 sentences. The coder looked at these again and decided that two of them (2626 and 2777) are misinterpretations. The other 2 codes were kept (<a href="#tbl-questions" class="quarto-xref">Table 12</a>). This decision has little influence on the result: if these were also counted as misinterpretations, version 5e would have found 93% instead of 94%.</p>
 <div class="cell">
 <div id="tbl-questions" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-questions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 9: Sentences in part 3 that Claude questioned. The coder kept the code “correct” for all of them.
+Table 12: Sentences in part 3 that Claude questioned. The coder kept the code “correct” for these.
 </figcaption>
 <div aria-describedby="tbl-questions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2911,16 +3202,6 @@ Table 9: Sentences in part 3 that Claude questioned. The coder kept the code �
 <td style="text-align: left;">borderline</td>
 <td style="text-align: left;">“Assuming HWE (the locus does not deviate significantly …, P = 1.00)”. The test result is worded correctly, but the assumption is then used.</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">2626</td>
-<td style="text-align: left;">clear</td>
-<td style="text-align: left;">Model fit claimed from <em>p</em> &gt; .05: “fitted the data adequately” (<em>p</em> = .169). Same rule and same paper as sentence 2625.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2777</td>
-<td style="text-align: left;">clear</td>
-<td style="text-align: left;">“Demonstrates no substantial enhancement” (<em>p</em> = .916). Follows the wording “no large differences”, which the rules now count as a misinterpretation.</td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -2928,12 +3209,12 @@ Table 9: Sentences in part 3 that Claude questioned. The coder kept the code �
 </figure>
 </div>
 </div>
-<p>Second, the result does not hold for the other sentences. Among the coded sentences without a <em>p</em> value above .05 there are only 18 misinterpretations. Version 5e found 16 of these, and 9 of its 25 flags were wrong. In part 4, 3 of the 1,997 sentences have been coded, which says almost nothing. <a href="#tbl-part4" class="quarto-xref">Table 10</a> shows how much depends on what is still hidden there.</p>
+<p>Second, the result does not hold for the other sentences. Among the coded sentences without a <em>p</em> value above .05 there are only 18 misinterpretations. Version 5e found 16 of these, and 9 of its 25 flags were wrong. In part 4, 3 of the 1,997 sentences have been coded, which says almost nothing. <a href="#tbl-part4" class="quarto-xref">Table 13</a> shows how much depends on what is still hidden there.</p>
 <div class="cell">
 <div id="tbl-part4" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-part4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 10: Share of all misinterpretations in the fresh set that version 5e finds, for different numbers of misinterpretations in part 4 that nobody flagged. These numbers are assumptions, not results.
+Table 13: Share of all misinterpretations in the fresh set that version 5e finds, for different numbers of misinterpretations in part 4 that nobody flagged. These numbers are assumptions, not results.
 </figcaption>
 <div aria-describedby="tbl-part4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -2959,17 +3240,17 @@ Table 10: Share of all misinterpretations in the fresh set that version 5e find
 <tr class="even">
 <td style="text-align: right;">0.5%</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">90%</td>
+<td style="text-align: right;">89%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">1.0%</td>
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">86%</td>
+<td style="text-align: right;">85%</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2.0%</td>
 <td style="text-align: right;">40</td>
-<td style="text-align: right;">79%</td>
+<td style="text-align: right;">78%</td>
 </tr>
 </tbody>
 </table>
@@ -2979,14 +3260,14 @@ Table 10: Share of all misinterpretations in the fresh set that version 5e find
 </div>
 </div>
 </section>
-<section id="what-kind-of-errors-remain" class="level3" data-number="5.3">
-<h3 data-number="5.3" class="anchored" data-anchor-id="what-kind-of-errors-remain"><span class="header-section-number">5.3</span> What kind of errors remain?</h3>
-<p><a href="#tbl-errors" class="quarto-xref">Table 11</a> groups the errors of version 5e in the coded sentences. Claude Code made this grouping by reading the sentences; the coder has not checked it. All these sentences are printed in <a href="#sec-errors" class="quarto-xref">Section 9</a>.</p>
+<section id="what-kind-of-errors-remain" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="what-kind-of-errors-remain"><span class="header-section-number">6.3</span> What kind of errors remain?</h3>
+<p><a href="#tbl-errors" class="quarto-xref">Table 14</a> groups the errors of version 5e in the coded sentences. Claude Code made this grouping by reading the sentences; the coder has not checked it. All these sentences are printed in <a href="#sec-errors" class="quarto-xref">Section 11</a>.</p>
 <div class="cell">
 <div id="tbl-errors" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 11: The errors of version 5e in the coded sentences of the fresh set.
+Table 14: The errors of version 5e in the coded sentences of the fresh set.
 </figcaption>
 <div aria-describedby="tbl-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -3037,9 +3318,14 @@ Table 11: The errors of version 5e in the coded sentences of the fresh set.
 <tr class="odd">
 <td style="text-align: left;">Miss</td>
 <td style="text-align: left;">Model fit claimed from p &gt; .05</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Miss</td>
+<td style="text-align: left;">No large effect claimed from p &gt; .05</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Miss</td>
 <td style="text-align: left;">p value read as ruling out chance</td>
 <td style="text-align: right;">1</td>
@@ -3051,23 +3337,264 @@ Table 11: The errors of version 5e in the coded sentences of the fresh set.
 </figure>
 </div>
 </div>
-<p>The two problems that versions 5 to 5e were written to solve are smaller, but they have not disappeared. Correct wording with “significant” still leads to 8 false alarms, and 4 conclusions after correct wording are still missed. The 2 misses about model fit are expected, because the prompt still says that model-fit tests are out of scope.</p>
+<p>The two problems that versions 5 to 5e were written to solve are smaller, but they have not disappeared. Correct wording with “significant” still leads to 8 false alarms, and 4 conclusions after correct wording are still missed. The 3 misses about model fit are expected, because the prompt of version 5e says that model-fit tests are out of scope.</p>
 </section>
 </section>
-<section id="sec-improve" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="sec-improve"><span class="header-section-number">6</span> How the validation can be improved</h2>
-<section id="to-complete-this-validation" class="level3" data-number="6.1">
-<h3 data-number="6.1" class="anchored" data-anchor-id="to-complete-this-validation"><span class="header-section-number">6.1</span> To complete this validation</h3>
+<section id="sec-later" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="sec-later"><span class="header-section-number">7</span> Can the prompt still be improved?</h2>
+<p>After the fresh set had been coded, six more versions were written (5f to 5k). They were run on all coded sentences of the fresh set and the test set. <strong>The errors in these sentences were used to write the new versions, so this section compares versions and does not give a new estimate of the accuracy.</strong></p>
+<section id="two-new-rules-and-a-shorter-prompt" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="two-new-rules-and-a-shorter-prompt"><span class="header-section-number">7.1</span> Two new rules, and a shorter prompt</h3>
+<p>Version 5f adds the two rules about model fit and about “no large differences”. On the coded fresh sentences it agrees with the coder on 493 instead of 490 of 525, and on the test set on 259 instead of 258 of 313. The rules therefore did what they were meant to do without causing many new errors, but the difference is small.</p>
+<p>Version 5g has the same rules in a shorter prompt. On the fresh sentences the agreement fell to 456. The most common new error was that “not significantly different” was called an absence claim. On the test set the shorter prompt did about equally well (264 right). A shorter text with the same rules is therefore not automatically better for this model.</p>
+</section>
+<section id="one-check-for-nonsignificant-p-values" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="one-check-for-nonsignificant-p-values"><span class="header-section-number">7.2</span> One check for nonsignificant <em>p</em> values</h3>
+<p>Of the 458 misinterpretations in the two sets, 445 (97%) are about a nonsignificant result. Incorrect statements about what a <em>p</em> value or confidence interval means are very rare. Until version 5g, every sentence was nevertheless sent to the LLM with the long prompt about these definitions.</p>
+<p>From version 5h on, the module therefore first asks only about nonsignificant <em>p</em> values. Just 595 of the 2,520 sentences in the fresh set need this check (24%), which makes the module much faster. The check of definitions and of confidence intervals will become an option that a user can switch on. It has not been tested in this new form.</p>
+<p><a href="#tbl-check" class="quarto-xref">Table 15</a> compares the versions on the 768 coded sentences with a nonsignificant <em>p</em> value. The sign test compares each version with 5f, sentence by sentence.</p>
+<div class="cell">
+<div id="tbl-check" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 15: The check of nonsignificant <em>p</em> values in versions 5d to 5k, on the coded sentences of both sets.
+</figcaption>
+<div aria-describedby="tbl-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 24%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: right;">Agreement</th>
+<th style="text-align: right;">Fresh set</th>
+<th style="text-align: right;">Test set</th>
+<th style="text-align: right;">False alarms</th>
+<th style="text-align: right;">Misses</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Better / worse than 5f</th>
+<th style="text-align: right;"><em>p</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5d</td>
+<td style="text-align: right;">697 (90.8%)</td>
+<td style="text-align: right;">465</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.915</td>
+<td style="text-align: right;">23 / 30</td>
+<td style="text-align: right;">.410</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5e</td>
+<td style="text-align: right;">700 (91.1%)</td>
+<td style="text-align: right;">468</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0.918</td>
+<td style="text-align: right;">24 / 28</td>
+<td style="text-align: right;">.678</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5f</td>
+<td style="text-align: right;">704 (91.7%)</td>
+<td style="text-align: right;">472</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5g</td>
+<td style="text-align: right;">671 (87.4%)</td>
+<td style="text-align: right;">436</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0.887</td>
+<td style="text-align: right;">21 / 54</td>
+<td style="text-align: right;">&lt; .001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5h</td>
+<td style="text-align: right;">699 (91.0%)</td>
+<td style="text-align: right;">464</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.918</td>
+<td style="text-align: right;">16 / 21</td>
+<td style="text-align: right;">.511</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5i</td>
+<td style="text-align: right;">697 (90.8%)</td>
+<td style="text-align: right;">462</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0.915</td>
+<td style="text-align: right;">29 / 36</td>
+<td style="text-align: right;">.457</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5j</td>
+<td style="text-align: right;">682 (88.8%)</td>
+<td style="text-align: right;">456</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0.897</td>
+<td style="text-align: right;">23 / 45</td>
+<td style="text-align: right;">.010</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5k</td>
+<td style="text-align: right;">681 (88.7%)</td>
+<td style="text-align: right;">456</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.898</td>
+<td style="text-align: right;">23 / 46</td>
+<td style="text-align: right;">.008</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>No version is clearly better than 5f. Version 5h, which has almost the same wording but asks only about nonsignificant <em>p</em> values, and version 5i, which asks for two answers, do about equally well. The prompt that was written again from the beginning is worse, both as one prompt (5j) and as two separate prompts (5k). Splitting the questions over two prompts did not help: versions 5j and 5k agree with the coder on 682 and 681 sentences, and version 5k gives more false alarms (56 against 47). Versions 5d, 5e, 5f, 5h and 5i all agree with the coder on 90.8% to 91.7% of the sentences. Changing the words of the prompt further is therefore not likely to bring much improvement with this model.</p>
+</section>
+<section id="a-question-that-hides-correct-flags" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="a-question-that-hides-correct-flags"><span class="header-section-number">7.3</span> A question that hides correct flags</h3>
+<p>All these versions also ask the LLM whether the claim is about the statistic of interest. When the answer is no, the sentence is not flagged. In versions 5i and 5j, the LLM sometimes answered this question about the conclusion that is drawn instead of about the result. In version 5i this removed 9 flags, and the coder had called 9 of these right. <a href="#tbl-about" class="quarto-xref">Table 16</a> shows what happens when the answer to this question is ignored.</p>
+<div class="cell">
+<div id="tbl-about" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-about-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 16: The same check when the question whether the claim is about the statistic of interest is ignored.
+</figcaption>
+<div aria-describedby="tbl-about-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 22%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: right;">Agreement</th>
+<th style="text-align: right;">False alarms</th>
+<th style="text-align: right;">Misses</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Flags that return</th>
+<th style="text-align: right;">Of these right</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5f</td>
+<td style="text-align: right;">705 (91.8%)</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0.925</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5g</td>
+<td style="text-align: right;">671 (87.4%)</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0.887</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5h</td>
+<td style="text-align: right;">700 (91.1%)</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0.919</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5i</td>
+<td style="text-align: right;">706 (91.9%)</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.926</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5j</td>
+<td style="text-align: right;">690 (89.8%)</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.908</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5k</td>
+<td style="text-align: right;">683 (88.9%)</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0.901</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Without this question, version 5i agrees with the coder on 706 sentences and version 5f on 705, which is no real difference. The question can therefore be removed without a loss in these sentences. The choice was made after seeing the results, so it must be tested on new sentences as well.</p>
+</section>
+</section>
+<section id="sec-improve" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="sec-improve"><span class="header-section-number">8</span> How the validation can be improved</h2>
+<section id="to-complete-this-validation" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="to-complete-this-validation"><span class="header-section-number">8.1</span> To complete this validation</h3>
 <ol type="1">
-<li><strong>Code a random sample of part 4.</strong> This is now the largest gap. Because the part is so large, a small sample still leaves room for many missed misinterpretations (<a href="#tbl-sample" class="quarto-xref">Table 12</a>). At least 300 sentences are advisable. In most of these sentences every <em>p</em> value is significant (75%), so few misinterpretations are expected, but this has to be shown.</li>
-<li><strong>Add examples to the rule about model fit.</strong> Two sentences with a claim that a model fits (2625 and 3196) are counted as misinterpretations, but a very similar sentence (2626, “fitted the data adequately”) was judged to be correct. The coder regards some of these sentences as edge cases, on which either code can be defended. A few clear examples of both kinds would make the rule easier to apply, for a second coder and for the LLM.</li>
+<li><strong>Code a random sample of part 4.</strong> This is now the largest gap. Because the part is so large, a small sample still leaves room for many missed misinterpretations (<a href="#tbl-sample" class="quarto-xref">Table 17</a>). At least 300 sentences are advisable. In most of these sentences every <em>p</em> value is significant (75%), so few misinterpretations are expected, but this has to be shown.</li>
+<li><strong>Add examples to the rule about model fit.</strong> Three sentences with a claim that a model fits (2625, 2626 and 3196) are counted as misinterpretations, but a sentence in which homogeneity of variance is “assumed” after a nonsignificant test (1944) is not. The coder regards some of these sentences as edge cases, on which either code can be defended. A few clear examples of both kinds would make the rule easier to apply, for a second coder and for the LLM.</li>
 <li><strong>Finish parts 1 and 2.</strong> Marked “unsure”: 1.</li>
 </ol>
 <div class="cell">
 <div id="tbl-sample" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 12: What a random sample of part 4 can show if no misinterpretation is found in it.
+Table 17: What a random sample of part 4 can show if no misinterpretation is found in it.
 </figcaption>
 <div aria-describedby="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -3118,29 +3645,32 @@ Table 12: What a random sample of part 4 can show if no misinterpretation is fo
 </div>
 </div>
 </section>
-<section id="to-get-a-better-estimate-of-the-accuracy" class="level3" data-number="6.2">
-<h3 data-number="6.2" class="anchored" data-anchor-id="to-get-a-better-estimate-of-the-accuracy"><span class="header-section-number">6.2</span> To get a better estimate of the accuracy</h3>
+<section id="to-get-a-better-estimate-of-the-accuracy" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="to-get-a-better-estimate-of-the-accuracy"><span class="header-section-number">8.2</span> To get a better estimate of the accuracy</h3>
 <ol type="1">
-<li><strong>Add the new rules to the prompt and test again on new sentences.</strong> Model-fit tests, assumption checks and “no large differences” must be added to the prompt. As soon as the errors in this report are used to change the prompt, the fresh set can no longer be used to test the next version. New sentences are easy to get: 12,081 papers in the sampling frame have at least two suitable sentences, and only 3,600 papers have been used in round 2.</li>
+<li><strong>Choose the final version and test it on new sentences.</strong> The errors in the fresh set were used to write versions 5f to 5k, so the fresh set can no longer be used to estimate the accuracy of these versions. Claude can make most of the reference codes for a new set, in the way described in <a href="#sec-claude" class="quarto-xref">Section 2</a>. New sentences are easy to get: 12,081 papers in the sampling frame have at least two suitable sentences, and only 3,600 papers have been used in round 2.</li>
 <li><strong>Add a second coder.</strong> All codes come from one person, who also wrote the rules. A second person should code a random selection of sentences with the written rules, after which the agreement between the coders can be calculated.</li>
 <li><strong>Code some sentences without showing the module’s verdict.</strong> The coder now sees the verdict and its explanation before deciding, which can make agreement higher than it would otherwise be.</li>
 <li><strong>Settle the rules before coding.</strong> Some rules changed during the coding. The next set should be coded with a fixed set of rules.</li>
 </ol>
 </section>
-<section id="to-test-what-has-not-been-tested" class="level3" data-number="6.3">
-<h3 data-number="6.3" class="anchored" data-anchor-id="to-test-what-has-not-been-tested"><span class="header-section-number">6.3</span> To test what has not been tested</h3>
+<section id="to-test-what-has-not-been-tested" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="to-test-what-has-not-been-tested"><span class="header-section-number">8.3</span> To test what has not been tested</h3>
 <ol type="1">
 <li><strong>The definition categories.</strong> Incorrect definitions of <em>p</em> values and confidence intervals are too rare in a random sample to say how well the module finds them. A sample of sentences with words such as “probability”, “chance” or “confident” near a <em>p</em> value or confidence interval would contain more of them.</li>
-<li><strong>The smaller model.</strong> Versions 5 to 5e were only run on <code>gpt-oss:120b</code>. If users will run the module with <code>gpt-oss:20b</code>, or with another model, the results must be checked for that model.</li>
+<li><strong>The smaller model.</strong> Versions 5 to 5k were only run on <code>gpt-oss:120b</code>. If users will run the module with <code>gpt-oss:20b</code>, or with another model, the results must be checked for that model.</li>
+<li><strong>The optional check.</strong> From version 5h on, the check of definitions and confidence intervals is separate from the check of nonsignificant <em>p</em> values. Its new form has not been run on the coded sentences.</li>
 <li><strong>Variation between runs.</strong> Running the same version several times would show how often the verdict changes without any change in the prompt.</li>
 <li><strong>Finding the sentences.</strong> This validation starts from sentences that the module found. <em>P</em> values in tables are not checked, and <em>p</em> values without a decimal point (“<em>p</em> = 1”) are not found.</li>
 <li><strong>Whole papers.</strong> Two sentences were drawn per paper, and every database counted equally. The results describe this sample of sentences. They do not show how often a complete paper gets at least one false alarm, which matters more to an author who uses Metacheck.</li>
 </ol>
 </section>
 </section>
-<section id="conclusion" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">7</span> Conclusion</h2>
-<p>The flags of version 5e are mostly right: the coder agreed with 90% of them, on sentences that were not used to write the prompt. In sentences with a <em>p</em> value above .05, for which the module was mainly built, it found 95% of the misinterpretations according to one human coder. How well it finds errors in sentences with only significant <em>p</em> values or only confidence intervals is not known yet. Coding a random sample of part 4 is the next step, followed by a test on new sentences after the new rules have been added to the prompt.</p>
+<section id="conclusion" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">9</span> Conclusion</h2>
+<p>The flags of version 5e are mostly right: the coder agreed with 90% of them, on sentences that were not used to write the prompt. In sentences with a <em>p</em> value above .05, for which the module was mainly built, it found 94% of the misinterpretations according to one human coder. How well it finds errors in sentences with only significant <em>p</em> values or only confidence intervals is not known yet. Coding a random sample of part 4 is the next step.</p>
+<p>Later versions of the prompt did not improve the agreement clearly. The most useful change is practical: a single check of nonsignificant <em>p</em> values covers 97% of the misinterpretations that were found, and is needed for only 24% of the sentences.</p>
+<p>Claude agrees with the human coder on 93% of the sentences with a <em>p</em> value above .05, and most disagreements are borderline sentences or the result of different instructions. Claude can therefore make most of the reference codes for a new set, as long as a person codes the uncertain sentences and checks a random sample of the others.</p>
 </section>
 <section id="reproducibility" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="reproducibility">Reproducibility</h2>
@@ -3166,11 +3696,11 @@ OpenAI. 2025. <em>Gpt-Oss-120b &amp; Gpt-Oss-20b Model Card</em>. arXiv. <a href
 </div>
 </div>
 </section>
-<section id="sec-prompt" class="level2" data-number="8">
-<h2 data-number="8" class="anchored" data-anchor-id="sec-prompt"><span class="header-section-number">8</span> Appendix: the prompt of version 5e</h2>
+<section id="sec-prompt" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="sec-prompt"><span class="header-section-number">10</span> Appendix: the prompt of version 5e</h2>
 <p>The texts below are read from the source code of the module. For each sentence, the module sends the statistic with its label, the sentence and the next sentence. The model was run with temperature 0 and with low reasoning effort. When a sentence got no usable answer, it was sent again, up to three times, at temperature 1.</p>
-<section id="the-absence-check" class="level3" data-number="8.1">
-<h3 data-number="8.1" class="anchored" data-anchor-id="the-absence-check"><span class="header-section-number">8.1</span> The absence check</h3>
+<section id="the-absence-check" class="level3" data-number="10.1">
+<h3 data-number="10.1" class="anchored" data-anchor-id="the-absence-check"><span class="header-section-number">10.1</span> The absence check</h3>
 <pre style="white-space: pre-wrap; font-size: 0.8em;">&lt;task&gt;
 You check scientific text for one error: reading a nonsignificant result as showing that an effect is absent, or that groups or conditions are the same (nonsig_absence). A nonsignificant result only means that the test did not reject the null hypothesis; the data remain compatible with an effect. You do not give a verdict yourself. You quote the relevant words and classify the form of the claim; the verdict follows from your answers. Other kinds of misinterpretation are judged by a separate check.
 &lt;/task&gt;
@@ -3247,8 +3777,8 @@ Answer each field, in this order:
 - confidence: from 0 (a guess) to 1 (certain).
 &lt;/answer&gt;</pre>
 </section>
-<section id="the-definition-check" class="level3" data-number="8.2">
-<h3 data-number="8.2" class="anchored" data-anchor-id="the-definition-check"><span class="header-section-number">8.2</span> The definition check</h3>
+<section id="the-definition-check" class="level3" data-number="10.2">
+<h3 data-number="10.2" class="anchored" data-anchor-id="the-definition-check"><span class="header-section-number">10.2</span> The definition check</h3>
 <pre style="white-space: pre-wrap; font-size: 0.8em;"># Task
 You will see a sentence from a scientific manuscript that reports a p value or a confidence interval (CI). Judge whether the sentence&#39;s own definition or use of what that p value or confidence interval means is technically correct, per the specific misinterpretation categories below. Claims that an effect is absent, or that groups or conditions are the same, because a result is nonsignificant are judged by a separate check; do not judge them here.
 
@@ -3288,8 +3818,8 @@ Only flag a sentence as misinterpreted if it makes an actual claim about what th
 Answer each field: quoted_claim, misinterpreted, misinterpretation_type (one of the categories above, or null when misinterpreted is FALSE), explanation, confidence.</pre>
 </section>
 </section>
-<section id="sec-errors" class="level2" data-number="9">
-<h2 data-number="9" class="anchored" data-anchor-id="sec-errors"><span class="header-section-number">9</span> Appendix: all errors of version 5e in the coded sentences</h2>
+<section id="sec-errors" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="sec-errors"><span class="header-section-number">11</span> Appendix: all errors of version 5e in the coded sentences</h2>
 <div style="font-size: 0.8em;">
 <table class="caption-top table">
 <colgroup>
@@ -3546,11 +4076,27 @@ Answer each field: quoted_claim, misinterpreted, misinterpretation_type (one of 
 <em>Next:</em> At the within-person level, significant positive associations were found between subordinate PCB and performance pressure (β = 0.379, p = 0.006) and between performance pressure and supervisor emotional exhaustion (β = 0.384, p &lt; 0.001).</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">2626</td>
+<td style="text-align: left;">Miss</td>
+<td style="text-align: left;">Model fit claimed from p &gt; .05</td>
+<td style="text-align: left;">p = 0.169 [nonsignificant]; p &lt; 0.001 [significant]</td>
+<td style="text-align: left;">The theorized four-factor model, in which the items for each variable were loaded onto separate latent constructs fitted the data adequately [χ2 = 68.453, df = 59, p = 0.169; CFI = 0.98; TLI = 0.96; RMSEA = 0.030; sRMR = 0.071 (within) and 0.000 (between)], and better in comparison with a single-factor model, in which all items were loaded onto a single latent variable [χ2 = 325.117, df = 65, p &lt; 0.001; CFI = 0.57; TLI = 0.04; RMSEA = 0.152; sRMR = 0.129 (within) and 0.000 (between)].<br>
+<em>Next:</em> For further comparison, a series of three-factor models were also run, wherein, first, the items for subordinate PCB and performance pressure were loaded onto the same latent variable [χ2 = 109.904, df = 62, p &lt; 0.001; CFI = 0.92; TLI = 0.80; RMSEA = 0.067; sRMR = 0.099 (within) and 0.000 (between)].</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">3196</td>
 <td style="text-align: left;">Miss</td>
 <td style="text-align: left;">Model fit claimed from p &gt; .05</td>
 <td style="text-align: left;">P &gt; 0.05 [nonsignificant]</td>
 <td style="text-align: left;">(F) Calibration curve showed the validity of the nomogram (P &gt; 0.05). https://doi.org/10.1371/journal.pone.0296729.g007</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2777</td>
+<td style="text-align: left;">Miss</td>
+<td style="text-align: left;">No large effect claimed from p &gt; .05</td>
+<td style="text-align: left;">p = 0.300 [nonsignificant]; p = 0.452 [nonsignificant]; p = 0.916 [nonsignificant]</td>
+<td style="text-align: left;">The outcomes are as follows: The Δ-UID model (M = 0.533, SD = 0.085) does not exhibit a significant improvement (t(8) = 0.545, p = 0.300); the μ-UID model (M = 0.519, SD = 0.084) also lacks a significant improvement (t(8) = 0.124, p = 0.452); similarly, the RTM model (M = 0.442, SD = 0.127) demonstrates no substantial enhancement, with t(8) = -1.520, p = 0.916.<br>
+<em>Next:</em> Notably, the Low-IC model (M = 0.638, SD = 0.150) is the only model that yields significant results (t(8) = 2.718, p = 0.013), underscoring that significant differences are achievable even with the limited sample size (comprising two sets of 9 values each).</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1317</td>
@@ -3558,6 +4104,1121 @@ Answer each field: quoted_claim, misinterpreted, misinterpretation_type (one of 
 <td style="text-align: left;">p value read as ruling out chance</td>
 <td style="text-align: left;">p &lt; 0.01 [significant]</td>
 <td style="text-align: left;">Monte Carlo simulations confirm that this relationship is non-random (p &lt; 0.01).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec-disagreements" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="sec-disagreements"><span class="header-section-number">12</span> Appendix: all disagreements between the human coder and Claude</h2>
+<p>“Yes” means that the sentence was judged to contain a misinterpretation. The codes include the changes made when a rule changed. Row numbers in the two sets refer to different sentences.</p>
+<div style="font-size: 0.8em;">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Set</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Row</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Cause</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Coder</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Claude</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Statistic</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Sentence, next sentence, and Claude&#39;s reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">108</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = 0.17 [nonsignificant]</td>
+<td style="text-align: left;">We observed no correlation between the coefficient of variation with the mean buccal telomere length of the triplicates (r = 0.10; P = 0.17).<br>
+<em>Claude:</em> States no correlation for a nonsignificant r (P = 0.17), but &quot;observed&quot; is close to the &quot;was not found&quot; wording that rule 5 counts as correct.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">184</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P=0.01 [significant]; P=0.06 [nonsignificant]; P=0.54 [nonsignificant]; P=0.60 [nonsignificant]</td>
+<td style="text-align: left;">This association was especially observed for milk (OR=1.15 (1.03,1.27), P=0.01), with a similar trend for yogurt (OR=1.12 (1.00,1.25), P=0.06), but not for cheese (OR=0.96 (0.84,1.09), P=0.54) or cottage cheese (OR=1.03 (0.92,1.16), P=0.60).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">307</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &gt; 0.05 [nonsignificant]</td>
+<td style="text-align: left;">No differences were found between M1, P1 and P2 (p &gt; 0.05) when volumetric changes were calculated as percentage of the total volume.<br>
+<em>Next:</em> Deviation analysis revealed that the radicular areas mostly affected by shape change were the apex and bucco-medial side.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">326</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = 0.50 [nonsignificant]; 95% CI</td>
+<td style="text-align: left;">No difference of bond failure rate was found between the direct and indirect bonding (RR = 1.13, 95% CI = 0.78-Fig. 2 Risk of bias summary 1.64, I² = 22%, P = 0.50).<br>
+<em>Next:</em> Subgroup analyses (Additional file 1: Figure S1) on the age of participants (children and adults) and adhesive types (self-curing and lightcured) showed no significant difference in bond failure rate between the direct and indirect bonding groups either.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">442</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p&gt; 0.05 [nonsignificant]; p&lt;0.05 [significant]</td>
+<td style="text-align: left;">No non-uniform DIF was found for sex, residence, and mean split age category (p&gt; 0.05) except a single item (item about reduced motivation) flagged for DIF regarding age category (p&lt;0.05).<br>
+<em>Next:</em> Uniform DIF was also not found for sex (p&gt;0.05).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">545</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .754 [nonsignificant]</td>
+<td style="text-align: left;">A one-way ANOVA with the full sample on the posttest data only, did not reveal an effect of Condition either, F(2, 72) = 0.28, p = .754, ηp² =.01.<br>
+<em>Claude:</em> Did not reveal is correct wording (rule 5).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">609</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &gt; .05 [nonsignificant]</td>
+<td style="text-align: left;">Of the soil chemical variables, we found no differences in total carbon (Figure 3a), total phosphorus (Figure 3c), organic carbon (Figure 3d), and microbial biomass carbon (Figure 3h) among grazing intensity treatments (p &gt; .05).<br>
+<em>Next:</em> However, we found significantly lower levels of total nitrogen (Figure 3b), ammonium nitrogen (Figure 3e), microbial biomass nitrogen (Figure 3i), and available phosphorus (Figure 3g) in the HG intensity treatments compared to no grazing (p &lt; .05).<br>
+<em>Claude:</em> &quot;No differences&quot; is an absence claim for p &gt; .05, but it is phrased as what was found, which rule 5 treats as correct language.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">704</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .32 [nonsignificant]; p = .41 [nonsignificant]; p = .57 [nonsignificant]</td>
+<td style="text-align: left;">Pairwise Φst (Φ ST = -0.017-0.00571, p = .32-.81), pairwise θ ST (θ ST = -0.02-0.0043, p = .41-0.78), and AMOVA (variance explained = -0.13%, F ST = 0.001, p = .57) did not suggest divergence between any sampling sites.<br>
+<em>Next:</em> We were unable to compare our data to other published data for Mexican olive ridleys (i.e., López-Castro &amp; Rocha-Olivares, 2005) due to the lack of a consistent, systematic nomenclature for olive ridley haplotypes (P. Dutton, personal communication).<br>
+<em>Claude:</em> Nonsignificant tests described as not suggesting divergence; this is close to the allowed wording about what the tests showed, rather than a claim that divergence is absent.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">958</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p=0.99 [nonsignificant]</td>
+<td style="text-align: left;">Using this system, we did not see any expansion of single labeled cells into mitotic clones even after 20-30 days of recovery from a severe injury (Figure 2F-H, uninjured: 1.00 ± 0 SEM, injured: 1.07 ± 0.07 SEM, p=0.99 and Figure 2-figure supplement 1F-H).<br>
+<em>Next:</em> In further support of our lineage data, the M-phase marker Phospho-Histone H3 (PH3) does not label adult pyloric cells (data not shown, Fox and Spradling, 2009; Sawyer et al., 2017), while it frequently labels larval pyloric cells (Figure 2-figure supplement 1I).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">982</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p=0.496 [nonsignificant]; p=0.710 [nonsignificant]</td>
+<td style="text-align: left;">No effect was observed on the rate of dynamic Ca 2+ activity (Ca 2+ event rates, p=0.496; amplitudes, p=0.710; paired t-test, n = 5; Figure 3W and Figure 3-figure supplement4).<br>
+<em>Next:</em> These data show that activation of medial septal cholinergic neurons was sufficient to impact hippocampal LFP state and to increase neuronal Ca 2+ activity.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1143</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.449 [nonsignificant]</td>
+<td style="text-align: left;">No association was found between education level and negative-only anthropomorphism, χ 2 (3, N = 445) = 2.65, p = 0.449.<br>
+<em>Next:</em> Additional chi-squared tests examined age, spirituality, professional involvement with animals, pet species, pet sex, pet age, and duration of ownership.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1150</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.12 [nonsignificant]; p = 0.20 [nonsignificant]</td>
+<td style="text-align: left;">As expected, this revealed no significant difference between L1 (M = 0.85, SD = 0.08) and L2 (M = 0.82, SD = 0.11) for neutral words [t(27) = 1.6, p = 0.12, Cohen&#39;s d = 0.31]; however, unexpectedly, it also revealed no effect for emotional words [L1: M = 0.84, SD = 0.12; L2: M = 0.80, SD = 0.16; t(27) = 1.3, p = 0.20, Cohen&#39;s d = 0.28].<br>
+<em>Next:</em> In both cases, L1 showed a tendency for higher accuracy compared with L2.<br>
+<em>Claude:</em> The nonsignificant p = 0.20 is described as &#39;revealed no effect&#39;, which rule 5 treats as wording about what the analysis revealed, but &#39;no effect&#39; (after &#39;no significant difference&#39; for the other comparison) could be read as an absence claim.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1469</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .4725 [nonsignificant]; p = .1015 [nonsignificant]</td>
+<td style="text-align: left;">The hue and the interaction effect were not observed (F(2.9, 26.2) = .9, p = .4725, η² P = .0870, the hue effect, F(7.0, 63.1) = 1.8, p = .1015, η² P = .1671, the interaction).<br>
+<em>Next:</em> The results for contrast enhancement showed no significant differences for the two factors.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1500</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &gt; .05 [nonsignificant]</td>
+<td style="text-align: left;">This ANOVA did not show any effect (p &gt; .05).<br>
+<em>Next:</em> Furthermore, the Wilcoxon signed-rank test did not reveal any significant effect on backward (T2 on T1) masking, forward (T1 on T2) masking, or amplitudes of the ABIs between luminance and S-cone gratings (Zs&lt;-.94, ps &gt; .05).<br>
+<em>Claude:</em> &#39;did not show any effect&#39; is wording about what was shown (rule 5).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2416</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &gt; .88 [nonsignificant]</td>
+<td style="text-align: left;">No such correlation emerged for Susan&#39;s conscious knowledge (which was considered non-transformative: r(24) = -0.027, p &gt; .88).<br>
+<em>Next:</em> Thus, Experiment 2 reaffirms that Mary&#39;s conscious perceptual experience is both transformative and embodied, and these two ratings correlate.<br>
+<em>Claude:</em> &#39;Did not emerge&#39; reads as wording about what was found (rule 5), but it could also be read as a claim that the correlation is absent.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2498</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .426 [nonsignificant]</td>
+<td style="text-align: left;">We also found no interaction between the two factors, F(1, 221) = .637, p = .426, ηp² = .003, BF Incl =.258.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2718</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.11 [nonsignificant]; p = 0.13 [nonsignificant]; p = 0.19 [nonsignificant]</td>
+<td style="text-align: left;">We found no difference when comparing blindsight-positive and -negative patients (t = 1.7, p = 0.11, df = 12), and hMT+ lesion size showed no association with LGN-hMT+ functional connectivity (t = 1.6, p = 0.13, df = 13), hMT+ activity (t = 1.4, p = 0.19, df = 13), or behavioural performance (t = 1.6, p = 0.13, df = 13) in paired t tests using lesion size as the dependent variable.<br>
+<em>Claude:</em> &#39;We found no difference&#39; and &#39;showed no association&#39; are close to the correct &#39;was not found&#39;/&#39;did not show&#39; wording of rule 5, but also contain the absence phrases &#39;no difference&#39;/&#39;no association&#39;.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3080</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.250 [nonsignificant]; CI[-0</td>
+<td style="text-align: left;">Age continued to not demonstrate a relationship with memory complaints (F(1, 395) = 4.45, CI[-0.04, 0.00], p = 0.250).<br>
+<em>Next:</em> In the controlled model, there was a trend for greater memory concerns to be reported in those with hearing loss (F(1,335) = 727, CI[0.08, 0.52], p = 0.079).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3129</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.07 [nonsignificant]; p = 0.33 [nonsignificant]</td>
+<td style="text-align: left;">We failed to detect any association between NDVI and either LW (variance explained: 13.3%; edf = 3.64; F = 2.22; p = 0.07) or graminoid feeding (variance explained: 1.12%; edf = 1; F = 0.95; p = 0.33).<br>
+<em>Claude:</em> Failed to detect is correct wording (rule 5).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3306</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .007 [significant]; p = .21 [nonsignificant]</td>
+<td style="text-align: left;">We ran a model separately for each group and found an effect of iconicity in the younger children, β = 0.39, SE = 0.15, χ(1) = 7.30, p = .007, but not the older children, β = -0.77, SE = 0.61, χ(1) = 1.60, p = .21.<br>
+<em>Next:</em> This finding must be interpreted with caution, in light of the marginally significant interaction.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3319</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &lt; .001 [significant]; p &gt; .250 [nonsignificant]; p = .278 [nonsignificant]</td>
+<td style="text-align: left;">When rerunning the manipulation-check analyses to compare only the watch and read conditions, we found only the key main effect of amount, F(1, 660) = 274.88, p &lt; .001, η² = .29, with no interaction, F(1, 660) = 0.38, p &gt; .250, η² = .001, and no main effect of type, F(1, 660) = 1.18, p = .278, η² = .002.<br>
+<em>Next:</em> Together, these findings suggest that the basic effect applies most directly to watching, presumably because of the especially vivid, direct, and dynamic information about what to do that watching provides (see also our survey in the introduction).<br>
+<em>Claude:</em> The absence wording sits under &quot;we found&quot;, which rule 5 treats as correct, but &quot;with no interaction&quot; and &quot;no main effect of type&quot; could also be read as plain absence claims.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3465</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = .66 [nonsignificant]</td>
+<td style="text-align: left;">No difference in performance was observed for TMS applied over the left cerebellum and the vertex, t(31) = .44, P = .66.<br>
+<em>Next:</em> Mean correct RTs were 1148 ms (s.d. = 266) for vertex TMS, 1140 ms (s.d. = 272) for left cerebellum TMS and 1122 ms (s.d. = 257) for vermis TMS.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3556</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P &gt; 0.05 [nonsignificant]</td>
+<td style="text-align: left;">No group differences were found for BASC-3 or SRS-2 composite scores (P &gt; 0.05).<br>
+<em>Next:</em> There were no significant differences in the proportion of VLBW and FT children who fell within the &#39;at-risk&#39; range for any neuropsychological measures (Supplementary Table S2).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3579</td>
+<td style="text-align: left;">Different instructions: &#39;not found&#39; wording</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Ps &gt;0.26 [nonsignificant]</td>
+<td style="text-align: left;">Across all twenty trials, no differences were observed between healthy comparison (light grey), BDC (dark grey), and amygdala patients (green; all Ps &gt;0.26).<br>
+<em>Next:</em> However, all three comparison groups differed significantly from the vmPFC and dlPFC patients.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">449</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .024 [significant]; p = .002 [significant]; p = .360 [nonsignificant]; [0.08, 0.67]; [0.20, 0.80]; [-0.15, 0.42]</td>
+<td style="text-align: left;">Similar to the ratings, OEC effects were larger in the HH condition than in the LL condition, p = .024, d = 0.38, [0.08, 0.67], BF10 = 3.35, as well as larger than in the LL-E condition, p = .002, d = 0.50, [0.20, 0.80], BF10 = 33.10, while the LL and LL-E conditions did not differ, p = .360, d = 0.13, [-0.15, 0.42], BF10 = 0.23.<br>
+<em>Next:</em> The variance was also similar in the LL (0.28) and the LL-E (0.31) conditions, F(92, 94) = 0.91, p = .634.<br>
+<em>Claude:</em> The absence claim follows a nonsignificant p value, but a Bayes factor favouring the null is reported with it, which rule 7 places out of scope.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1045</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">95% CI; [-0.251, 0.498]</td>
+<td style="text-align: left;">For Q16 (&quot;Getting close to wild animals is dangerous&quot;), the credible interval included zero (E = 0.123, 95% CI = [-0.251, 0.498]), meaning no clear evidence of an association, which suggests that risk assessment of proximity to wildlife does not correlate with the level of connection to the animals (Supplementary Table 4).<br>
+<em>Next:</em> In addition, we asked participants to choose one or more options regarding (1) their understanding of the consequences of getting close to wild animals in their habitat, and ( 2) what actions they would take when visiting tourist sites to observe wild animals (Table 2).<br>
+<em>Claude:</em> The interval is a Bayesian credible interval, so the absence claim is out of scope under rule 7.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1923</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.44 [nonsignificant]</td>
+<td style="text-align: left;">Critically, semantic type did not interact with relatedness strength, Estimate = -0.124, SE = 0.162, p = 0.44.<br>
+<em>Next:</em> The BF indicated that a model with only semantic relatedness strength was preferred over the full model (BF = 52.16).<br>
+<em>Claude:</em> An absence claim from p = 0.44, but the next sentence supports it with a Bayes factor (BF = 52.16) favouring the model without the interaction, which rule 7 puts out of scope.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2507</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">[0.23, 1.02]</td>
+<td style="text-align: left;">Next, we fit two additional models: one included the two-way interaction between Physical Distance × Age Group and the other examined Social Distance × Age Group. 3 The model with the Physical Distance × Age Group interaction (Figure 2A) indicated that young children did not differentiate between a bystander&#39;s obligation to help someone physically close ( M = .41, SE = .12) compared to someone physically far ( M = .26, SE = .12), Odds Ratio = 0.49, 95% Credible Interval [0.23, 1.02]foot_2 .<br>
+<em>Next:</em> Interestingly, older children were more differentiating on the basis of physical distance compared to younger children, Odds Ratio = 0.31, 95% Credible Interval [0.10, 0.92]: older children considered a physically close bystander more obligated to help ( M = .16, SE = .08) than a physically distant one ( M = .03, SE = .02).<br>
+<em>Claude:</em> The absence claim rests on a credible interval, which rule 7 places out of scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3221</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &gt; .25 [nonsignificant]; p = .19 [nonsignificant]; p = .25 [nonsignificant]</td>
+<td style="text-align: left;">However, individual variation in ΔRT was not related to frequency of prosocial behavior in the donation task (n = 38, r p = -.003, p &gt; .25, BF01 = 7.92), the instrumental-helping task (n = 39, r p = .19, p = .25, BF01 = 4.18), or the punishment task (n = 39, r p = -.10, p &gt; .25, n.s., BF01 = 5.77).<br>
+<em>Next:</em> As with discounting, these BFs provide moderate support for the null hypothesis that there is no relationship between self-control and cooperation.<br>
+<em>Claude:</em> The absence claim is supported by Bayes factors (BF01 = 7.92, 4.18, 5.77), which rule 7 places out of scope.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3261</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">[-2.44, 2.27]</td>
+<td style="text-align: left;">However, the opening of the box and the performance of the partial actions were not influenced by the relation between the gesture and the apparatus: For box opening, the model comparison favored the model without condition as a predictor (with condition: weight = .16, without condition: weight = .84), and the predictor for the iconic condition was essentially zero (β = -0.03, 95% CrI = [-2.44, 2.27]).<br>
+<em>Next:</em> Similarly, we found no condition effect in the model looking at partial actions (with condition: weight = .50, without condition: weight = .50; β = -0.09, 95% CrI = [-0.51, 0.32]).<br>
+<em>Claude:</em> The absence claim rests on a credible interval and model weights, which rule 7 places out of scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3342</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .54 [nonsignificant]</td>
+<td style="text-align: left;">Also, when the analyses were limited to biased blocks, learned prioritization again did not differ between orientations-interaction: F(2, 201) = 0.69, p = .54, ηp² = .009, BF excl = 23.5.<br>
+<em>Next:</em> After having established that participants learned to prioritize specific parts of the biased object, we explored whether this effect generalized to neutral objects (that were clearly distinct from the biased object; e.g., hammer → shoe).<br>
+<em>Claude:</em> The absence claim is supported by a Bayes factor (BF excl = 23.5), which is out of scope under rule 7.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3352</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .62 [nonsignificant]</td>
+<td style="text-align: left;">Consistent with our prediction that using nonlinear pricing would not change our results, and inconsistent with Wilson and Stolarz-Fantino&#39;s (2018) contention that it would, results showed no interaction between menu type (bundled vs. regular) and pricing (linear vs. nonlinear), F(1, 606) = 0.25, p = .62, η² = .00, Bayes factor = 0.14 (Fig. 1).<br>
+<em>Next:</em> Moreover, we did not conceptually replicate Wilson et al.&#39;s (2013) original finding that people would (hypothetically) order more ounces from the bundled menu.<br>
+<em>Claude:</em> The absence claim is supported by a Bayes factor (0.14) reported with it, which rule 7 places out of scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3514</td>
+<td style="text-align: left;">Different instructions: Bayes factor or credible interval</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P &lt; 0.001 [significant]; P = 0.318 [nonsignificant]</td>
+<td style="text-align: left;">The right cluster Stimulus Type × Interaction Type interaction, F(1, 27) = 29.77, P &lt; 0.001, ηp² = 0.52, revealed a similar effect, with a stronger response for interacting than for non-interacting stimuli when they were presented normally, t(27) = 6.19, P &lt; 0.001, BF10 = 15 321.37, dz = 1.17, but not when they were scrambled, t(27) = -1.02, P = 0.318, BF10 = 0.24, dz = 0.19.<br>
+<em>Next:</em> However, the Interaction Type effect for normal stimuli was stronger in the right cluster than in the left cluster, t(27) = 4.17, P &lt; 0.001, BF10 = 99.03, dz = 0.40.<br>
+<em>Claude:</em> The &#39;but not when scrambled&#39; absence reading is accompanied by BF10 = 0.24, a Bayes factor supporting the null, which rule 7 places out of scope.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2580</td>
+<td style="text-align: left;">Different instructions: marginal significance</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .056 [nonsignificant]</td>
+<td style="text-align: left;">The interaction between Valence and Action was marginally significant (F(2, 78) = 2.99, p = .056; η² p = .071).<br>
+<em>Next:</em> Post-hoc contrasts indicated response acceleration in win compared to loss trials (t(39) = -4.06; pcorr &lt; .001; d = -0.642) as well as no-incentive trials (t(39) = -5.55; pcorr &lt; .001; d = -0.877), but not for loss compared to no-incentive trials (pcorr &gt; .2) when targets had to be approached.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1662</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &gt; 0.93 [nonsignificant]</td>
+<td style="text-align: left;">Goodness-of-fit tests treating the Edwards-Wilkinson model as a null hypothesis showed no significant deviation between theory and data (reduced χ² &lt;1; p &gt; 0.93).<br>
+<em>Next:</em> We therefore conclude that, within experimental uncertainty, the EW model provides a good description of observed variance in patterns across conditions.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1913</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.55 [nonsignificant]; p = 0.69 [nonsignificant]</td>
+<td style="text-align: left;">Levene&#39;s test for homogeneity of variances showed that the experimental and comparison groups had similar levels of variability for both the pretest [Levene&#39;s F (1, 40) = 0.36, p = 0.55] and posttest [Levene&#39;s F (1, 40) = 0.16, p = 0.69].<br>
+<em>Next:</em> Mauchly&#39;s test of sphericity for the repeated measures factor could not be computed, as there were only two testing occasions.<br>
+<em>Claude:</em> Similarity is claimed from nonsignificant Levene&#39;s tests, but these are assumption checks used to justify the analysis, which are out of scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2140</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .601 [nonsignificant]</td>
+<td style="text-align: left;">Goodness-of-fit statistics showed that our predicted model was an excellent fit to the data, χ 2 (2) = 1.02, p = .601, root-mean-square error of approximation (RMSEA) = 0.00, comparative fit index (CFI) = 1.00, standardized root-mean-square residual (SRMR) =0.020 (Hu &amp; Bentler, 1999).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2257</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p&gt;0.05 [nonsignificant]</td>
+<td style="text-align: left;">In the absence of heterogeneity (Egger intercept p&gt;0.05; MR-PRESSO global heterogeneity p&gt;0.05), the inverse variance weighted result was reported.<br>
+<em>Next:</em> In the presence of balanced pleiotropy (MR-PRESSO global heterogeneity p&lt;0.05), the weighted median result was reported.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2258</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p&lt;0.05 [significant]; p&gt;0.05 [nonsignificant]</td>
+<td style="text-align: left;">In the presence of balanced pleiotropy (MR-PRESSO global heterogeneity p&lt;0.05) and absence of directional pleiotropy (Egger-intercept p&gt;0.05), we reported the weighted median result.<br>
+<em>Next:</em> In the presence of directional pleiotropy (Egger-intercept p&lt;0.05), we reported the MR-EGGER result.<br>
+<em>Claude:</em> A nonsignificant test is equated with absence of pleiotropy, but it is an assumption test used to choose which model to report, which is out of scope under rule 9.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2621</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.397 [nonsignificant]</td>
+<td style="text-align: left;">In Table 14, the test of homogeneity of the within-group regression coefficient shows that the F value between groups and teaching methods is 1.016, whereas p = 0.397 &gt; 0.05, which reveals that the within-group regression coefficients are homogenous and that a two-factor covariate analysis is a suitable approach.<br>
+<em>Claude:</em> Homogeneity is claimed from a nonsignificant test, but the test is used to justify the covariance analysis, which is out of scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2622</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.089 [nonsignificant]</td>
+<td style="text-align: left;">The results of Levene&#39;s test for equality of error variances are shown revealed in Levene&#39;s homogeneity of variance test, F(3, 41) = 2.326, p = 0.089 &gt; 0.05.<br>
+<em>Next:</em> The hypothesis of error variances should be accepted-that is, the dependent variables of the Han Chinese and indigenous student groups have homogeneity of variance.<br>
+<em>Claude:</em> Equal variances are concluded from a nonsignificant Levene&#39;s test, but this is a check of a model assumption, treated here as out of scope.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2625</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.129 [nonsignificant]</td>
+<td style="text-align: left;">This model was found to fit the data well [χ2 = 8.548, df = 5; p = 0.129; CFI = 0.99; TLI = 0.94; RMSEA = 0.064; sRMR = 0.042 (within) and 0.006 (between)].<br>
+<em>Next:</em> At the within-person level, significant positive associations were found between subordinate PCB and performance pressure (β = 0.379, p = 0.006) and between performance pressure and supervisor emotional exhaustion (β = 0.384, p &lt; 0.001).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2626</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.169 [nonsignificant]; p &lt; 0.001 [significant]</td>
+<td style="text-align: left;">The theorized four-factor model, in which the items for each variable were loaded onto separate latent constructs fitted the data adequately [χ2 = 68.453, df = 59, p = 0.169; CFI = 0.98; TLI = 0.96; RMSEA = 0.030; sRMR = 0.071 (within) and 0.000 (between)], and better in comparison with a single-factor model, in which all items were loaded onto a single latent variable [χ2 = 325.117, df = 65, p &lt; 0.001; CFI = 0.57; TLI = 0.04; RMSEA = 0.152; sRMR = 0.129 (within) and 0.000 (between)].<br>
+<em>Next:</em> For further comparison, a series of three-factor models were also run, wherein, first, the items for subordinate PCB and performance pressure were loaded onto the same latent variable [χ2 = 109.904, df = 62, p &lt; 0.001; CFI = 0.92; TLI = 0.80; RMSEA = 0.067; sRMR = 0.099 (within) and 0.000 (between)].</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2773</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .71 [nonsignificant]; p = .08 [nonsignificant] ; p = .53 [nonsignificant]</td>
+<td style="text-align: left;">Similarly, neither the inclusion of a quadratic term (ΔBIC = 15.80, AIC = 9.09, t(59) = -.37, p = .71; Figure 4B), third-degree polynomial term (ΔBIC = 22.80, ΔAIC = 7.25, t(58) = -1.80, p = .08 ), nor logarithmic term (ΔBIC = 15.40, ΔAIC = 8.69, t(59) = .63, p = .53) outperformed the constrained linear model.<br>
+<em>Next:</em> Although each of the models can reasonably capture the data, suggesting that these models are not well differentiated by the fine-scale task, the linear model with the intercept constrained to zero provides the most parsimonious fit to the data and including additional nonlinear parameters did not improve the model.<br>
+<em>Claude:</em> Absence of improvement is claimed, but from nonsignificant model comparisons used to choose a model, which are out of scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2774</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &lt; .001 [significant]; p = .70 [nonsignificant]</td>
+<td style="text-align: left;">A linear model that includes the intercept did not meaningfully improve the model fit (ΔBIC = 15.93, ΔAIC = 9.23; model: d0 = -.03 + .79x) because, although the linear slope parameter was significant (t(59) = 7.87, p &lt; .001), the intercept was not (t(59) = -.38, p = .70).<br>
+<em>Next:</em> Similarly, neither the inclusion of a quadratic term (ΔBIC = 15.80, AIC = 9.09, t(59) = -.37, p = .71; Figure 4B), third-degree polynomial term (ΔBIC = 22.80, ΔAIC = 7.25, t(58) = -1.80, p = .08 ), nor logarithmic term (ΔBIC = 15.40, ΔAIC = 8.69, t(59) = .63, p = .53) outperformed the constrained linear model.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">3196</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P &gt; 0.05 [nonsignificant]</td>
+<td style="text-align: left;">(F) Calibration curve showed the validity of the nomogram (P &gt; 0.05). https://doi.org/10.1371/journal.pone.0296729.g007<br>
+<em>Claude:</em> A nonsignificant calibration test is read as showing validity, but this is a model-fit test used to justify a model, which is out of scope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">228</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = 0.0005 [significant]; P = 0.59 [nonsignificant]; 95% CI; [-1.52, -0.43]</td>
+<td style="text-align: left;">At 3 days, the pooled results indicated that patients treated with clear aligners experienced lower pain levels with no heterogeneity compared to those treated with fixed appliances (MD: -0.97, 95% CI: [-1.52, -0.43], P = 0.0005; I² = 0%, P = 0.59) [16, 18, 19].<br>
+<em>Next:</em> Similar results were found for 4 days (MD: -0.59, 95% CI: [-0.98, -0.20], P = 0.003; I² = 0%, P = 0.53) [15, 16, 18] (Fig. 4).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1000</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p=0.112 [nonsignificant]</td>
+<td style="text-align: left;">There was no suggestion of heterogeneity (t2 = 0.000, Q[df = 2] = 0.453, p=0.112, I² = 0.000).<br>
+<em>Next:</em> The sensitivity estimates for both ID NOW and RT-PCR were reduced, probably by about 2%, by the need to include a continuity correction in the der Simionian-Laird computations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1834</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &lt; 0.9950</td>
+<td style="text-align: left;">The partially constrained model fit as well as the full model, χ 2 (3) = 0.07, p &lt; 0.9950.<br>
+<em>Next:</em> The fully constrained model, by contrast, incurred a significant loss of fit compared to the partially constrained model, χ 2 (42) = 96.88, p &lt;0.0001.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2013</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P &gt; 0.05 [nonsignificant]</td>
+<td style="text-align: left;">The normality of the data was confirmed using the Shapiro-Wilk test (P &gt; 0.05).<br>
+<em>Next:</em> The reliability of the test variables were evaluated with a two-way random intraclass correlation coefficient (ICC) with 95% confidence intervals (CI), based on the best two test results for each type of test, and the coefficient of variation (CV) with 95% CI (Table 1).<br>
+<em>Claude:</em> A nonsignificant normality test is read as confirming normality, but it is an assumption check used to justify the analysis, which is close to the out-of-scope model-fit case in rule 7.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3343</td>
+<td style="text-align: left;">Different instructions: model fit and assumption tests</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .782 [nonsignificant]; p = .686 [nonsignificant]</td>
+<td style="text-align: left;">The fit of the model was not improved by including visual-access condition-whether Experimenter 2 could see the pictures or not; χ 2 (1) = 0.076, p = .782-or an interaction between visual-access condition and information content-χ 2 (2) = 0.75, p = .686-and thus these terms were not included in reported models.<br>
+<em>Claude:</em> Nonsignificant model-fit tests used to choose the model are out of scope (rule 7).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2581</td>
+<td style="text-align: left;">Different instructions: size of the effect</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = 0.314 [nonsignificant]</td>
+<td style="text-align: left;">Moreover, 99.92% of the variation was within a cycle phase and only 0.08% among the cycle phases (1000 permutations, P = 0.314), which indicates that there are no large differences in the genetic composition between peak and crash phases of the population cycle.<br>
+<em>Claude:</em> The nonsignificant result is read only as no large differences, which is a claim about size rather than absence.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2777</td>
+<td style="text-align: left;">Different instructions: size of the effect</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.300 [nonsignificant]; p = 0.452 [nonsignificant]; p = 0.916 [nonsignificant]</td>
+<td style="text-align: left;">The outcomes are as follows: The Δ-UID model (M = 0.533, SD = 0.085) does not exhibit a significant improvement (t(8) = 0.545, p = 0.300); the μ-UID model (M = 0.519, SD = 0.084) also lacks a significant improvement (t(8) = 0.124, p = 0.452); similarly, the RTM model (M = 0.442, SD = 0.127) demonstrates no substantial enhancement, with t(8) = -1.520, p = 0.916.<br>
+<em>Next:</em> Notably, the Low-IC model (M = 0.638, SD = 0.150) is the only model that yields significant results (t(8) = 2.718, p = 0.013), underscoring that significant differences are achievable even with the limited sample size (comprising two sets of 9 values each).<br>
+<em>Claude:</em> &#39;No substantial enhancement&#39; for a nonsignificant result denies a large effect rather than any effect, and the other two results are worded with &#39;significant&#39;.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2357</td>
+<td style="text-align: left;">Different instructions: size of the effect</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p-value &gt; 0.05</td>
+<td style="text-align: left;">For all networks, C β l-DDT score prediction performance does not decline substantially with increasing size (Spearman correlation coefficient, or Spearman-r, of -0.04 with p-value &gt; 0.05 for protein size vs.<br>
+<em>Next:</em> DeepAccNet-Standard performance), but estogram prediction performance clearly declines for larger proteins (Spearman-r of 0.57 with p-value &lt; 0.00001) (Supplementary Fig. 2e)-for larger proteins with more interactions over long distances, estimating the direction and magnitude of errors is a much harder task while since C β l-DDT scores only consider local changes at short distances, they degrade less with increasing size.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1137</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">[-0.10, 0.34]; [0.06, 0.30]</td>
+<td style="text-align: left;">Unsupported d = 0.12 [-0.10, 0.34] Supported d = 0.18 [0.06, 0.30].<br>
+<em>Next:</em> Interaction with the Universe 3 The SEE effect on blame/praise, intention, and knowledge is weaker in the deterministic universe than in the indeterministic universe.<br>
+<em>Claude:</em> An effect whose interval includes 0 is labelled unsupported, but the text is a table fragment and the label may have another meaning.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1148</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .08 [nonsignificant]</td>
+<td style="text-align: left;">However, this was not the case for the functional diversity model (χ2 = 2.0, p = .08).<br>
+<em>Next:</em> The interaction between competition and functional diversity did not show up in the best-fit functional diversity model (Table 4, Tables S15-S18).<br>
+<em>Claude:</em> The wording that &quot;this was not the case&quot; continues is not shown, and the next sentence can be read as only describing which terms the best-fit model contained.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1203</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">P = 0.262 [nonsignificant]; P = 0.565 [nonsignificant]</td>
+<td style="text-align: left;">This was not the case for the cPMNs (cPMNs: r total ROS = -0.07, P = 0.262, r extracellular ROS = -0.04, P = 0.565).<br>
+<em>Next:</em> In addition, cPMNs from females expressed higher levels of constitutive ROS production compared with males (Table 2, P total ROS = 0.001, P extracellular ROS o0.001). oPMN 60 20 Unstimulated F.nucleatum Unstimulated F.nucleatum cPMN Total ROS * ** ** ** ** * * Extracellular ROS oPMN cPMN oPMN cPMN oPMN cPMN 40 RLU ×10 -3 RLU ×10 -3 20 0 15 10 5 0 Figure 3 Total ROS production and extracellular ROS production in unstimulated samples and samples stimulated with F. nucleatum, assessed using luminol and isoluminol, respectively. (a) Total ROS; (b) extracellular ROS.<br>
+<em>Claude:</em> Nonsignificant correlations are stated as not being the case for cPMNs, but the clause this refers back to is not shown and may have said &#39;significant&#39;.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1526</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p=0.13 [nonsignificant] ; p=0.022 [significant]</td>
+<td style="text-align: left;">ACC and OFC was found in the proportion of units encoding value at any point during the epoch of interest, but encoding of type was higher in ACC mostly driven by the data of one monkey (Figure 2B, c 2 test of independence, value: p=0.13 and type: p=0.022).<br>
+<em>Next:</em> The proportion of units encoding value was higher in ACC during the delay (Figure 2A); however, this difference was also mostly driven by the data from one monkey and is not significant in the other subject (Figure 2-figure supplement 1A).<br>
+<em>Claude:</em> The start of the sentence is cut off, but the evident meaning is that no difference between ACC and OFC was found for value (p = 0.13).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1572</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P=0.03 [significant]; P=0.84 [nonsignificant]; P=0.28 [nonsignificant]</td>
+<td style="text-align: left;">For the back of the hand, delta scores with soap were significantly lower than those without soap (P=0.03), a result that was not observed for the palm (P=0.84) nor both locations combined (P=0.28).<br>
+<em>Next:</em> This significant result for the back of the hand was an apparent effect of low mean delta scores for the back of the hand with cold water and soap at 5 and 15 seconds (-0.4 and 0.5).<br>
+<em>Claude:</em> The &#39;result&#39; that was not observed refers back to &#39;significantly lower&#39;, so the wording of significance carries over.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1701</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">95% CI; 90% CI</td>
+<td style="text-align: left;">Notably, investigation of the CIs of the slopes underlined the robustness of the findings for distal CA1, as the standard 95% CI of the slope of D2 time excluded 0 only in distal CA1 (i.e., the slope differed from 0), while a more relaxed 90% CI was necessary to get similar results for distal CA3.<br>
+<em>Next:</em> In other words, the slope of D2 time differed from 0 for distal CA1 but not for distal CA3, suggesting a more robust tuning of distal CA1 than distal CA3 to temporal information.<br>
+<em>Claude:</em> A 95% CI that includes 0 for distal CA3 is read as the slope not differing from 0, although the text also speaks more cautiously of less robust tuning.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1763</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = 1.00; 95% CI; [-0.64, 0.26]</td>
+<td style="text-align: left;">However, girls&#39; persistence in the roleplay condition was statistically equivalent to boys&#39; baseline persistence (β = -0.19, 95% CI = [-0.64, 0.26], p = 1.00).<br>
+<em>Claude:</em> A nonsignificant difference with a wide interval is read as equivalence and no equivalence test is mentioned, although the word &quot;statistically&quot; could be meant as &quot;not significantly different&quot;.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1838</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p &lt; 0.05 [significant]; p &gt; 0.05 [nonsignificant]</td>
+<td style="text-align: left;">Of the non-steroidal drugs, oral dapsone had greater efficacy than topical retinoid (p &lt; 0.05); no significant differences between oral dapsone and topical tacrolimus (p &gt; 0.05) or between topical retinoid and TC (p &gt; 0.05) Mild tingling in the oral cavity in patients treated with topical agents Dapsone &gt; TA = TC = retinoid Some concerns Siponen et al.<br>
+<em>Next:</em> [39] TA paste 0.1% TC oint.<br>
+<em>Claude:</em> The nonsignificant comparisons are worded correctly first, but the summary then writes the treatments as equal; this may be only table shorthand.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1920</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.691 [nonsignificant]</td>
+<td style="text-align: left;">The interaction between Language and Trial type was not, F(1,38) = 0.161, p = 0.691, η² = 0.004.<br>
+<em>Next:</em> Data suggested that all infants succeeded in labeling a novel non-native tonal contrast with novel objects.<br>
+<em>Claude:</em> The clause appears to continue &#39;was significant&#39; and is correct; the next sentence that all infants succeeded seems to rest mainly on the main effect, although it partly relies on no interaction.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1974</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">99% confidence interval</td>
+<td style="text-align: left;">First, we put 99% confidence intervals around the sample proportions obtained in our data.<br>
+<em>Next:</em> These indicate that we can reject with 99% confidence any null hypothesis that corresponds to a 25:75 or higher proportion of active to passive errors.<br>
+<em>Claude:</em> The next sentence uses the interval to reject null values, which is a valid use; it does not claim a probability that the true value lies in the interval.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2279</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = 0.52 [nonsignificant]</td>
+<td style="text-align: left;">There were no clear correlations for these variables over the same period of time (ACF = -0.072 ± 0.215, -0.068 ± 0.191; P = 0.52, 0.575) (see Table 2).<br>
+<em>Claude:</em> The word &quot;clear&quot; limits the claim to clear correlations rather than denying any correlation, although it is not one of the listed words that keep the wording correct.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2585</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = 0.2121 [nonsignificant]</td>
+<td style="text-align: left;">CS5 (Table S13), 2 × 2 contingency table Fishers exact test p = 0.2121, Table S5B).<br>
+<em>Next:</em> Overall, the distribution of chloroplast types varied primarily by location, not by species.<br>
+<em>Claude:</em> The next sentence concludes there is no variation by species, which seems to rest on the nonsignificant test (p = 0.2121), but the fragment does not say which comparison was tested.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2643</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">P &gt; 0.05 [nonsignificant]</td>
+<td style="text-align: left;">For these criteria, we either observed mixed distribution or congruence of attributes for cysts and granulomas (P &gt; 0.05 and n.a., respectively; Table 1).<br>
+<em>Next:</em> Cysts showed a larger average diameter (± SD, range) of 19.4 mm (± 8.7 mm, 6.1-28.4 mm) compared with 12.2 mm (± 2.2 mm, 9.4-15.2 mm) for granulomas, but the difference was not statistically significant (P = 0.14).<br>
+<em>Claude:</em> A nonsignificant result (P &gt; .05) is described as congruence, meaning sameness, of the two groups, though the wording also mentions a mixed distribution.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2856</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p &gt; .250 [nonsignificant]</td>
+<td style="text-align: left;">As Table 2 shows, we did not observe significant results in any of the experiments individually or when the data were aggregated across experiments, combined d = -0.010 (p &gt; .250).<br>
+<em>Next:</em> This null effect is inconsistent with previous findings (e.g., Corey et al., 2017; Costa et al., 2014; Geipel et al., 2015a), but we note that our dilemmas differed from those used in earlier studies.<br>
+<em>Claude:</em> The first sentence is correct, but the next sentence calls the nonsignificant result a null effect, which may be only a label for nonsignificance.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">3129</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = .121 [nonsignificant]</td>
+<td style="text-align: left;">However, a repeated measures ANOVA indicates that there is no statistical support for such an effect (F(2, 336) = 3.74, p = .121, BF H1 = 0.25).<br>
+<em>Next:</em> 14.0% of fitted chain lengths reached the maximum value of 70.<br>
+<em>Claude:</em> The wording denies support for the effect, but it keeps &#39;statistical&#39;, which the rules treat as correct language.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">3335</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p&lt;0.001 [significant]; p=0.38 [nonsignificant]</td>
+<td style="text-align: left;">Base pair memory differed across conditions [F(3.7,742.4)=59.7, p&lt;0.001], but we found evidence of RI in the ΔTarget condition, such that No Δ&gt;ΔCue=control=ΔBoth&gt;ΔTarget (ΔCue vs. control p=0.38; control vs.<br>
+<em>Next:</em> ΔBoth p=0.29; ΔCue and ΔBoth did differ, p=0.04; all others, p&lt;0.001) (Figure 2, lower left).<br>
+<em>Claude:</em> A nonsignificant comparison (p = 0.38) is written as equality of the two conditions, although the equals sign may be only shorthand for the pattern of significance.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">3437</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .83 [nonsignificant]</td>
+<td style="text-align: left;">Cozmo difference in learning rates in the no vs. one-time interaction conditions, as is indicated by a non-significant growth function x Recipient x Condition interaction (for the no interaction vs. one-time interaction contrast: b = .01, SE = .08, z(33039) = .2, p = .83); 3 see Figure 6.<br>
+<em>Claude:</em> The start of the sentence is missing; its evident meaning is that there was no difference, as indicated by the nonsignificant interaction.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">3534</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">pvalue = 0.1</td>
+<td style="text-align: left;">The intercept estimated from the MR-Egger regression was centered around zero (-0.009, pvalue = 0.1) and did not provide strong evidence for unbalanced horizontal pleiotropy.<br>
+<em>Next:</em> However, using MR-PRESSO, we found evidence for pleiotropy (p-value global test 0.001).<br>
+<em>Claude:</em> Only strong evidence is denied, which is weaker than saying there is no evidence.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">401</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .328 [nonsignificant]; p = .626 [nonsignificant]</td>
+<td style="text-align: left;">First, however, we ascertained that at trial 13, there was no evidence of a statistical difference (based on random noise) between the negative-retraction and negative no-retraction conditions (p = .328), or between the positive-retraction and positive no-retraction conditions (p = .626).<br>
+<em>Next:</em> For the purpose of comparing to the neutral condition, the conditions were thus collapsed into a combined negative or positive condition according to target-statement valence.<br>
+<em>Claude:</em> Nonsignificant results are read as &#39;no evidence&#39; (rule 4), but the wording keeps &#39;statistical difference&#39; (rule 5), and the next sentence collapses the conditions as if equal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">419</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">[0.29, 2.61]</td>
+<td style="text-align: left;">The original effect was reported as d = 1.45, 95% [0.29, 2.61] (Mazar, Amir, &amp; Ariely, 2008).<br>
+<em>Next:</em> Following the argument of Albers et al. (2018), we could state there is a 50% chance the effect is greater than 1.45.<br>
+<em>Claude:</em> A probability statement about the parameter is drawn from the reported confidence interval, though the authors justify it by citing Albers et al. (2018) on a Bayesian reading.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">453</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p=.505 [nonsignificant]</td>
+<td style="text-align: left;">In contrast, choice frequency during training did not have a statistically significant effect (b=-0.029, t(1238)=-0.667, p=.505).<br>
+<em>Next:</em> The results point toward value-based but not frequency-based processes underlying changes in stimulus valuation in our paradigm.<br>
+<em>Claude:</em> The next sentence reads the nonsignificant frequency effect as showing frequency-based processes play no role, an absence claim phrased as a theoretical conclusion.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">455</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .003 [significant]; p = .061 [nonsignificant]</td>
+<td style="text-align: left;">A significant interaction emerged between breakup strategy and role [F(1, 295) = 9.14, p = .003, ω2 = .026], such that ghosting disengagers reported using more cost escalation tactics significantly more than ghosting recipients perceived, while direct disengagers and recipients reported using/perceiving similar amounts of cost escalation, however, this difference was marginally significant (p = .061).<br>
+<em>Claude:</em> The difference with p = .061 is described as &quot;similar amounts&quot;, although the same sentence then calls the difference marginally significant.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1083</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = 0.19 [nonsignificant]; p = 0.17 [nonsignificant]; p = 0.12 [nonsignificant]</td>
+<td style="text-align: left;">Then, regarding the mean recognition time, there was no significant main effect of condition [F(1,27) = 1.79, MSE = 130837, p = 0.19, η² p = 0.06] or list [F(1,27) = 1.98, MSE = 40752, p = 0.17, η² p = 0.07], and no interaction [F(1,27) = 2.60, MSE = 40752, p = 0.12, η² p = 0.09; Figure 3A].<br>
+<em>Next:</em> For the recognition performance, there was no main effect of condition [F(1,27) = 0.04, MSE = 2.46, p = 0.84, η² p &lt; 0.01] and list [F(1,27) = 1.97, MSE = 1.80, p = 0.17, η² p = 0.07].<br>
+<em>Claude:</em> The interaction (p = 0.12) is described as absent; &quot;significant&quot; in the earlier clause may or may not carry over to the separate phrase &quot;no interaction&quot;.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1127</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = 0.054 [nonsignificant]</td>
+<td style="text-align: left;">Finally, concerning between-subjects effects, a tendency toward significance was found for the main effect Handedness: F (1,24) = 4.1035, p = 0.054, indicating a significant difference between the left-handedness (M = -3.06, SE = 2.32) and right-handedness (M = -9.70, SE = 2.32).<br>
+<em>Claude:</em> A p value of 0.054 is said to indicate a significant difference; it is called a tendency first, so it is close to the out-of-scope trend wording.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1705</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p&lt;.001 [significant]; p&gt;.3 [nonsignificant]</td>
+<td style="text-align: left;">Predicting DG transfer using linear regression, there is a significant positive interaction between frame [0=Give,1=Equalize] and TOG choice [0=Efficient,1=Equitable] (b=.470, p&lt;.001), as in the earlier studies; but no significant interaction between Norm and TOG choice nor any higherorder interactions (p&gt;.3 for all); see Figure 4 and SI, Table S5.<br>
+<em>Next:</em> Thus, regardless of the descriptive norm information, it is the case that under the Equalize frame, subjects who choose the equitable TOG option give more in the DG than those who choose the efficient option; and under the Give frame, the opposite is true.<br>
+<em>Claude:</em> The next sentence concludes from the nonsignificant Norm interactions (p&gt;.3) that the effect holds regardless of norm information, i.e. that it is independent of the norm.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1723</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = 0.003 [significant]; p = 0.674 [nonsignificant]</td>
+<td style="text-align: left;">= 8.78, p = 0.003, but not to uncertainty frame, OR = 1.09, Wald χ2 = 0.18, p = 0.674 (see Table 4).<br>
+<em>Next:</em> Participants who originally considered one patient said that the no-flu-shot option would appear worse (treatment would appear better) if they considered 1000 patients, S = -144.5 for the Wilcoxon signed rank test, p = 0.002.<br>
+<em>Claude:</em> The fragment reads the nonsignificant result (p = 0.674) as no relation to uncertainty frame, but the start of the sentence is missing, so &#39;significantly&#39; may carry over.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1776</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">ps &gt; .40 [nonsignificant]</td>
+<td style="text-align: left;">Differences of choice proportions between all other formats (all-numeric, graphed-probability, all-graphed) were not reliable (all ps &gt; .40).<br>
+<em>Next:</em> Thus, graphical lottery outcomes together with numerical probabilities was the only format that reduced risk aversion in choice proportions.<br>
+<em>Claude:</em> The next sentence concludes from the unreliable differences (ps &gt; .40) that the other formats did not reduce risk aversion; the first sentence itself uses correct &#39;not reliable&#39; wording.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2449</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .329 [nonsignificant]</td>
+<td style="text-align: left;">A paired samples t test indicated nonsignificant differences between accurate identification of biological (M = 0.86, SD = 0.07) and nonbiological (M = 0.88, SD = 0.16) stimuli before cTBS, t(22) = 0.928, p = .329.<br>
+<em>Next:</em> As such, any observed differences in accuracy across the task conditions were hypothesized to reflect cTBS stimulation, not task difficulty.<br>
+<em>Claude:</em> The next sentence treats the nonsignificant difference (p = .329) as showing the two stimulus types are equally difficult, but this is an implied rather than stated absence claim.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2915</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">95% CI; [1.05, 1.19]; [0.95, 1.06]; [0.81, 0.98]</td>
+<td style="text-align: left;">Adjusted FPM analysis indicated evidence of an association between trainee-performed TKR and a small increased risk of early all-cause revision up to, but not exceeding, 4 years follow-up (1 year: HR 1.12 (95% CI [1.05, 1.19]), 4 years: HR 1.00 (95% CI [0.95, 1.06]), 16 years: HR 0.89 (95% CI [0.81, 0.98])).<br>
+<em>Next:</em> This association was not explained by the level of supervision.<br>
+<em>Claude:</em> The 4-year hazard ratio interval that includes 1 ([0.95, 1.06]) is read implicitly as showing no increased risk from 4 years on; the claim is indirect.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3105</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p &gt; 0.05 [nonsignificant]</td>
+<td style="text-align: left;">There was no statistical difference in infants&#39; looking time to each familiarization object, whether objects were presented in conjunction with the zebra finch vocalization or with infant-directed speech (from [6]; independent t-tests were all p &gt; 0.05).<br>
+<em>Next:</em> This is consistent with prior evidence that infants&#39; visual attention during familiarization is comparable, whether visual stimuli were accompanied by linguistic or non-linguistic stimuli [6, 15].<br>
+<em>Claude:</em> The next sentence presents the nonsignificant looking-time difference as consistent with attention being comparable, though the word comparable is attached to prior evidence.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3231</td>
+<td style="text-align: left;">Borderline according to Claude</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .15 [nonsignificant]</td>
+<td style="text-align: left;">However, the correlation across all participants between the predictability effects produced by these two measurements was not significant (r = .23, p = .15).<br>
+<em>Next:</em> This null result could be interpreted to reflect no effect; however, it could suggest that these two measurements are not redundant and reflect processes that are at least partially independent.<br>
+<em>Claude:</em> The next sentence offers the nonsignificant correlation (p = .15) as possibly reflecting no effect and as indicating independence, though hedged and the favoured reading (partial independence) is compatible with r = .23.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3486</td>
+<td style="text-align: left;">Other: Claude missed a clear case</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = 0.73 [nonsignificant]</td>
+<td style="text-align: left;">In turn, participants presented with happy and surprised bodies discriminated between them with a similar level of accuracy in the averted (mean accuracy: 65%, SD = 6.8) and facing orientations (65%, SD = 5.3), t( 19) &lt; 1, P = 0.73.<br>
+<em>Next:</em> To clarify the significant TMS site by emotional valence interaction, we conducted an analysis of the main effect of TMS within each emotional valence condition.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1409</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">ps &gt; .05 [nonsignificant]</td>
+<td style="text-align: left;">One-way analyses of variance revealed that prior to training, there were significant differences between the two age groups in acuity and on the Matrix Reasoning subtest of the third edition of the Wechsler Adult Intelligence Scale (Wechsler,1997; Fs ≤ 2.5, ps &gt; .05).<br>
+<em>Next:</em> While the older group&#39;s performance was significantly different from that of the younger group on Matrix Reasoning, their score was well above the age norm found in previous research (Ardila, 2007).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1545</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &lt; 0.001 [significant]</td>
+<td style="text-align: left;">However, in a preliminary analyses, a confirmatory factor analysis suggested that a confirmatory performance was a one-dimensional construct χ (170) = 240.40 p &lt; 0.001; RMSEA = 0.033; SRMR = 0.044; TLI = 0.902; CFI = 0.912), that is, students did not differ in their performance due to task characteristics.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1871</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P = 0.03 [significant]</td>
+<td style="text-align: left;">Migratory species are projected to have the greatest distribution increases, with no difference between other movement categories (Fig. 5A, F = 2.73, P = 0.03).<br>
+<em>Next:</em> Species with a &quot;tropical&quot; biogeographic affiliation showed on average the greatest increases in distribution, while &quot;Cape York Peninsula&quot; (CYP) species decreased the most (Fig. 5B, F = 29.45, P &lt; 0.001).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">3353</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">P &lt; 0.05 [significant]</td>
+<td style="text-align: left;">After item analysis and exploratory factor analysis (KMO = 0.85; P &lt; 0.05, which was very suitable for factor analysis), the five common factors extracted were consistent with the original scale.<br>
+<em>Next:</em> The cumulative contribution rate was 73.41%.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">177</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p ≤ 0.1</td>
+<td style="text-align: left;">It was assessed using the chi-squared test, with p ≤ 0.1 indicating heterogeneity.<br>
+<em>Next:</em> The I² statistic was used to determine the degree of heterogeneity [28, 34].</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">897</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &lt; 0.05 [significant]; p &lt; 0.01 [significant]; p = 0.54 [nonsignificant]; p = 0.017 [significant]; p = 0.0049 [significant]</td>
+<td style="text-align: left;">(B) Baseline mood parameters estimated with non-z-scored happiness ratings showed the same relationship to depressive symptoms as average happiness with lower parameters in volatile than stable environments. *p &lt; 0.05, **p &lt; 0.01. mood parameters estimated using our happiness model fit to non-z-scored happiness ratings showed the same relationship to depressive symptoms (stable: Spearman&#39;s r(73) = À0.07, p = 0.54; volatile: Spearman&#39;s r(73) = À0.28, p = 0.017; volatile -stable, standardised: Spearman&#39;s r(73) = À0.32, p = 0.0049; see Figure 6B).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2657</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.13 [nonsignificant]</td>
+<td style="text-align: left;">A branch-site model test for positive selection on protein sequence, however, could not distinguish between positive selection on this branch and a null model without positive selection (ΔLRT = 0.65, p = 0.13).<br>
+<em>Next:</em> As the terminal threespine stickleback branches contain only a few substitutions (N Ã dN = 5.2 and S Ã dS = 1.0 on the sweep haplotype branch and N Ã dN = 1.9 and S Ã dS = 1.0 on the nonsweep haplotype branch), the low divergence of the two haplotypes has likely limited our power to distinguish the two models using the branch-site test, which is most powerful for divergent sequences from interspecific comparisons [59, 60].</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2726</td>
+<td style="text-align: left;">Other: the text is contradictory or unclear</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.006 [significant]; p = 0.09 [nonsignificant]; p = 0.02 [significant]</td>
+<td style="text-align: left;">Conversely, overtrained mice did not adapt their behavior when the contingency was changed, indicating inflexible behavior (A-O contingency: F 1,16 = 10, **p = 0.006, group: F 1,16 = 3.2, p = 0.09, A-O contingency × interaction: F 1,16 = 6.8, *p = 0.02; Fig 1I).<br>
+<em>Next:</em> Time courses of ANP ratio indicated a main group effect (time: F 5,80 = 5, ***p = 0.0005; group: F 1,6 = 6, *p = 0.03; interaction: F 5,80 = 2, *p = 0.08; Fig 1I).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1330</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p = 0.12 [nonsignificant]</td>
+<td style="text-align: left;">There is likewise no significant relationship between Raven&#39;s persistence and the Grit score, r = -0.13, p = 0.12, in contrast with the findings in Dale et al. (2018).<br>
+<em>Next:</em> Even though Grit score did not correlate with our Anagram persistence measure, we view this cross-validation as largely successful.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">1964</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .39 [nonsignificant]</td>
+<td style="text-align: left;">If so, this difficulty does not appear to be related to numeracy, as the minority exhibiting this pattern in the verbal condition did not significantly differ from the majority who did not exhibit the &quot;50±0&quot; pattern (t[299] = 0.86, p = .39).<br>
+<em>Claude:</em> A nonsignificant difference (p = .39) is read as the absence of a relation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2044</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p &lt; .001 [significant]; p = .33 [nonsignificant]</td>
+<td style="text-align: left;">While the reliable group looked at the target object significantly above their baseline preference (β = 0.08, t = 3.16, p &lt; .001, Cohen&#39;s d = 0.75), the unreliable group did not (β = -0.02, t = -0.98, p = .33).3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fresh</td>
+<td style="text-align: left;">2453</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">95% CI</td>
+<td style="text-align: left;">For those who became unwilling for surgery, the hazard of having surgery at 1-year post-intervention was half that of those who were always willing for surgery (hazard ratio 0.5 [95% CI: 0.4, 0.5]; Table 3 and Fig 2).<br>
+<em>Next:</em> At 3-years post-intervention, the hazard of surgery occurring was similar in both subgroups (1.1 [95% CI: 1.0, 1.2]), and, at 5-years, was higher among those who became unwilling for surgery (1.4 [95% CI: 1.2, 1.7]).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = 0.40 [nonsignificant]</td>
+<td style="text-align: left;">There was no significant effect of CA on the base rate amplitudes (p = 0.40), indicative of a similar neural synchronization to the flickering stimuli independent of CA history.<br>
+<em>Next:</em> Similarly, the composite score of CA was not significantly associated with base rate amplitudes (p = 0.21).<br>
+<em>Claude:</em> The nonsignificant effect (p = 0.40) is read as showing synchronization is similar and independent of CA history.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">494</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">p =0.897 [nonsignificant]</td>
+<td style="text-align: left;">We ran another model with proportion of accuracy as the attention score and obtained similar results, χ²(2) = 0.22, p =0.897.<br>
+<em>Claude:</em> Similar results refers to replicating the earlier result, not to groups being the same.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1750</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .48 [nonsignificant]</td>
+<td style="text-align: left;">In Model 2, this estimate remained close to 0 and again did not reach significance (b = .001, p = .48).<br>
+<em>Next:</em> Thus, we found no evidence of a bias toward seeking confirming information.<br>
+<em>Claude:</em> The next sentence concludes from the same nonsignificant estimate (p = .48) that there is no evidence of a bias.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">1865</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .73 [nonsignificant]; p = .37 [nonsignificant]</td>
+<td style="text-align: left;">Indeed, including perspective type in the models did not significantly improve model fit for neither pointing error (χ 2 (4) = 2.03, p = .73) nor pointing latency (χ 2 (4) = 4.26, p = .37).<br>
+<em>Next:</em> The comparable performance across the three perspectives is illustrated in Figure 4c and 4d.<br>
+<em>Claude:</em> The next sentence concludes from the same nonsignificant tests (p = .73, p = .37) that performance was comparable across perspectives.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">2587</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">p = .71 [nonsignificant]</td>
+<td style="text-align: left;">For instance, we find no evidence of an analogous person effect for the distribution of (embedded) object relative clauses as a function of whether a wh filler is overt (e.g., The dog [which the cat is following__]) or null (e.g., The dog [the cat is following__]): Of a total of 79,589 instances in COCA of object relative clauses with 1 st or 2 nd person subjects, only 931 of them (1.2%) had an overt wh filler, with no significant effect of person ( χ2 = .14; p = .71).<br>
+<em>Claude:</em> A nonsignificant chi-square test (p = .71) is read as no evidence of a person effect.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">test</td>
+<td style="text-align: left;">3349</td>
+<td style="text-align: left;">Other: the written rules support Claude&#39;s verdict</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">95% CI; [-0.03, -0.01]; [-0.02, 0.00]</td>
+<td style="text-align: left;">We also conducted separate multilevel analyses on variability ratios using the standardized evaluativeness and visibility scores: b = -0.02, 95% CI = [-0.03, -0.01] for evaluativeness; b = -0.01, 95% CI = [-0.02, 0.00] for visibility.<br>
+<em>Next:</em> Overall, these results suggest similarities between self-and informant reports of Big Five personality traits in variance.<br>
+<em>Claude:</em> The intervals are only reported; the &#39;similarities&#39; conclusion in the next sentence concerns self- and informant-report variance overall, not these coefficients.</td>
 </tr>
 </tbody>
 </table>

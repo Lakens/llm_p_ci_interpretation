@@ -1,0 +1,105 @@
+set,rowid,cause
+fresh,1662,Different instructions: model fit and assumption tests
+fresh,1913,Different instructions: model fit and assumption tests
+fresh,2140,Different instructions: model fit and assumption tests
+fresh,2257,Different instructions: model fit and assumption tests
+fresh,2258,Different instructions: model fit and assumption tests
+fresh,2621,Different instructions: model fit and assumption tests
+fresh,2622,Different instructions: model fit and assumption tests
+fresh,2625,Different instructions: model fit and assumption tests
+fresh,2626,Different instructions: model fit and assumption tests
+fresh,2773,Different instructions: model fit and assumption tests
+fresh,2774,Different instructions: model fit and assumption tests
+fresh,3196,Different instructions: model fit and assumption tests
+fresh,2581,Different instructions: size of the effect
+fresh,2777,Different instructions: size of the effect
+fresh,2580,Different instructions: marginal significance
+fresh,1137,Borderline according to Claude
+fresh,1203,Borderline according to Claude
+fresh,1526,Borderline according to Claude
+fresh,1701,Borderline according to Claude
+fresh,1763,Borderline according to Claude
+fresh,1838,Borderline according to Claude
+fresh,2585,Borderline according to Claude
+fresh,2643,Borderline according to Claude
+fresh,2856,Borderline according to Claude
+fresh,3335,Borderline according to Claude
+fresh,3437,Borderline according to Claude
+fresh,1148,Borderline according to Claude
+fresh,1572,Borderline according to Claude
+fresh,1920,Borderline according to Claude
+fresh,1974,Borderline according to Claude
+fresh,2279,Borderline according to Claude
+fresh,3129,Borderline according to Claude
+fresh,3534,Borderline according to Claude
+fresh,1964,Other: the written rules support Claude's verdict
+fresh,2044,Other: the written rules support Claude's verdict
+fresh,1330,Other: the written rules support Claude's verdict
+fresh,2453,Other: the written rules support Claude's verdict
+fresh,1409,Other: the text is contradictory or unclear
+fresh,1545,Other: the text is contradictory or unclear
+fresh,1871,Other: the text is contradictory or unclear
+fresh,3353,Other: the text is contradictory or unclear
+test,108,Different instructions: 'not found' wording
+test,1143,Different instructions: 'not found' wording
+test,1469,Different instructions: 'not found' wording
+test,1500,Different instructions: 'not found' wording
+test,184,Different instructions: 'not found' wording
+test,2498,Different instructions: 'not found' wording
+test,2718,Different instructions: 'not found' wording
+test,307,Different instructions: 'not found' wording
+test,3129,Different instructions: 'not found' wording
+test,326,Different instructions: 'not found' wording
+test,3306,Different instructions: 'not found' wording
+test,3465,Different instructions: 'not found' wording
+test,3556,Different instructions: 'not found' wording
+test,3579,Different instructions: 'not found' wording
+test,442,Different instructions: 'not found' wording
+test,545,Different instructions: 'not found' wording
+test,609,Different instructions: 'not found' wording
+test,958,Different instructions: 'not found' wording
+test,982,Different instructions: 'not found' wording
+test,1150,Different instructions: 'not found' wording
+test,2416,Different instructions: 'not found' wording
+test,3319,Different instructions: 'not found' wording
+test,3080,Different instructions: 'not found' wording
+test,704,Different instructions: 'not found' wording
+test,1923,Different instructions: Bayes factor or credible interval
+test,3221,Different instructions: Bayes factor or credible interval
+test,3342,Different instructions: Bayes factor or credible interval
+test,3352,Different instructions: Bayes factor or credible interval
+test,3514,Different instructions: Bayes factor or credible interval
+test,449,Different instructions: Bayes factor or credible interval
+test,1045,Different instructions: Bayes factor or credible interval
+test,2507,Different instructions: Bayes factor or credible interval
+test,3261,Different instructions: Bayes factor or credible interval
+test,1000,Different instructions: model fit and assumption tests
+test,1834,Different instructions: model fit and assumption tests
+test,2013,Different instructions: model fit and assumption tests
+test,228,Different instructions: model fit and assumption tests
+test,3343,Different instructions: model fit and assumption tests
+test,2357,Different instructions: size of the effect
+test,1083,Borderline according to Claude
+test,1127,Borderline according to Claude
+test,1705,Borderline according to Claude
+test,1723,Borderline according to Claude
+test,1776,Borderline according to Claude
+test,2449,Borderline according to Claude
+test,2915,Borderline according to Claude
+test,3105,Borderline according to Claude
+test,3231,Borderline according to Claude
+test,401,Borderline according to Claude
+test,419,Borderline according to Claude
+test,453,Borderline according to Claude
+test,455,Borderline according to Claude
+test,1750,Other: the written rules support Claude's verdict
+test,1865,Other: the written rules support Claude's verdict
+test,2587,Other: the written rules support Claude's verdict
+test,79,Other: the written rules support Claude's verdict
+test,3349,Other: the written rules support Claude's verdict
+test,494,Other: the written rules support Claude's verdict
+test,177,Other: the text is contradictory or unclear
+test,2657,Other: the text is contradictory or unclear
+test,2726,Other: the text is contradictory or unclear
+test,897,Other: the text is contradictory or unclear
+test,3486,Other: Claude missed a clear case

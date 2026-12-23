@@ -18,6 +18,7 @@ ci <- function(x, n) as.numeric(binom.test(x, n)$conf.int)
 pct <- function(x, digits = 0) paste0(formatC(100 * x, format = "f", digits = digits), "%")
 ci_text <- function(x, n, digits = 0) paste0(pct(ci(x, n)[1], digits), " to ", pct(ci(x, n)[2], digits))
 num <- function(x) format(x, big.mark = ",", trim = TRUE)
+k2 <- function(x) sub("^0", "", formatC(x, format = "f", digits = 2))   # kappa, without the zero
 
 # ---- round 1 ----------------------------------------------------------------
 round1 <- as.data.frame(readxl::read_xlsx("data/p_ci_validation_stratified_435_labeled.xlsx"))
@@ -174,3 +175,107 @@ other_scores  <- sapply(judges, function(v) score(done[[v]][!done$nonsig], done$
 questions <- merge(read_text("data/part3_questions.csv"), done[c("rowid", "part", "human", "sentence")], by = "rowid")
 stopifnot(nrow(questions) == nrow(read_text("data/part3_questions.csv")), questions$part == "part3")
 questions <- questions[!questions$human, ]   # leaves out sentences recoded since
+
+# ---- agreement between the human coder and Claude ----------------------------
+# percentage of agreement, and Cohen's kappa with its large-sample 95% interval
+agreement <- function(a, b) {
+  n <- length(a)
+  po <- mean(a == b)
+  pe <- mean(a) * mean(b) + mean(!a) * mean(!b)
+  kappa <- (po - pe) / (1 - pe)
+  se <- sqrt(po * (1 - po) / n) / (1 - pe)
+  c(n = n, agree = sum(a == b), kappa = kappa, low = kappa - 1.96 * se, high = min(1, kappa + 1.96 * se))
+}
+codes_rounds$human <- human_rounds
+codes_rounds$claude_certainty <- test$claude_certainty[match(codes_rounds$rowid, test$rowid)]
+claude_agreement <- rbind(
+  "Fresh set, *p* > .05 (all sentences)" = agreement(done$claude[done$nonsig], done$human[done$nonsig]),
+  "Fresh set, all coded sentences" = agreement(done$claude, done$human),
+  "Test set, all coded sentences" = agreement(codes_rounds$claude, codes_rounds$human))
+module_agreement <- agreement(done$v5e[done$nonsig], done$human[done$nonsig])
+
+# did Claude know which of its judgments were uncertain?
+certainty <- function(d) t(sapply(c(clear = "clear", borderline = "borderline"), function(k) {
+  x <- d[d$claude_certainty == k, ]
+  c(n = nrow(x), agree = sum(x$claude == x$human))
+}))
+certainty_nonsig <- certainty(done[done$nonsig, ])
+certainty_test <- certainty(codes_rounds)
+fresh_borderline <- sum(fresh$claude_certainty == "borderline")
+
+# all disagreements, with the cause that Claude Code gave them
+claude_dis <- read_text("data/claude_disagreements.csv")
+columns <- c("rowid", "statistic", "sentence", "next_sentence", "human", "human_category", "claude", "claude_why")
+d_fresh <- done[done$claude != done$human, ]
+d_fresh$claude_why <- fresh$claude_why[match(d_fresh$rowid, fresh$rowid)]
+d_test <- codes_rounds[codes_rounds$claude != codes_rounds$human, ]
+k <- match(d_test$rowid, test$rowid)
+d_test[c("statistic", "sentence", "next_sentence", "claude_why")] <- test[k, c("statistic", "sentence", "next_sentence", "claude_why")]
+all_dis <- rbind(cbind(set = "fresh", d_fresh[columns]), cbind(set = "test", d_test[columns]))
+stopifnot(setequal(paste(all_dis$set, all_dis$rowid), paste(claude_dis$set, claude_dis$rowid)))
+claude_dis <- merge(claude_dis, all_dis, by = c("set", "rowid"))
+claude_dis$group <- sub(":.*", "", claude_dis$cause)
+cause_n <- function(pattern, set = c("fresh", "test")) sum(grepl(pattern, claude_dis$cause) & claude_dis$set %in% set)
+
+# when the verdict on the screen and Claude's verdict differ: how often did the coder
+# choose the verdict on the screen? (first verdicts, as given before any code was changed)
+sided <- function(first_verdict, screen, claude) {
+  k <- screen != claude & first_verdict != "unsure"
+  c(n = sum(k), screen = sum(first_verdict[k] != "module_wrong"))
+}
+sided_screen <- sided(c(codes_raw$first_verdict, codes_test$first_verdict),
+                      c(codes$shown, codes_test$model), c(codes$claude, codes_test$claude))
+
+# ---- the check of nonsignificant p values in versions 5d to 5k ----------------
+nonsig_categories <- c("nonsig_absence", "nonsig_not_found", "p_no_evidence")
+coded_both <- rbind(data.frame(set = "fresh", done[c("rowid", "human", "human_category")]),
+                    data.frame(set = "test", codes_rounds[c("rowid", "human", "human_category")]))
+coded_both$nonsig_error <- coded_both$human & coded_both$human_category %in% nonsig_categories
+checks <- merge(read_text("data/module_verdicts_nonsig_check.csv"), coded_both, by = c("set", "rowid"))
+for (v in c("nonsig_p", "misinterpreted", "abs_flag", "abs_about_statistic", "abs_out_of_scope")) checks[[v]] <- is_true(checks[[v]])
+# the same decision without the question whether the claim is about the statistic
+checks$flag_without <- checks$abs_claim_form %in% c("absence", "not_found", "conclusion") & !checks$abs_out_of_scope
+# sentences coded as another kind of misinterpretation belong to the other check
+in_check <- checks[checks$nonsig_p & (!checks$human | checks$nonsig_error), ]
+check_versions <- sort(unique(checks$version))
+check_scores <- function(column, set = c("fresh", "test")) t(sapply(check_versions, function(v) {
+  x <- in_check[in_check$version == v & in_check$set %in% set, ]
+  s <- score(x[[column]], x$human)
+  c(s, f1 = f1(s[["found"]], s[["false_alarms"]], s[["misses"]]))
+}))
+check_all <- check_scores("abs_flag")
+check_fresh <- check_scores("abs_flag", "fresh")
+check_test <- check_scores("abs_flag", "test")
+check_without <- check_scores("flag_without")
+# sentence by sentence against version 5f: better, worse and the sign test
+against_5f <- function(v, d = in_check, column = "abs_flag") {
+  a <- d[d$version == "5f", ]
+  b <- d[d$version == v, ]
+  b <- b[match(paste(a$set, a$rowid), paste(b$set, b$rowid)), ]
+  right_a <- a[[column]] == a$human
+  right_b <- b[[column]] == b$human
+  better <- sum(right_b & !right_a)
+  worse <- sum(right_a & !right_b)
+  c(better = better, worse = worse, p = if (better + worse) binom.test(better, better + worse)$p.value else 1)
+}
+# the complete module (both checks) on all coded sentences, versions 5e to 5g
+complete <- function(v, set) {
+  x <- checks[checks$version == v & checks$set == set, ]
+  s <- score(x$misinterpreted, x$human)
+  c(s, f1 = f1(s[["found"]], s[["false_alarms"]], s[["misses"]]))
+}
+hidden_by_about <- function(v) {
+  x <- in_check[in_check$version == v & in_check$flag_without & !in_check$abs_flag, ]
+  c(n = nrow(x), errors = sum(x$human))
+}
+per_check <- read.csv("data/sentences_per_check.csv")
+
+# if a person coded only some sentences with p > .05 and Claude's verdict were used for
+# the rest: how many sentences would the person code, and how many verdicts would differ?
+divided <- function(by_person) {
+  x <- done[done$nonsig, ]
+  k <- by_person(x)
+  c(n = nrow(x), person = sum(k), differ = sum(!k & x$claude != x$human))
+}
+divided_borderline <- divided(function(x) x$claude_certainty == "borderline")
+divided_both <- divided(function(x) x$claude_certainty == "borderline" | x$claude != x$v5e)

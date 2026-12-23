@@ -1,3 +1,5 @@
 rowid,human_misinterpreted,human_category,rule
 2625,TRUE,nonsig_absence,"model-fit claims from p > .05 are in scope: ""found to fit the data well"" (p = .129)"
 3196,TRUE,nonsig_absence,"model-fit claims from p > .05 are in scope: calibration curve ""showed the validity"" (P > 0.05)"
+2626,TRUE,nonsig_absence,"borderline; model-fit claims from p > .05 are in scope: ""fitted the data adequately"" (p = .169)"
+2777,TRUE,nonsig_absence,"borderline; no large effect claimed from p > .05: ""demonstrates no substantial enhancement"" (p = .916)"

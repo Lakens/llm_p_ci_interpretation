@@ -32,3 +32,5 @@ rowid,error,type
 2625,miss,Model fit claimed from p > .05
 3196,miss,Model fit claimed from p > .05
 1317,miss,p value read as ruling out chance
+2626,miss,Model fit claimed from p > .05
+2777,miss,No large effect claimed from p > .05
